@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5일차 · 시험 전략 + 모의고사 1·2회 | AICE BASIC</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+
+<header class="lec-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="badge" style="background:var(--amber)">DAY 5</span>
+      <div>
+        <div class="title">시험 전략 + 모의고사 1·2회</div>
+        <div class="sub">Part 4 시험 전략 · 실전 모의고사 · 교재 p.262–306</div>
+      </div>
+    </div>
+    <a class="nav-home" href="index.html">← 전체 목차</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>오늘의 흐름</h4>
+    <a href="#intro">0. 모드 전환</a>
+    <a href="#time">1. 시간 관리</a>
+    <a href="#keyword">2. 지문 키워드 판단</a>
+    <a href="#mistake">3. 실수 방지 4가지</a>
+    <a href="#linked">4. 연계 문제 대응</a>
+    <a href="#mock1">5. 모의고사 1회 풀이</a>
+    <a href="#mock2">6. 모의고사 2회 포인트</a>
+    <a href="#wrapup">오늘 정리</a>
+  </aside>
+
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="day-hero" data-reveal>
+      <div class="eyebrow" style="color:var(--amber)">DAY 5 — 2026.07.10</div>
+      <h1>이제 실전이다<br>— 전략을 세우고 시험처럼 푼다</h1>
+      <p class="lead">개념·실습은 끝났습니다. 오늘부터는 <b>제한 시간 안에 문제를 풀어내는 감각</b>을 키웁니다.
+      전략을 정리하고, 모의고사 1·2회를 실전처럼 풀며 시간 관리를 단련합니다.</p>
+      <div class="day-meta">
+        <span class="chip">📖 교재 <b>p.262–306</b></span>
+        <span class="chip">⏱ <b>5시간</b> (점심 제외)</span>
+        <span class="chip">📝 모의고사 <b>1·2회</b></span>
+        <span class="chip">🎯 <b>시간 관리 체득</b></span>
+      </div>
+    </div>
+
+    <!-- 0. 모드 전환 -->
+    <section class="block" id="intro" data-reveal>
+      <h2>0. 학습 모드 → 시험 모드</h2>
+      <p class="block-intro">지난 4일은 "이해하는" 시간이었습니다. 오늘부터는 "빠르고 정확하게 수행하는" 시간입니다.
+      AICE는 <span class="kw">시간 압박이 큰 실습 시험</span>이라, 작은 습관 하나가 점수를 가릅니다.</p>
+      <div class="callout exam"><span class="ic">⏱</span>
+        <div class="ctxt"><b>오늘의 목표.</b> 모의고사를 실전처럼(60분 타이머) 풀고, 틀린 부분은 <b>그 기능을 다시 손으로</b> 돌려봅니다.
+        "왜 틀렸는지 → 어느 단계로 돌아가야 하는지"를 연결하는 게 핵심입니다.</div>
+      </div>
+    </section>
+
+    <!-- 1. 시간 관리 + 페이스 위젯 -->
+    <section class="block" id="time" data-reveal>
+      <h2>1. 시간 관리 — 문제당 4분</h2>
+      <p class="block-intro">15문제를 60분에. <span class="kw">한 문제에 4분</span>이 기준입니다.
+      막히면 미련 없이 넘기고 돌아오는 게 전체 점수를 지킵니다.</p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 페이스 시뮬레이터</span>
+        <h4>⏱ 지금 페이스로 완주할 수 있을까?</h4>
+        <p class="desc">현재 푼 문제 수를 움직여 보세요. 남은 문제를 몇 분 안에 풀어야 하는지 실시간으로 계산됩니다.</p>
+        <div id="pace-sim">
+          <div class="pace-control">
+            <label>푼 문제 수</label>
+            <input type="range" class="pace-slider" min="0" max="15" step="1" value="6">
+          </div>
+          <div class="pace-grid"></div>
+          <div class="pace-bar"><div class="pace-fill"></div></div>
+          <div class="pace-readout">
+            <div class="pace-box"><span>푼 문제</span><b class="pace-q">6</b></div>
+            <div class="pace-box"><span>이상적 사용 시간(분)</span><b class="pace-time">24</b></div>
+          </div>
+          <div class="pace-remain pace-msg"></div>
+        </div>
+      </div>
+
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt"><b>지문 읽는 순간 판단.</b> "무엇을 실행하나 + 어떤 값을 확인하나"를 먼저 잡고 바로 실습 시작.
+        시각화 종류는 지문 보는 순간 떠올라야 합니다(다음 위젯에서 연습).</div>
+      </div>
+    </section>
+
+    <!-- 2. 지문 키워드 판단 + 위젯 -->
+    <section class="block" id="keyword" data-reveal>
+      <h2>2. 지문 키워드 → 행동 즉시 판단</h2>
+      <p class="block-intro">시험 지문에는 <span class="kw">행동을 지시하는 키워드</span>가 숨어 있습니다.
+      이 키워드를 보는 순간 무엇을 할지 떠올라야 시간을 아낍니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>지문 키워드</th><th>즉시 판단</th></tr>
+          <tr><td class="hl">유형별 + 이상치 + 가장 작은/큰 값</td><td>박스차트</td></tr>
+          <tr><td class="hl">변수 간 상관관계</td><td>히트맵 (수치형만)</td></tr>
+          <tr><td class="hl">한 변수의 분포·치우침</td><td>히스토그램</td></tr>
+          <tr><td class="hl">변환 전 / 신규 생성 변수</td><td>원본 제외, 전처리 변수만</td></tr>
+          <tr><td class="hl">전체 데이터</td><td>데이터 범위 최대 설정</td></tr>
+        </table>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 키워드 판단</span>
+        <h4>🔑 지문을 보고 행동을 골라보세요</h4>
+        <p class="desc">실제 시험 지문 형태입니다. 키워드를 잡아 알맞은 행동을 선택하세요.</p>
+        <div id="keyword-quiz">
+          <div class="kq-body">
+            <div class="kq-progress"></div>
+            <div class="kq-question"></div>
+            <div class="kq-opts"></div>
+            <div class="kq-feedback"></div>
+            <button class="kq-next">다음 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 실수 방지 -->
+    <section class="block" id="mistake" data-reveal>
+      <h2>3. 실수 방지 4가지 — 점수를 까먹는 지점</h2>
+      <p class="block-intro">가장 많은 실수는 기능 조작이 아니라 <span class="kw-amber">조건을 놓치는 것</span>입니다.</p>
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">①</span><h4>조건어 확인</h4><p>제외 / 변환 전 / 신규 생성 변수 / 유형별 / 변수별</p></div>
+        <div class="mini-card"><span class="ic">②</span><h4>시각화 즉시 판단</h4><p>지문 키워드 → 어떤 그래프·분석인지</p></div>
+        <div class="mini-card"><span class="ic">③</span><h4>입력·제외 컬럼 점검</h4><p>ID·원본 변수가 조건대로 제외됐는지</p></div>
+        <div class="mini-card"><span class="ic">④</span><h4>데이터 범위 전체</h4><p>기초분석·시각화 시 범위 최대 설정</p></div>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>가장 흔한 함정.</b> "변환하기 전 변수는 제외" → 원본을 입력 컬럼에 두면 실습은 되지만 답이 틀립니다.
+        그리고 <b>전처리·필터링 후 가공 데이터 저장</b>을 빠뜨리면 다음 문제가 줄줄이 어긋납니다.</div>
+      </div>
+    </section>
+
+    <!-- 4. 연계 문제 -->
+    <section class="block" id="linked" data-reveal>
+      <h2>4. 연계 문제 대응법</h2>
+      <p class="block-intro">AICE 문제는 <span class="kw">앞 단계 결과가 뒤 단계에 영향</span>을 주는 연계 구조가 많습니다.
+      전처리 → 시각화 → 모델 학습이 하나의 흐름으로 이어집니다.</p>
+      <div class="card">
+        <p style="font-size:15px;color:var(--teal-deep);font-weight:600;text-align:center;margin:0;line-height:2">
+        각 단계 후 → <b>결과가 조건과 맞는지 확인</b> → 이상하면 <b>되돌아가 수정</b></p>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>핵심.</b> 결과가 예상과 다르면 그대로 진행하지 말고 전처리·설정 단계를 다시 확인하세요.
+        빠른 진행보다 <b>각 단계 결과가 다음에 쓸 수 있는 상태인지</b>가 중요합니다.</div>
+      </div>
+    </section>
+
+    <!-- 5. 모의고사 1회 풀이 가이드 -->
+    <section class="block" id="mock1" data-reveal>
+      <h2>5. 모의고사 1회 — 유형별 풀이 가이드</h2>
+      <p class="block-intro">1회는 <span class="kw">우수 고객(high_value) 예측</span> 데이터입니다.
+      문제를 유형별로 묶어 접근법을 정리했습니다. (실전은 60분 타이머로 먼저 풀어본 뒤 해설)</p>
+
+      <div id="solve-guide">
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">유형</span><span class="sg-title">문제 유형 판단 (Q1)</span><span class="sg-tag">판단형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            목표 변수 <code class="inline">high_value</code>가 0/1 범주 → "우수 고객 여부" 구분.<br>
+            목표 변수가 범주형이면 <b>분류</b>.
+            <div class="sg-ans">정답: 분류(Classification)</div>
+          </div></div>
+        </div>
+
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">기초</span><span class="sg-title">결측치·표준편차·최빈값 (Q2~Q4)</span><span class="sg-tag">결과 해석형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            기초정보분석 → <b>데이터 범위 전체 설정</b> 후 확인.<br>
+            • 결측치 있는 변수: missing &gt; 0인 컬럼 모두<br>
+            • 표준편차 비교: 두 변수의 sd 값 비교<br>
+            • 최빈값: object 컬럼의 최빈값 + 빈도
+            <div class="sg-ans">접근: 기초정보분석 결과 화면 읽기</div>
+          </div></div>
+        </div>
+
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">상관</span><span class="sg-title">상관관계 가장 높은 변수 (Q5)</span><span class="sg-tag">결과 해석형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            시각화분석 → <b>히트맵</b> → 수치형 컬럼 전체 선택.<br>
+            기준 변수 행에서 가장 큰 <b>양수 상관계수</b> 찾기 (대각선=자기자신 제외).
+            <div class="sg-ans">도구: 히트맵</div>
+          </div></div>
+        </div>
+
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">박스</span><span class="sg-title">집단별 중앙값·Q1·IQR (Q6~Q8)</span><span class="sg-tag">결과 해석형 ★</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            시각화분석 → <b>박스차트</b> → X(집단 변수) / Y(분포 변수).<br>
+            박스 위에 마우스 올려 중앙값·Q1·Q3 확인.
+            <b>IQR = Q3 − Q1</b> 직접 계산. "이상치 중 가장 작은 값"은 상자 밖 아래 점.
+            <div class="sg-ans">도구: 박스차트 (Day 2 위젯 복습)</div>
+          </div></div>
+        </div>
+
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">전처리</span><span class="sg-title">결측치 대치 후 통계 (Q9~Q10)</span><span class="sg-tag">단계 선택형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            데이터 가공 → 결측값 처리 → 수치형은 <b>median</b>, 범주형은 <b>most_frequent</b>.<br>
+            보기 → 적용(새 컬럼 생성) → <b>가공 데이터 저장</b> → 생성된 컬럼의 Q3·최빈값 비율 확인.
+            <div class="sg-ans">핵심: 저장 후 새 컬럼 통계 읽기</div>
+          </div></div>
+        </div>
+
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">필터</span><span class="sg-title">IQR 필터 후 데이터 수 (Q11)</span><span class="sg-tag">단계 선택형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            <b>가공 데이터 저장 먼저!</b> → 데이터 필터링 → iqr_filter, multiplier 1.5 → 적용.<br>
+            기초정보분석에서 남은 데이터 개수(size) 확인.
+            <div class="sg-ans">함정: 저장을 먼저 하지 않으면 꼬임</div>
+          </div></div>
+        </div>
+
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">인코딩</span><span class="sg-title">One-Hot 후 컬럼 수 (Q12)</span><span class="sg-tag">단계 선택형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            데이터 변환 → onehot-encoder → 범주 수만큼 새 컬럼 생성.<br>
+            기존 원본 컬럼 <b>삭제</b> → 총 컬럼 수 확인 (Day 2 인코더 위젯 복습).
+            <div class="sg-ans">계산: 기존 − 1 + 범주 수</div>
+          </div></div>
+        </div>
+
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">모델</span><span class="sg-title">분류 모델 학습·비교 (Q13~Q15)</span><span class="sg-tag">단계 선택형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            머신러닝 학습 → Output: high_value(Categorical), 원본 변수 제외, 학습 비율 0.8.<br>
+            • 머신러닝: 여러 모델 학습 → <b>Accuracy 비교</b>로 최고 모델<br>
+            • 딥러닝: 설정대로 학습 → Accuracy 반올림<br>
+            • 시뮬레이션: 저장 모델에 값 입력 → 예측값 확인
+            <div class="sg-ans">도구: 머신러닝/딥러닝 학습 + 시뮬레이션</div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 모의고사 2회 포인트 -->
+    <section class="block" id="mock2" data-reveal>
+      <h2>6. 모의고사 2회 — 핵심 포인트</h2>
+      <p class="block-intro">2회는 <span class="kw">고객 총 소비 금액 예측</span> 데이터입니다.
+      목표 변수가 <span class="kw-amber">연속 수치</span>라는 점이 1회와 다릅니다.</p>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>1회 vs 2회 핵심 차이.</b> 1회는 분류(high_value), 2회는 <b>회귀(총 소비 금액)</b>.
+        → Output 유형이 <b>Numeric</b>, 평가지표가 <b>MAE·RMSE·R²</b>로 바뀝니다. 나머지 전처리·시각화 흐름은 동일.</div>
+      </div>
+      <div class="card">
+        <p class="tight" style="font-weight:600;color:var(--teal-deep)">2회에서 특히 확인할 것</p>
+        <ul style="margin-left:18px;line-height:1.9;color:var(--ink-soft)">
+          <li>문제 유형 판단 → <b>회귀</b> (목표 변수가 금액=연속값)</li>
+          <li>모델 학습 시 Output 유형 <b>Numeric</b></li>
+          <li>성능 비교 → 정확도가 아닌 <b>R²·RMSE</b>로 모델 비교</li>
+          <li>나머지(결측치·박스차트·필터·인코딩)는 1회와 같은 방식</li>
+        </ul>
+      </div>
+      <div class="practice">
+        <h4>실전 진행 방식</h4>
+        <ol>
+          <li>1회 / 2회 각각 <b>60분 타이머</b>로 실전처럼 풀기</li>
+          <li>풀이 후 즉시 해설 — 틀린 문제는 <b>그 기능을 다시 실습</b></li>
+          <li>1·2회 공통으로 자주 틀린 유형 메모 (보통 박스차트·저장·인코딩)</li>
+        </ol>
+        <div class="goal">🎯 오늘 끝에는 "지문을 보면 어떤 도구로 어떻게 푸는지"가 막힘없이 나와야 합니다.</div>
+      </div>
+    </section>
+
+    <!-- 정리 -->
+    <section class="block" id="wrapup" data-reveal>
+      <h2>오늘 정리 — 한 장 복습</h2>
+      <div class="card">
+        <ul style="margin-left:18px;line-height:2.1;color:var(--ink-soft)">
+          <li>시간: 15문제 60분 → <span class="kw">문제당 4분</span>, 막히면 넘기기</li>
+          <li>지문 키워드 → 행동 즉시: 유형별·이상치=<span class="kw">박스차트</span>, 상관=<span class="kw">히트맵</span></li>
+          <li>실수 방지: 조건어 / 시각화 판단 / 컬럼 점검 / <span class="kw-amber">범위 전체</span></li>
+          <li>전처리·필터 후 <span class="kw">가공 데이터 저장</span> 필수</li>
+          <li>1회=분류 / 2회=<span class="kw">회귀</span> (Output Numeric, R²·RMSE)</li>
+          <li>연계 문제: 각 단계 결과 확인 후 진행</li>
+        </ul>
+      </div>
+      <div class="callout tip"><span class="ic">➡️</span>
+        <div class="ctxt"><b>다음 시간(Day 6)</b>은 모의고사 3·4회를 풀며 반복 오답 패턴을 잡습니다. 같은 실수를 줄여가는 게 목표입니다.</div>
+      </div>
+    </section>
+
+    <!-- 푸터 네비 -->
+    <nav class="footer-nav">
+      <a class="prev" href="day4.html"><span class="lbl">← DAY 4</span>회귀 · 딥러닝 · 모델 평가</a>
+      <a class="next" href="day6.html"><span class="lbl">DAY 6 →</span>모의고사 3·4회</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/day5.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2일차 · EDA 실습 + 데이터 전처리 | AICE BASIC</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+
+<header class="lec-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="badge">DAY 2</span>
+      <div>
+        <div class="title">EDA 실습 + 데이터 전처리</div>
+        <div class="sub">Part 2 Ch3 시각화 · Ch4 전처리 · 교재 p.74–159</div>
+      </div>
+    </div>
+    <a class="nav-home" href="index.html">← 전체 목차</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>오늘의 흐름</h4>
+    <a href="#intro">0. 오늘의 무게중심</a>
+    <a href="#viz-why">1. 왜 시각화인가</a>
+    <a href="#hist">2. 히스토그램</a>
+    <a href="#scatter">3. 산점도</a>
+    <a href="#heatmap">4. 히트맵</a>
+    <a href="#boxplot">5. 박스차트 ★</a>
+    <a href="#dist-word">6. 분포·워드클라우드</a>
+    <a href="#prep-why">7. 전처리란</a>
+    <a href="#missing">8. 결측치 처리</a>
+    <a href="#scale-enc">9. 스케일링·인코딩</a>
+    <a href="#filter">10. 데이터 필터링</a>
+    <a href="#wrapup">오늘 정리</a>
+  </aside>
+
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="day-hero" data-reveal>
+      <div class="eyebrow">DAY 2 — 2026.07.07</div>
+      <h1>점수가 갈리는 핵심 구간<br>— 보고, 다듬는 손기술</h1>
+      <p class="lead">오늘은 시험 문제가 가장 많이 나오는 구간입니다. 시각화로 데이터를 직접 읽고,
+      전처리로 데이터를 다듬는 전 과정을 손으로 돌립니다. 개념보다 <b>손에 붙이는 것</b>이 목표입니다.</p>
+      <div class="day-meta">
+        <span class="chip">📖 교재 <b>p.74–159</b></span>
+        <span class="chip">⏱ <b>5시간</b> (점심 제외)</span>
+        <span class="chip">🎯 <b>시각화 + 전처리 전 과정</b></span>
+        <span class="chip">⭐ 시험 <b>6~12번 단골</b></span>
+      </div>
+    </div>
+
+    <!-- 0. 무게중심 -->
+    <section class="block" id="intro" data-reveal>
+      <h2>0. 오늘의 무게중심</h2>
+      <p class="block-intro">어제는 시각화가 "무엇인지"까지 봤습니다. 오늘은 <span class="kw">실제로 그려서 값을 읽고</span>,
+      전처리를 <span class="kw">직접 적용</span>합니다.</p>
+      <div class="callout exam"><span class="ic">⭐</span>
+        <div class="ctxt"><b>왜 핵심 구간인가.</b> 모의고사를 풀어보면 결과 해석형 문제(박스차트 값 읽기, 결측치 처리,
+        인코딩 후 컬럼 수)가 6~12번에 집중됩니다. 개념을 알아도 <b>손이 안 따라가면 그대로 막힙니다.</b></div>
+      </div>
+      <div class="callout warn"><span class="ic">🔁</span>
+        <div class="ctxt"><b>오늘 내내 반복할 두 습관.</b>
+        ① 기초정보분석·시각화는 <b>데이터 범위를 전체(최대)로</b> 설정 /
+        ② 전처리·필터링은 <b>가공 데이터 저장을 먼저</b>.</div>
+      </div>
+    </section>
+
+    <!-- 1. 왜 시각화 -->
+    <section class="block" id="viz-why" data-reveal>
+      <h2>1. 왜 시각화인가 — 숫자는 모양을 안 보여준다</h2>
+      <p class="block-intro">평균 50, 표준편차 10이라는 숫자만으로는 데이터가 고르게 퍼졌는지, 한쪽에 몰리고 일부만 멀리 있는지 알 수 없습니다.
+      <span class="kw">시각화는 분포의 '모양'을 보여줍니다.</span></p>
+
+      <h3 class="sub">AIDU 시각화 5종 (시험 범위)</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>시각화</th><th>무엇을 보나</th><th>핵심 포인트</th></tr>
+          <tr><td class="hl">히스토그램</td><td>한 변수의 분포</td><td>구간별 빈도, 치우침</td></tr>
+          <tr><td class="hl">산점도</td><td>두 수치형의 관계</td><td>최대 3개 + Hue, 이상치 발견</td></tr>
+          <tr><td class="hl">히트맵</td><td>변수 간 상관계수</td><td><b>수치형만</b>, 여러 컬럼 동시</td></tr>
+          <tr><td class="hl">박스차트 ⭐</td><td>분포·이상치</td><td>중앙값·Q1·Q3·IQR / <b>집단 비교</b></td></tr>
+          <tr><td class="hl">분포차트</td><td>곡선 분포</td><td>밀도 형태</td></tr>
+        </table>
+      </div>
+      <div class="practice">
+        <h4>AIDU 시각화 분석 진입</h4>
+        <ol>
+          <li>사이드바 → <b>데이터 분석</b> → <b>시각화 분석</b> 클릭</li>
+          <li>작업 데이터 선택 → <span class="kw">데이터 범위를 최대(전체)로</span></li>
+          <li>시각화 타입 선택 → 컬럼 선택 → <b>분석하기</b></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 2. 히스토그램 -->
+    <section class="block" id="hist" data-reveal>
+      <h2>2. 히스토그램 — 한 변수의 분포</h2>
+      <p class="block-intro">데이터를 구간으로 나눠 각 구간의 빈도를 막대로 표현합니다.
+      막대의 높이가 아니라 <span class="kw">전체 분포의 모양과 치우침</span>을 읽는 게 핵심입니다.</p>
+      <div class="card-grid cols-3">
+        <div class="mini-card"><span class="ic">📊</span><h4>가장 높은 막대</h4><p>데이터가 가장 많이 모인 구간</p></div>
+        <div class="mini-card"><span class="ic">⚖️</span><h4>좌우 대칭?</h4><p>평균이 중심을 잘 반영하는지</p></div>
+        <div class="mini-card"><span class="ic">📉</span><h4>긴 꼬리?</h4><p>큰/작은 값 일부 존재 (치우침)</p></div>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>시험 유형.</b> "한쪽으로 치우친 변수는?", "평균이 중앙값보다 작은 변수는?" —
+        막대 높이가 아니라 <b>분포 형태</b>를 보고 해석합니다.</div>
+      </div>
+    </section>
+
+    <!-- 3. 산점도 -->
+    <section class="block" id="scatter" data-reveal>
+      <h2>3. 산점도 — 두 변수의 관계</h2>
+      <p class="block-intro">두 수치형 변수를 x·y축에 놓고 각 데이터를 점으로 찍습니다.
+      <span class="kw">최대 3개 컬럼 + Hue</span>로 선택 가능합니다.</p>
+      <div class="card-grid cols-3">
+        <div class="mini-card"><span class="ic">↗️</span><h4>양의 관계</h4><p>x↑ 일 때 y↑</p></div>
+        <div class="mini-card"><span class="ic">↘️</span><h4>음의 관계</h4><p>x↑ 일 때 y↓</p></div>
+        <div class="mini-card"><span class="ic">🔵</span><h4>이상치 발견</h4><p>혼자 멀리 떨어진 점 → 전처리 연결</p></div>
+      </div>
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt">산점도의 가치: 상관계수(숫자 한 줄)로만 보면 놓치는 걸 <b>눈으로 확인</b>합니다.
+        이상치 때문에 상관이 높아 보이거나, 특정 구간에서만 관계가 뚜렷한 경우를 잡아냅니다.</div>
+      </div>
+    </section>
+
+    <!-- 4. 히트맵 -->
+    <section class="block" id="heatmap" data-reveal>
+      <h2>4. 히트맵 — 변수 간 상관계수를 색으로</h2>
+      <p class="block-intro">여러 수치형 변수의 상관계수를 색의 진하기로 표현합니다.
+      <span class="kw-amber">수치형 컬럼만</span> 선택 가능합니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>상관계수</th><th>의미</th></tr>
+          <tr><td class="hl">+1에 가까움</td><td>강한 양의 관계</td></tr>
+          <tr><td class="hl">0에 가까움</td><td>관계 약함/없음</td></tr>
+          <tr><td class="hl">−1에 가까움</td><td>강한 음의 관계</td></tr>
+        </table>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>시험 유형.</b> "상관관계가 가장 강한 변수 쌍은?", "음의 상관을 가지는 쌍은?",
+        "○○와 가장 관련 높은 변수는?" — 히트맵을 직접 생성해 색으로 판단합니다.
+        다중공선성(±0.8↑) 주의도 함께.</div>
+      </div>
+    </section>
+
+    <!-- 5. 박스차트 (메인 위젯) -->
+    <section class="block" id="boxplot" data-reveal>
+      <h2>5. 박스차트 ⭐ — 시험 최다 출제</h2>
+      <p class="block-intro">박스차트는 <span class="kw">중앙값·Q1·Q3·IQR·이상치</span>를 한눈에 보여주고,
+      <span class="kw">집단별 비교</span>가 가능합니다. 시험에서 "○○ 집단의 Q1은?", "IQR은?", "이상치 중 가장 작은 값은?"이 단골로 나옵니다.</p>
+
+      <h3 class="sub">박스차트 읽는 순서</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>요소</th><th>의미</th></tr>
+          <tr><td class="hl">상자 내부 가로선</td><td>중앙값 (Q2)</td></tr>
+          <tr><td class="hl">상자 아래 경계</td><td>1사분위수 (Q1)</td></tr>
+          <tr><td class="hl">상자 위 경계</td><td>3사분위수 (Q3)</td></tr>
+          <tr><td class="hl">상자의 길이</td><td>IQR = Q3 − Q1 (가운데 50%)</td></tr>
+          <tr><td class="hl">상자 밖의 점</td><td>이상치로 의심되는 값</td></tr>
+        </table>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 직접 읽기</span>
+        <h4>📦 박스차트에서 값을 읽어보세요</h4>
+        <p class="desc">고객 유형별 구매 건수 박스차트입니다. 탭을 바꾸면 집단별 통계가 실시간으로 갱신됩니다.
+        시험의 "○○ 집단의 Q1/IQR/이상치" 문제를 그대로 연습합니다.</p>
+        <div id="boxplot-reader">
+          <div class="bp-tabs">
+            <button class="bp-tab active" data-g="개인">개인</button>
+            <button class="bp-tab" data-g="기업">기업</button>
+            <button class="bp-tab" data-g="공공기관">공공기관</button>
+          </div>
+          <div class="bp-flex">
+            <div class="bp-chart"></div>
+            <div class="bp-readout"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice">
+        <h4>박스차트 시각화 (AIDU)</h4>
+        <ol>
+          <li>시각화 타입 → <b>박스차트</b> 선택</li>
+          <li><b>X 컬럼</b>: 집단 기준 변수 (예: customer_type) — 지문에 따라 생략 가능</li>
+          <li><b>Y 컬럼</b>: 분포를 볼 변수 (예: total_purchase_cnt)</li>
+          <li>분석하기 → 박스 위에 마우스 올려 <span class="kw">중앙값·Q1·Q3</span> 값 확인</li>
+        </ol>
+        <div class="goal">🎯 <b>핵심:</b> IQR이 필요하면 직접 계산 — <code class="inline">IQR = Q3 − Q1</code>.
+        "이상치 중 가장 작은 값"은 상자 밖 아래쪽 점을 읽습니다.</div>
+      </div>
+    </section>
+
+    <!-- 6. 분포차트·워드클라우드 -->
+    <section class="block" id="dist-word" data-reveal>
+      <h2>6. 분포차트 · 워드클라우드</h2>
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">🔔</span><h4>분포차트</h4><p>데이터를 곡선 형태(밀도)로 표현. 분포의 부드러운 모양 파악</p></div>
+        <div class="mini-card"><span class="ic">☁️</span><h4>워드클라우드</h4><p>텍스트(object 타입) 빈도를 크기로. 자주 등장하는 단어 강조</p></div>
+      </div>
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt">object 타입(텍스트) 데이터는 평균 같은 통계 대신 <b>막대그래프·워드클라우드</b>로 빈도를 봅니다.</div>
+      </div>
+    </section>
+
+    <!-- 7. 전처리란 -->
+    <section class="block" id="prep-why" data-reveal>
+      <h2>7. 데이터 전처리란 — 씻지 않은 채소로 요리할 순 없다</h2>
+      <p class="block-intro">데이터를 그대로 모델에 넣는 건 위험합니다. 나이가 999로 입력돼 있어도
+      <span class="kw-amber">AI는 그걸 정상 값으로 학습</span>합니다. 전처리는 모델 성능을 높이기 위한 필수 단계입니다.</p>
+
+      <h3 class="sub">데이터 가공 메뉴 3대 영역</h3>
+      <div class="card-grid cols-3">
+        <div class="mini-card"><span class="ic">🕳️</span><h4>결측값 처리</h4><p>비어 있는 값 채우기</p></div>
+        <div class="mini-card"><span class="ic">📏</span><h4>Scale 조정</h4><p>값의 범위 맞추기</p></div>
+        <div class="mini-card"><span class="ic">🔄</span><h4>데이터 변환</h4><p>인코딩·수치 변환</p></div>
+      </div>
+
+      <h3 class="sub">전처리 처리 순서 (항상 동일)</h3>
+      <div class="card">
+        <p style="font-size:15px;color:var(--teal-deep);font-weight:600;text-align:center;line-height:2;margin:0">
+        컬럼 선택 → 통계 확인 → 방식 선택 → <b>보기(Preview)</b> → 적용(새 컬럼 생성) → <b>가공 데이터 저장</b></p>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>핵심 습관.</b> 적용하면 <b>원본은 유지되고 새 컬럼이 생성</b>됩니다(예: <code class="inline">변수명_IM</code>).
+        그리고 반드시 <b>가공 데이터 저장</b>(파일명_preprocessed.csv)까지 해야 다음 단계에서 쓸 수 있습니다.</div>
+      </div>
+    </section>
+
+    <!-- 8. 결측치 처리 + 퀴즈 -->
+    <section class="block" id="missing" data-reveal>
+      <h2>8. 결측치 처리 — 무엇으로 채울까</h2>
+      <p class="block-intro">결측값을 채우는 방식은 <span class="kw">데이터 유형과 분포</span>에 따라 달라집니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>방식</th><th>적용 대상</th></tr>
+          <tr><td class="hl">most_frequent (최빈값)</td><td><b>범주형</b></td></tr>
+          <tr><td class="hl">median (중앙값)</td><td>수치형 + <b>이상치 많을 때</b></td></tr>
+          <tr><td class="hl">mean (평균)</td><td>수치형 + <b>대칭 분포</b></td></tr>
+          <tr><td class="hl">constant</td><td>지정한 상수값</td></tr>
+        </table>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 방식 선택 퀴즈</span>
+        <h4>🎯 어떤 방식으로 채울까?</h4>
+        <p class="desc">상황을 보고 가장 적절한 결측치 처리 방식을 골라보세요. 시험에서 그대로 출제되는 판단입니다.</p>
+        <div id="missing-quiz">
+          <div class="mq-body">
+            <div class="mq-progress"></div>
+            <div class="mq-question"></div>
+            <div class="mq-opts">
+              <button class="mq-opt" data-v="most_frequent">most_frequent</button>
+              <button class="mq-opt" data-v="median">median</button>
+              <button class="mq-opt" data-v="mean">mean</button>
+              <button class="mq-opt" data-v="constant">constant</button>
+            </div>
+            <div class="mq-feedback"></div>
+            <button class="mq-next">다음 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 스케일링·인코딩 + 인코더 위젯 -->
+    <section class="block" id="scale-enc" data-reveal>
+      <h2>9. 스케일링 · 인코딩</h2>
+
+      <h3 class="sub">스케일링 (수치형만)</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>방식</th><th>내용</th></tr>
+          <tr><td class="hl">Min-Max</td><td>0~1로 변환, <b>이상치에 민감</b></td></tr>
+          <tr><td class="hl">Standard</td><td>평균 0, 표준편차 1</td></tr>
+        </table>
+      </div>
+
+      <h3 class="sub">범주형 인코딩</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>방식</th><th>적합 대상</th><th>주의</th></tr>
+          <tr><td class="hl">Label / Ordinal</td><td>이진·서열형</td><td>순서 의미 부여</td></tr>
+          <tr><td class="hl">One-Hot</td><td>명목형</td><td><b>차원의 저주</b> 주의</td></tr>
+        </table>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 인코딩 비교</span>
+        <h4>🔄 Label vs One-Hot, 어떻게 변환되나</h4>
+        <p class="desc">같은 '지역' 데이터가 두 인코딩 방식으로 어떻게 바뀌는지 비교해보세요.
+        시험의 "One-Hot 적용 후 컬럼 수" 문제를 이해하는 데 직결됩니다.</p>
+        <div id="encoder-demo">
+          <div class="enc-tabs">
+            <button class="enc-tab active" data-m="label">Label 인코딩</button>
+            <button class="enc-tab" data-m="onehot">One-Hot 인코딩</button>
+          </div>
+          <div class="enc-out"></div>
+        </div>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>시험 단골.</b> "customer_type에 One-Hot 적용 후 기존 컬럼 삭제, 총 컬럼 수는?"
+        → 범주 수만큼 컬럼 생성, 원본 1개 삭제. 위 위젯에서 컬럼이 몇 개로 늘어나는지 직접 확인하세요.</div>
+      </div>
+    </section>
+
+    <!-- 10. 필터링 -->
+    <section class="block" id="filter" data-reveal>
+      <h2>10. 데이터 필터링 — 이상치 제거</h2>
+      <p class="block-intro">필터링은 새 컬럼을 만들지 않고 <span class="kw-amber">즉시 데이터에 적용</span>됩니다.
+      그래서 <span class="kw">가공 데이터 저장을 반드시 먼저</span> 해야 합니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>필터</th><th>내용</th></tr>
+          <tr><td class="hl">Missing Filter</td><td>결측치 행 제거</td></tr>
+          <tr><td class="hl">IQR Filter</td><td>multiplier <b>1.5(일반) / 3(극단)</b></td></tr>
+          <tr><td class="hl">Percentile Filter</td><td>lower_limit / upper_limit 기준</td></tr>
+        </table>
+      </div>
+      <div class="practice">
+        <h4>IQR Filter로 이상치 제거 (AIDU)</h4>
+        <ol>
+          <li><span class="kw-amber">가공 데이터 저장 먼저!</span> (필터는 즉시 적용되므로)</li>
+          <li>데이터 가공 → 대상 컬럼 선택</li>
+          <li>데이터 필터링 → <b>iqr_filter</b> 선택 → multiplier <b>1.5</b></li>
+          <li>보기 → 적용 → 남은 데이터 수(size) 확인</li>
+        </ol>
+        <div class="goal">🎯 시험: "IQR filter(1.5) 적용 후 총 데이터 개수는?" → 적용 후 기초정보분석에서 size 확인.</div>
+      </div>
+    </section>
+
+    <!-- 정리 -->
+    <section class="block" id="wrapup" data-reveal>
+      <h2>오늘 정리 — 한 장 복습</h2>
+      <div class="card">
+        <ul style="margin-left:18px;line-height:2.1;color:var(--ink-soft)">
+          <li>시각화 5종: 히스토그램·산점도·히트맵·<span class="kw">박스차트</span>·분포차트</li>
+          <li><span class="kw">박스차트</span>: 중앙값·Q1·Q3 읽고, <code class="inline">IQR=Q3−Q1</code> 계산 / 집단 비교</li>
+          <li>히트맵은 <span class="kw-amber">수치형만</span> / 다중공선성 ±0.8↑ 주의</li>
+          <li>결측치: 범주형→<span class="kw">최빈값</span>, 수치형→이상치 있으면 median·없으면 mean</li>
+          <li>인코딩: 서열형→Label, 명목형→One-Hot(차원의 저주 주의)</li>
+          <li>전처리는 <span class="kw">새 컬럼 생성 + 가공 데이터 저장</span></li>
+          <li>필터링은 즉시 적용 → <span class="kw-amber">저장 먼저!</span></li>
+        </ul>
+      </div>
+      <div class="callout tip"><span class="ic">➡️</span>
+        <div class="ctxt"><b>다음 시간(Day 3)</b>은 깨끗해진 데이터로 <b>분류 모델</b>을 직접 학습시키고,
+        혼동행렬·정밀도·재현율을 결과 화면에서 읽습니다.</div>
+      </div>
+    </section>
+
+    <!-- 푸터 네비 -->
+    <nav class="footer-nav">
+      <a class="prev" href="day1.html"><span class="lbl">← DAY 1</span>AI·데이터 기초 + EDA 입문</a>
+      <a class="next" href="day3.html"><span class="lbl">DAY 3 →</span>머신러닝 — 분류 실습</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/day2.js"></script>
+</body>
+</html>

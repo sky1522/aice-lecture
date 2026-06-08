@@ -1,0 +1,12 @@
+# Claude Code 작업 문서 (런타임 불필요)
+CLAUDE.md
+claude_prompt.md
+claude_results.md
+CLAUDE_PROMPT_refactor.md
+
+# OS / 에디터
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

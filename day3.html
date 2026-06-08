@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3일차 · 머신러닝 — 분류 실습 | AICE BASIC</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+
+<header class="lec-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="badge">DAY 3</span>
+      <div>
+        <div class="title">머신러닝 — 분류 실습</div>
+        <div class="sub">Part 3 Ch1 머신러닝·지도학습 · 교재 p.160–194</div>
+      </div>
+    </div>
+    <a class="nav-home" href="index.html">← 전체 목차</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>오늘의 흐름</h4>
+    <a href="#intro">0. 오늘의 목표</a>
+    <a href="#ml-type">1. 머신러닝 3종류</a>
+    <a href="#supervised">2. 지도학습이란</a>
+    <a href="#models">3. 분류 모델 5종</a>
+    <a href="#aidu-setup">4. AIDU 학습 설정</a>
+    <a href="#practice">5. 분류 모델 학습 실습</a>
+    <a href="#confusion">6. 혼동행렬 ★</a>
+    <a href="#metrics">7. 분류 성능 지표</a>
+    <a href="#prec-rec">8. 정밀도 vs 재현율</a>
+    <a href="#wrapup">오늘 정리</a>
+  </aside>
+
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="day-hero" data-reveal>
+      <div class="eyebrow">DAY 3 — 2026.07.08</div>
+      <h1>처음으로 모델을 만든다<br>— 분류 모델 학습과 결과 읽기</h1>
+      <p class="lead">어제 깨끗하게 다듬은 데이터로, 오늘은 직접 분류 모델을 학습시킵니다.
+      모델을 만드는 것보다 <b>결과 화면(혼동행렬)을 읽어내는 능력</b>이 시험의 핵심입니다.</p>
+      <div class="day-meta">
+        <span class="chip">📖 교재 <b>p.160–194</b></span>
+        <span class="chip">⏱ <b>5시간</b> (점심 제외)</span>
+        <span class="chip">🎯 <b>분류 모델 생성 → 지표 읽기</b></span>
+        <span class="chip">⭐ <b>혼동행렬</b> 단골</span>
+      </div>
+    </div>
+
+    <!-- 0. 목표 -->
+    <section class="block" id="intro" data-reveal>
+      <h2>0. 오늘의 목표</h2>
+      <p class="block-intro">오늘은 "모델을 어떻게 만드는가"와 "결과를 어떻게 읽는가" 두 가지입니다.
+      AICE는 노코드라 <span class="kw">모델 생성은 클릭 몇 번</span>이면 끝납니다. 진짜 시험은 <span class="kw">결과 해석</span>에 있습니다.</p>
+      <div class="callout exam"><span class="ic">⭐</span>
+        <div class="ctxt"><b>시험 핵심.</b> "혼동행렬에서 TP 값은?", "실제값 0인 클래스의 recall은?",
+        "두 모델 중 recall이 높은 모델은?" — 결과 화면에서 정확히 짚어내야 합니다.</div>
+      </div>
+    </section>
+
+    <!-- 1. 머신러닝 3종류 -->
+    <section class="block" id="ml-type" data-reveal>
+      <h2>1. 머신러닝 3종류</h2>
+      <p class="block-intro">머신러닝은 사람이 규칙을 만드는 게 아니라 <span class="kw">데이터로 스스로 규칙을 찾는</span> 방식입니다.
+      정답(라벨) 유무와 목적에 따라 셋으로 나뉩니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>구분</th><th>정답(라벨)</th><th>목적</th><th>예시</th></tr>
+          <tr><td class="hl">지도학습</td><td>있음</td><td>정답 예측</td><td><b>분류, 회귀</b></td></tr>
+          <tr><td class="hl">비지도학습</td><td>없음</td><td>구조·패턴 탐색</td><td>군집화, 차원축소</td></tr>
+          <tr><td class="hl">강화학습</td><td>없음</td><td>보상 최대화</td><td>게임 AI, 로봇</td></tr>
+        </table>
+      </div>
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt">오늘 다루는 <b>분류</b>는 지도학습입니다. 비지도·강화학습은 시험 비중이 낮아 Day 4에서 개념만 빠르게 봅니다.</div>
+      </div>
+    </section>
+
+    <!-- 2. 지도학습 -->
+    <section class="block" id="supervised" data-reveal>
+      <h2>2. 지도학습이란 — 채점 가능한 문제집</h2>
+      <p class="block-intro">정답(라벨)을 함께 주고 학습시키는 방식입니다.
+      문제(입력 변수)를 풀고 정답(라벨)과 비교하며 틀린 부분을 고쳐갑니다. 정답 형태에 따라 둘로 나뉩니다.</p>
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">🏷️</span><h4>분류 (오늘)</h4><p>정답이 <b>범주</b> — 합격/불합격, 생존/사망</p></div>
+        <div class="mini-card"><span class="ic">📈</span><h4>회귀 (Day 4)</h4><p>정답이 <b>연속 수치</b> — 가격, 점수</p></div>
+      </div>
+    </section>
+
+    <!-- 3. 분류 모델 5종 + 가이드 위젯 -->
+    <section class="block" id="models" data-reveal>
+      <h2>3. 분류 모델 5종</h2>
+      <p class="block-intro">AIDU에서 분류 문제에 선택 가능한 모델들입니다. 각 모델의 <span class="kw">특징과 언제 쓰는지</span>를 이해하면 충분합니다.</p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 2 · 모델 가이드</span>
+        <h4>🔍 모델을 눌러 특징을 비교하세요</h4>
+        <p class="desc">각 모델의 장단점과 사용 시점을 확인합니다. 시험에서는 "어떤 모델인지" 개념을 묻습니다.</p>
+        <div id="model-guide">
+          <div class="mg-chips">
+            <button class="mg-chip active" data-m="logistic">로지스틱 회귀</button>
+            <button class="mg-chip" data-m="tree">의사결정나무</button>
+            <button class="mg-chip" data-m="knn">KNN</button>
+            <button class="mg-chip" data-m="rf">랜덤 포레스트</button>
+            <button class="mg-chip" data-m="lgbm">LGBM</button>
+          </div>
+          <div class="mg-detail"></div>
+        </div>
+      </div>
+
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt"><b>핵심 한 줄.</b> 로지스틱 회귀=확률 기반 기본 / 의사결정나무=해석 쉬움 /
+        랜덤 포레스트=트리 여러 개 평균(안정) / LGBM=이전 트리 오차 보완하는 <b>부스팅</b>(고성능). KNN은 <b>스케일링 필수</b>.</div>
+      </div>
+    </section>
+
+    <!-- 4. AIDU 학습 설정 -->
+    <section class="block" id="aidu-setup" data-reveal>
+      <h2>4. AIDU 머신러닝 학습 설정</h2>
+      <p class="block-intro">모델 학습 화면에서 단계별 설정의 의미를 알아야 합니다. 시험은 "이 조건에 맞게 설정하라"가 자주 나옵니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>설정 항목</th><th>의미 / 주의</th></tr>
+          <tr><td class="hl">작업 데이터 선택</td><td>반드시 <b>전처리 완료(_preprocessed.csv)</b> 파일 선택</td></tr>
+          <tr><td class="hl">데이터 유형</td><td>ID Column(식별자, 학습 제외) / Numeric / Categorical</td></tr>
+          <tr><td class="hl">Output 컬럼</td><td>예측할 <b>종속 변수</b> (분류는 Categorical)</td></tr>
+          <tr><td class="hl">제외 컬럼</td><td>학습에 쓰지 않을 변수 (ID 등)</td></tr>
+          <tr><td class="hl">이상치 제외</td><td>IQR 기준, 모델 학습 단계에서 포함/제외 선택</td></tr>
+          <tr><td class="hl">ML 모델</td><td>최대 5개까지 선택해 비교 가능</td></tr>
+          <tr><td class="hl">학습 데이터 비율</td><td>기본 0.7 (Train/Test 분할)</td></tr>
+          <tr><td class="hl">교차 검증</td><td>분류는 <b>stratified k-fold</b> (클래스 비율 유지)</td></tr>
+          <tr><td class="hl">타겟 불균형 처리</td><td>언더/오버샘플링, SMOTE (분류 전용)</td></tr>
+        </table>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>자주 하는 실수.</b> ID 컬럼(고객ID 등)을 학습에 포함시키면 안 됩니다 — 고유값이라 학습에 의미 없고 결과를 망칩니다. <b>제외 컬럼</b>으로 보내세요.</div>
+      </div>
+    </section>
+
+    <!-- 5. 실습 -->
+    <section class="block" id="practice" data-reveal>
+      <h2>5. 분류 모델 학습 실습 (AIDU)</h2>
+      <div class="practice">
+        <h4>분류 모델 생성 & 비교</h4>
+        <ol>
+          <li>사이드바 → <b>AI 모델 학습</b> → <b>머신러닝 학습</b> 클릭</li>
+          <li>작업 데이터 → <span class="kw">전처리 완료 파일(_preprocessed.csv)</span> 선택</li>
+          <li><b>Output 컬럼</b>: 종속 변수 이동 (예: high_value) → 데이터 유형 <b>Categorical</b></li>
+          <li><b>제외 컬럼</b>: ID·원본 변수 등 이동</li>
+          <li>ML 모델: 여러 개 선택 (예: Logistic / Decision Tree / Random Forest)</li>
+          <li>학습 데이터 비율, 교차검증(stratified) 설정 → <b>학습 시작</b></li>
+          <li>결과 화면에서 각 모델의 <span class="kw">Accuracy 비교</span></li>
+        </ol>
+        <div class="goal">🎯 시험: "정확도 기준 가장 성능 높은 모델은?" → 결과 화면에서 모델별 Accuracy 비교 후 작성.</div>
+      </div>
+    </section>
+
+    <!-- 6. 혼동행렬 (메인 위젯) -->
+    <section class="block" id="confusion" data-reveal>
+      <h2>6. 혼동행렬 ⭐ — 모든 지표의 출발점</h2>
+      <p class="block-intro">분류 결과를 예측 vs 실제로 4칸에 정리한 표입니다. 정확도·정밀도·재현율이 모두 여기서 계산됩니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>약자</th><th>의미</th></tr>
+          <tr><td class="hl">TP</td><td>실제 양성 → 양성으로 <b>올바르게</b> 예측</td></tr>
+          <tr><td class="hl">TN</td><td>실제 부정 → 부정으로 <b>올바르게</b> 예측</td></tr>
+          <tr><td class="hl">FP</td><td>실제 부정 → 양성으로 <b>잘못</b> 예측 (거짓 긍정)</td></tr>
+          <tr><td class="hl">FN</td><td>실제 양성 → 부정으로 <b>잘못</b> 예측 (거짓 부정)</td></tr>
+        </table>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 직접 계산</span>
+        <h4>🧮 혼동행렬 값을 바꾸면 지표가 자동 계산됩니다</h4>
+        <p class="desc">4칸의 숫자를 직접 입력해보세요. 정확도·정밀도·재현율·F1이 실시간으로 계산됩니다.
+        각 지표가 어떤 칸에서 나오는지 손으로 익히는 게 목적입니다.</p>
+        <div id="confusion-demo">
+          <div class="cm-wrap">
+            <div class="cm-grid"></div>
+            <div class="cm-metrics"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 분류 성능 지표 -->
+    <section class="block" id="metrics" data-reveal>
+      <h2>7. 분류 성능 지표</h2>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>지표</th><th>계산</th><th>초점</th></tr>
+          <tr><td class="hl">정확도 Accuracy</td><td>(TP+TN) / 전체</td><td>전체 정답률 (불균형 시 왜곡 주의)</td></tr>
+          <tr><td class="hl">정밀도 Precision</td><td>TP / (TP+FP)</td><td>FP 최소화 — 거짓 긍정 줄이기</td></tr>
+          <tr><td class="hl">재현율 Recall</td><td>TP / (TP+FN)</td><td>FN 최소화 — 놓치지 않기</td></tr>
+          <tr><td class="hl">F1-Score</td><td>조화 평균</td><td>정밀도·재현율 균형 (불균형 데이터)</td></tr>
+          <tr><td class="hl">AUC</td><td>ROC 아래 면적</td><td>임계값 무관, 1에 가까울수록 우수</td></tr>
+        </table>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>정확도의 함정.</b> 데이터가 한 클래스에 쏠려 있으면, 다수 클래스만 찍어도 정확도가 높게 나옵니다.
+        이럴 땐 <b>정밀도·재현율·F1·AUC</b>를 함께 봐야 합니다.</div>
+      </div>
+    </section>
+
+    <!-- 8. 정밀도 vs 재현율 + 위젯 -->
+    <section class="block" id="prec-rec" data-reveal>
+      <h2>8. 정밀도 vs 재현율 — 무엇이 더 중요한가</h2>
+      <p class="block-intro">문제 상황에 따라 더 중요한 지표가 달라집니다. 이 판단은 임계값 조정과도 연결됩니다(Day 1 복습).</p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 상황별 판단</span>
+        <h4>⚖️ 이 문제에선 어떤 지표가 중요할까?</h4>
+        <p class="desc">두 상황을 비교하며 정밀도와 재현율 중 무엇을 중시해야 하는지 익혀보세요.</p>
+        <div id="pr-demo">
+          <div class="pr-tabs">
+            <button class="pr-tab active" data-s="spam">📧 스팸 분류</button>
+            <button class="pr-tab" data-s="disease">🏥 질병 진단</button>
+          </div>
+          <div class="pr-out"></div>
+        </div>
+      </div>
+
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>외우는 한 줄.</b> 잘못 잡으면 손해(FP↓) → <b>정밀도</b> / 놓치면 치명적(FN↓) → <b>재현율</b>.</div>
+      </div>
+    </section>
+
+    <!-- 정리 -->
+    <section class="block" id="wrapup" data-reveal>
+      <h2>오늘 정리 — 한 장 복습</h2>
+      <div class="card">
+        <ul style="margin-left:18px;line-height:2.1;color:var(--ink-soft)">
+          <li>머신러닝 3종: 지도(분류·회귀) / 비지도 / 강화</li>
+          <li>분류 모델 5종: 로지스틱·의사결정나무·KNN·랜덤포레스트·<span class="kw">LGBM(부스팅)</span></li>
+          <li>AIDU 설정: 전처리 파일 선택 / Output은 <span class="kw">Categorical</span> / ID는 제외</li>
+          <li><span class="kw">혼동행렬</span>: TP·TN(정답), FP·FN(오답)이 모든 지표의 출발점</li>
+          <li>정확도=(TP+TN)/전체 / 정밀도=TP/(TP+FP) / 재현율=TP/(TP+FN)</li>
+          <li>정밀도↔FP, 재현율↔FN / 불균형이면 <span class="kw-amber">F1·AUC</span> 함께</li>
+        </ul>
+      </div>
+      <div class="callout tip"><span class="ic">➡️</span>
+        <div class="ctxt"><b>다음 시간(Day 4)</b>은 <b>회귀 모델</b>(연속값 예측)과 딥러닝, 그리고 회귀 평가지표(MAE·RMSE)까지 다룹니다.
+        오늘 익힌 학습 흐름이 거의 그대로 이어집니다.</div>
+      </div>
+    </section>
+
+    <!-- 푸터 네비 -->
+    <nav class="footer-nav">
+      <a class="prev" href="day2.html"><span class="lbl">← DAY 2</span>EDA 실습 + 데이터 전처리</a>
+      <a class="next" href="day4.html"><span class="lbl">DAY 4 →</span>회귀 · 딥러닝 · 모델 평가</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/day3.js"></script>
+</body>
+</html>

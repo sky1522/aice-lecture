@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7일차 · 모의고사 5회 + 총정리 클리닉 | AICE BASIC</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+
+<header class="lec-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="badge" style="background:var(--coral)">DAY 7</span>
+      <div>
+        <div class="title">모의고사 5회 + 총정리 클리닉</div>
+        <div class="sub">최종 모의고사 · 빈출 유형 통합 · 시험 대비 · 교재 p.342–354</div>
+      </div>
+    </div>
+    <a class="nav-home" href="index.html">← 전체 목차</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>오늘의 흐름</h4>
+    <a href="#intro">0. 마지막 날</a>
+    <a href="#mock5">1. 모의고사 5회 (분류)</a>
+    <a href="#freq">2. 빈출 유형 통합 ★</a>
+    <a href="#checklist">3. 시험 직전 체크리스트</a>
+    <a href="#plan">4. 6주 자가복습 플랜 ★</a>
+    <a href="#exam-info">5. 시험 당일 안내</a>
+    <a href="#closing">마무리</a>
+  </aside>
+
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="day-hero" data-reveal>
+      <div class="eyebrow" style="color:var(--coral)">DAY 7 — 2026.07.14 · 마지막 날</div>
+      <h1>여기까지 왔습니다<br>— 마지막 점검과 시험까지의 길</h1>
+      <p class="lead">7일간의 여정이 끝납니다. 오늘은 마지막 모의고사 5회를 풀고, 5회분 전체에서 반복된 핵심을 모읍니다.
+      그리고 <b>강의 후 시험까지 6주를 어떻게 채울지</b> 함께 계획합니다.</p>
+      <div class="day-meta">
+        <span class="chip">📖 교재 <b>p.342–354</b></span>
+        <span class="chip">⏱ <b>5시간</b> (점심 제외)</span>
+        <span class="chip">📝 모의고사 <b>5회</b></span>
+        <span class="chip">🗓 <b>6주 복습 플랜</b></span>
+      </div>
+    </div>
+
+    <!-- 0. 마지막 날 -->
+    <section class="block" id="intro" data-reveal>
+      <h2>0. 마지막 날 — 정리와 계획</h2>
+      <p class="block-intro">오늘 강의가 끝나도 시험은 <span class="kw">8월 28~29일</span>입니다.
+      6주의 공백이 있으니, 오늘 <span class="kw-amber">"혼자 어떻게 이어갈지"</span>를 분명히 하고 끝내는 게 중요합니다.</p>
+      <div class="callout exam"><span class="ic">🎓</span>
+        <div class="ctxt"><b>오늘의 두 목표.</b> ① 5회를 풀고 1~5회 전체에서 반복된 핵심 유형을 머리에 새긴다.
+        ② 시험까지 6주 복습 플랜을 손에 쥐고 나간다. <b>"오늘이 끝이 아니라 시작"</b>입니다.</div>
+      </div>
+    </section>
+
+    <!-- 1. 모의고사 5회 -->
+    <section class="block" id="mock5" data-reveal>
+      <h2>1. 모의고사 5회 — 금융 대출 (분류)</h2>
+      <p class="block-intro">고객의 <span class="kw">90일 연체 여부(delinquent_90d)</span>를 예측하는 <span class="kw">분류</span> 문제입니다.
+      소득·신용점수·대출금액 등으로 연체 위험을 예측합니다.</p>
+
+      <div id="solve-guide7">
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">유형</span><span class="sg-title">학습 유형 판단 (Q1)</span><span class="sg-tag">판단형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            목표가 <code class="inline">delinquent_90d</code>(연체 0/1) → 범주 예측.
+            <div class="sg-ans">정답: 분류(Classification)</div>
+          </div></div>
+        </div>
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">기초</span><span class="sg-title">결측 최다 변수·표준편차 비교 (Q2~Q3)</span><span class="sg-tag">결과 해석형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            • 수치형 중 결측치가 가장 많은 변수 → 그 변수의 결측 개수(Count)<br>
+            • dti_pct vs avg_utilization_pct → <b>표준편차(SD) 더 작은</b> 변수명 (퍼짐 적은 쪽)
+            <div class="sg-ans">접근: 기초정보분석에서 missing·sd 비교</div>
+          </div></div>
+        </div>
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">조건</span><span class="sg-title">이중 조건부 최댓값 (Q4)</span><span class="sg-tag">필터+통계 ★</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            "loan_purpose=특정값 AND gender=남성" 두 조건 동시 필터 → monthly_income 최댓값.
+            <div class="sg-ans">핵심: 두 조건 동시 필터 (3·4회와 같은 함정)</div>
+          </div></div>
+        </div>
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">IQR</span><span class="sg-title">IQR·상관·이상치 (Q5~Q8)</span><span class="sg-tag">결과 해석형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            • loan_amount IQR = Q3−Q1 (기초통계)<br>
+            • credit_score와 가장 강한 <b>음(−)의 상관</b> 변수 → 히트맵에서 가장 작은 음수<br>
+            • 무직 AND 전세 → interest_rate 최솟값 / 사무직 → term_months 이상치 개수(박스차트)
+            <div class="sg-ans">도구: 기초통계·히트맵·박스차트</div>
+          </div></div>
+        </div>
+        <div class="sg-item">
+          <div class="sg-head"><span class="sg-num">전처리</span><span class="sg-title">median·constant 대치 (Q9~Q10)</span><span class="sg-tag">단계 선택형</span><span class="sg-arrow">▶</span></div>
+          <div class="sg-body"><div class="sg-content">
+            • monthly_income 결측 → <b>median</b> 대치 → 저장 → 새 컬럼 Q1<br>
+            • credit_score 결측 → <b>constant 600</b> 대치 → 새 컬럼 평균(Mean)<br>
+            (constant는 평균·중앙값이 아닌 <b>지정 상수</b>로 채우는 방식)
+            <div class="sg-ans">방식: median / constant 구분 후 새 컬럼 통계</div>
+          </div></div>
+        </div>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>5회 포인트.</b> Q10의 <b>constant 대치</b>는 자주 놓치는 유형입니다 — "600으로 대치"처럼 특정 값을 지정하면 mean/median이 아니라 <b>constant</b>를 선택해야 합니다.</div>
+      </div>
+    </section>
+
+    <!-- 2. 빈출 유형 통합 (메인 위젯) -->
+    <section class="block" id="freq" data-reveal>
+      <h2>2. 1~5회 빈출 유형 통합 ★</h2>
+      <p class="block-intro">5회분 모의고사를 관통하는 핵심 유형들입니다. <span class="kw">출제 빈도 순</span>으로 정렬했습니다.
+      이 목록이 곧 <span class="kw-amber">시험 직전 우선순위</span>입니다.</p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 2 · 빈출 유형 맵</span>
+        <h4>📊 회차를 관통한 핵심 유형 (출제 빈도)</h4>
+        <p class="desc">매 회차 반복된 유형일수록 막대가 깁니다. 빈도 높은 것부터 확실히 잡으세요.</p>
+        <div id="freq-map"></div>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>5/5회 단골.</b> 기초정보분석 · 박스차트 · 조건부 통계 · 결측치 대치 · 유형 판단 · 모델 학습 —
+        이 6가지는 <b>매 회차</b> 나옵니다. 여기서 안 틀리는 게 합격선의 핵심입니다.</div>
+      </div>
+    </section>
+
+    <!-- 3. 시험 직전 체크리스트 (위젯) -->
+    <section class="block" id="checklist" data-reveal>
+      <h2>3. 시험 직전 체크리스트</h2>
+      <p class="block-intro">시험 전날·당일 아침에 펼쳐놓고 하나씩 확인하세요. <span class="kw">손이 기억하는지</span> 점검하는 용도입니다.</p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 자가 점검</span>
+        <h4>✅ 하나씩 체크하며 최종 점검</h4>
+        <p class="desc">각 항목을 떠올려보고, 막힘없이 설명되면 체크하세요. 빈 항목이 곧 마지막 복습 포인트입니다.</p>
+        <div id="final-check">
+          <div class="fc-bar"><div class="fc-fill"></div></div>
+          <div class="fc-count"></div>
+          <div class="fc-groups"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 6주 복습 플랜 (위젯) -->
+    <section class="block" id="plan" data-reveal>
+      <h2>4. 6주 자가복습 플랜 ★</h2>
+      <p class="block-intro">강의 종료(7/14) 후 시험(8/28~29)까지 약 6주. <span class="kw-amber">공백을 방치하면 감이 떨어집니다.</span>
+      주차별로 무엇을 할지 미리 정해두세요.</p>
+
+      <div id="review-plan"></div>
+
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt"><b>핵심 원칙.</b> 새로운 걸 더 배우려 하지 말고, <b>이미 배운 것을 손에 익히는</b> 데 집중하세요.
+        AICE는 지식이 아니라 <b>수행 속도와 정확도</b> 시험입니다. 주 2~3회 AIDU를 직접 만지는 게 가장 효과적입니다.</div>
+      </div>
+    </section>
+
+    <!-- 5. 시험 당일 안내 -->
+    <section class="block" id="exam-info" data-reveal>
+      <h2>5. 시험 당일 안내</h2>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>항목</th><th>내용</th></tr>
+          <tr><td class="hl">일시</td><td>2026.08.28~29</td></tr>
+          <tr><td class="hl">문항·시간</td><td>15문제 / 60분</td></tr>
+          <tr><td class="hl">합격</td><td>100점 만점 중 <b>80점</b></td></tr>
+          <tr><td class="hl">방식</td><td>온라인 비대면 (AIDU)</td></tr>
+          <tr><td class="hl">유효기간</td><td>3년</td></tr>
+        </table>
+      </div>
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">🌐</span><h4>환경 점검</h4><p>인터넷·브라우저·웹캠 등 사전 테스트 필수</p></div>
+        <div class="mini-card"><span class="ic">🪪</span><h4>신분 확인</h4><p>본인 인증·신분증 준비</p></div>
+        <div class="mini-card"><span class="ic">⏰</span><h4>여유 입실</h4><p>시작 전 충분히 일찍 접속</p></div>
+        <div class="mini-card"><span class="ic">🧘</span><h4>전날 컨디션</h4><p>무리한 신규 학습보다 충분한 휴식</p></div>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt">시험 방식·일정·환경 요건은 변경될 수 있으니, 응시 전 <b>KT AICE 공식 안내</b>를 반드시 직접 확인하세요.</div>
+      </div>
+    </section>
+
+    <!-- 마무리 -->
+    <section class="block" id="closing" data-reveal>
+      <h2>마무리 — 7일을 돌아보며</h2>
+      <div class="card">
+        <p class="tight" style="font-weight:600;color:var(--teal-deep);font-size:15px">우리가 함께한 7일</p>
+        <ul style="margin-left:18px;line-height:2;color:var(--ink-soft)">
+          <li><b>Day 1~2</b> — AI·데이터 기초, EDA와 전처리로 데이터를 보는 눈</li>
+          <li><b>Day 3~4</b> — 분류·회귀·딥러닝 모델을 만들고 결과를 읽는 손</li>
+          <li><b>Day 5~7</b> — 모의고사 5회로 실전 감각과 시간 관리</li>
+        </ul>
+      </div>
+      <div class="callout tip"><span class="ic">🌟</span>
+        <div class="ctxt"><b>마지막 한마디.</b> AICE BASIC은 <b>"해본 사람"</b>이 붙는 시험입니다.
+        오늘까지 직접 손으로 돌려본 모든 과정이 그대로 점수가 됩니다. 6주 플랜대로 꾸준히 이어가면 충분합니다.
+        <b>8월에 좋은 결과 있길 바랍니다. 수고 많으셨습니다! 🎉</b></div>
+      </div>
+    </section>
+
+    <!-- 푸터 네비 -->
+    <nav class="footer-nav">
+      <a class="prev" href="day6.html"><span class="lbl">← DAY 6</span>모의고사 3·4회</a>
+      <a class="next" href="index.html"><span class="lbl">전체 목차 →</span>강의 홈으로</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/day7.js"></script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1일차 · AI와 데이터 기초 + EDA 입문 | AICE BASIC</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+
+<header class="lec-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="badge">DAY 1</span>
+      <div>
+        <div class="title">AI와 데이터 기초 + EDA 입문</div>
+        <div class="sub">Part 1 전체 · Part 2 Ch1~Ch3(개념) · 교재 p.26–73</div>
+      </div>
+    </div>
+    <a class="nav-home" href="index.html">← 전체 목차</a>
+  </div>
+</header>
+
+<div class="layout">
+  <!-- 사이드 목차 -->
+  <aside class="toc">
+    <h4>오늘의 흐름</h4>
+    <a href="#intro">0. 오리엔테이션</a>
+    <a href="#ai-basic">1. 인공지능이란</a>
+    <a href="#ai-judge">2. AI의 판단 방식</a>
+    <a href="#ai-wrong">3. AI가 틀리는 이유</a>
+    <a href="#process">4. 문제 해결 6단계</a>
+    <a href="#data">5. 데이터의 이해</a>
+    <a href="#data-type">6. 데이터 유형</a>
+    <a href="#aidu">7. AIDU 시작하기</a>
+    <a href="#qtype">8. 문제 유형 판단</a>
+    <a href="#eda">9. EDA 입문</a>
+    <a href="#wrapup">오늘 정리</a>
+  </aside>
+
+  <!-- 본문 -->
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="day-hero" data-reveal>
+      <div class="eyebrow">DAY 1 — 2026.07.06</div>
+      <h1>AI는 데이터로 배운다<br>— 기초 개념부터 AIDU 첫 실행까지</h1>
+      <p class="lead">오늘은 이론을 빠르게 훑고, AIDU에 직접 접속해 데이터를 띄워보는 것까지 갑니다.
+      개념은 시험에 필요한 만큼만, 손은 첫날부터 움직입니다.</p>
+      <div class="day-meta">
+        <span class="chip">📖 교재 <b>p.26–73</b></span>
+        <span class="chip">⏱ <b>5시간</b> (점심 제외)</span>
+        <span class="chip">🎯 도달점 <b>EDA 개념까지</b></span>
+        <span class="chip">💻 <b>AIDU 첫 실행</b></span>
+      </div>
+    </div>
+
+    <!-- 0. OT -->
+    <section class="block" id="intro" data-reveal>
+      <h2>0. 오리엔테이션 — 이 시험의 정체</h2>
+      <p class="block-intro">AICE BASIC은 <span class="kw">이론 암기 시험이 아니라 AIDU 실습 시험</span>입니다.
+      "버튼을 정확한 순서로 누르고, 결과 화면에서 값을 찾아내는" 능력을 평가합니다.</p>
+
+      <div class="card-grid cols-3">
+        <div class="mini-card"><span class="ic">📝</span><h4>15문제 / 60분</h4><p>문제당 약 4분. 고민보다 실행 속도가 중요</p></div>
+        <div class="mini-card"><span class="ic">✅</span><h4>80점 합격</h4><p>온라인 비대면 · 자격 3년 유효</p></div>
+        <div class="mini-card"><span class="ic">🖱️</span><h4>노코드 (AIDU)</h4><p>코딩 없이 마우스 클릭만으로 분석·모델링</p></div>
+      </div>
+
+      <h3 class="sub">시험 문제 3가지 유형</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>유형</th><th>무엇을 하나</th><th>핵심</th></tr>
+          <tr><td class="hl">단계 선택형</td><td>지시대로 AIDU 기능을 순서대로 실행</td><td>정확한 순서 수행</td></tr>
+          <tr><td class="hl">결과 해석형</td><td>결과 화면에서 조건에 맞는 값 찾기</td><td>화면 빠르게 읽기</td></tr>
+          <tr><td class="hl">문제 유형 판단형</td><td>분류 vs 회귀 구분</td><td>목표 변수 형태 파악</td></tr>
+        </table>
+      </div>
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt"><b>오늘의 약속.</b> 모든 개념은 "시험에서 어떻게 나오는가"로 연결합니다. 외우는 게 아니라 손에 익힙니다.</div>
+      </div>
+    </section>
+
+    <!-- 1. 인공지능이란 -->
+    <section class="block" id="ai-basic" data-reveal>
+      <h2>1. 인공지능이란 무엇인가</h2>
+      <p class="block-intro">AI를 두 축으로 나눠 봅니다. <span class="kw">능력의 범위</span>(약/강)와
+      <span class="kw">작동 방식</span>(규칙 기반 / 머신러닝).</p>
+
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">🎯</span><h4>약한 AI <span style="font-size:12px;color:var(--amber)">← AICE 범위</span></h4>
+          <p>특정 작업에 특화. 번역·추천·이미지 분류 등 우리가 쓰는 거의 모든 AI</p></div>
+        <div class="mini-card"><span class="ic">🌐</span><h4>강한 AI</h4>
+          <p>인간 수준의 범용 지능. 아직 가설 단계 (시험 범위 아님)</p></div>
+      </div>
+
+      <h3 class="sub">규칙 기반 vs 머신러닝</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>구분</th><th>규칙 기반</th><th>머신러닝</th></tr>
+          <tr><td class="hl">방식</td><td>사람이 If-Then 규칙을 직접 작성</td><td><span class="kw">데이터로부터 규칙을 자동 학습</span></td></tr>
+          <tr><td class="hl">예시</td><td>"온도 28도↑면 에어컨 ON"</td><td>과거 데이터로 "언제 켜는지" 패턴 학습</td></tr>
+          <tr><td class="hl">한계</td><td>경우의 수가 많으면 규칙 폭발</td><td>데이터 품질에 성능이 좌우됨</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. AI 판단 방식 + 임계값 위젯 -->
+    <section class="block" id="ai-judge" data-reveal>
+      <h2>2. AI는 어떻게 판단할까 — 확률과 임계값</h2>
+      <p class="block-intro">AI는 "맞다/아니다"를 단정하지 않습니다. <span class="kw">0~1 사이 확률</span>로 답하고,
+      그 확률을 <span class="kw">임계값(Threshold)</span>으로 잘라 최종 분류를 정합니다. 기본값은 0.5.</p>
+
+      <p>예를 들어 해지 확률이 0.55인 고객은, 임계값이 0.5면 '해지'로, 0.6이면 '유지'로 분류됩니다.
+      <span class="kw-amber">같은 모델, 같은 확률이어도 임계값에 따라 결과가 바뀝니다.</span></p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 직접 조작</span>
+        <h4>🎚 임계값을 움직여 보세요</h4>
+        <p class="desc">가상 고객 8명의 '해지 확률'입니다. 슬라이더로 임계값을 바꾸면 누가 '해지'로 분류되는지 실시간으로 달라집니다.</p>
+        <div id="threshold-demo">
+          <div class="th-control">
+            <label>임계값</label>
+            <input type="range" class="th-slider" min="0.1" max="0.95" step="0.01" value="0.5">
+            <span class="th-val">0.50</span>
+          </div>
+          <div class="th-grid"></div>
+          <div class="th-stat"></div>
+        </div>
+      </div>
+
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>시험 연결.</b> 질병 진단처럼 <b>놓치면 안 되는 문제</b>는 임계값을 낮춰 더 많이 잡고,
+        오탐이 비싼 문제는 임계값을 높입니다. 이 감각이 뒤에 배울 정밀도·재현율로 이어집니다.</div>
+      </div>
+    </section>
+
+    <!-- 3. AI가 틀리는 이유 -->
+    <section class="block" id="ai-wrong" data-reveal>
+      <h2>3. AI는 왜 틀릴 수 있는가 — 5가지 이유</h2>
+      <p class="block-intro">AI의 결과는 절대적 정답이 아니라 <span class="kw">데이터·설정·환경에 따라 달라지는 예측</span>입니다.</p>
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">1️⃣</span><h4>데이터 부족</h4><p>충분한 패턴을 찾을 만큼의 데이터가 없음</p></div>
+        <div class="mini-card"><span class="ic">2️⃣</span><h4>데이터 품질 저하</h4><p><code class="inline">Garbage In, Garbage Out</code> — 나쁜 입력 = 나쁜 결과</p></div>
+        <div class="mini-card"><span class="ic">3️⃣</span><h4>임계값 설정</h4><p>기준을 어떻게 잡느냐에 따라 결과가 달라짐</p></div>
+        <div class="mini-card"><span class="ic">4️⃣</span><h4>과적합 (Overfitting)</h4><p>학습 데이터만 잘 맞고 새 데이터엔 약함</p></div>
+        <div class="mini-card"><span class="ic">5️⃣</span><h4>환경 변화</h4><p>트렌드·행동이 바뀌면 기존 패턴이 무효화됨</p></div>
+      </div>
+      <div class="callout tip"><span class="ic">🔁</span>
+        <div class="ctxt"><b>4번 과적합</b>은 오늘만 가볍게 짚고, Day 4에서 해결법(드롭아웃·교차검증)까지 깊게 다룹니다.</div>
+      </div>
+    </section>
+
+    <!-- 4. 문제 해결 6단계 -->
+    <section class="block" id="process" data-reveal>
+      <h2>4. AI 문제 해결의 전체 흐름 — 6단계</h2>
+      <p class="block-intro">AI는 즉흥이 아니라 <span class="kw">정해진 순서</span>를 따릅니다. 한 단계가 부실하면 다음 단계가 무너집니다.
+      이 6단계가 곧 앞으로 7일간 우리가 배울 목차이기도 합니다.</p>
+
+      <div class="card">
+        <p style="font-size:17px;font-weight:600;color:var(--teal-deep);text-align:center;margin:0;line-height:2.2">
+        ① 문제 정의 &nbsp;→&nbsp; ② 데이터 수집 &nbsp;→&nbsp; ③ 데이터 전처리<br>
+        &nbsp;→&nbsp; ④ 데이터 분석(EDA) &nbsp;→&nbsp; ⑤ 모델 학습 &nbsp;→&nbsp; ⑥ 성능 평가</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>단계</th><th>하는 일</th><th>배우는 날</th></tr>
+          <tr><td class="hl">① 문제 정의</td><td>무엇을 예측? 분류인가 회귀인가</td><td>Day 1</td></tr>
+          <tr><td class="hl">② 데이터 수집</td><td>관련 데이터 확보</td><td>Day 1</td></tr>
+          <tr><td class="hl">③ 전처리</td><td>결측치·인코딩·스케일링</td><td>Day 2</td></tr>
+          <tr><td class="hl">④ 분석(EDA)</td><td>시각화·상관관계로 데이터 파악</td><td>Day 1–2</td></tr>
+          <tr><td class="hl">⑤ 모델 학습</td><td>분류/회귀/딥러닝 모델 생성</td><td>Day 3–4</td></tr>
+          <tr><td class="hl">⑥ 성능 평가</td><td>정확도·MAE 등 지표 확인</td><td>Day 4</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 데이터의 이해 -->
+    <section class="block" id="data" data-reveal>
+      <h2>5. 데이터는 AI에게 무엇인가</h2>
+      <p class="block-intro">AI는 스스로 경험하지 않습니다. <span class="kw">데이터가 곧 AI의 경험이자 판단 기준</span>입니다.
+      데이터가 없으면 아무리 좋은 알고리즘도 무용지물입니다.</p>
+
+      <h3 class="sub">"데이터는 많을수록 좋다"는 함정</h3>
+      <p>결론부터: <span class="kw-amber">양보다 질과 구성이 중요</span>합니다. 100만 건이어도 특정 연령대에 쏠려 있으면
+      그 범위 밖에서는 예측이 빗나갑니다. 반대로 양이 적어도 균형 잡힌 데이터면 안정적입니다.</p>
+
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">⚖️</span><h4>균형성</h4><p>특정 집단에 쏠리지 않았는가</p></div>
+        <div class="mini-card"><span class="ic">✔️</span><h4>신뢰성</h4><p>음수 매출, 누락 값 등 오류는 없는가</p></div>
+        <div class="mini-card"><span class="ic">🎯</span><h4>관련성</h4><p>문제와 직접 연결된 데이터인가</p></div>
+        <div class="mini-card"><span class="ic">🕐</span><h4>현재성</h4><p>지금의 현실을 반영하는가</p></div>
+      </div>
+      <div class="callout tip"><span class="ic">🔗</span>
+        <div class="ctxt">"좋은 데이터의 기준을 맞추는 작업"이 바로 <b>Day 2의 전처리</b>입니다. 오늘 이 개념이 내일로 이어집니다.</div>
+      </div>
+    </section>
+
+    <!-- 6. 데이터 유형 + 분류 위젯 -->
+    <section class="block" id="data-type" data-reveal>
+      <h2>6. 데이터 유형 — 수치형 vs 범주형</h2>
+      <p class="block-intro">AI는 데이터 유형에 따라 처리 방식이 달라집니다. 이 구분이 전처리·모델 선택의 출발점입니다.</p>
+
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>대분류</th><th>세부</th><th>설명 · 예시</th></tr>
+          <tr><td class="hl" rowspan="2">수치형<br>(계산 가능)</td><td>연속형</td><td>끊김 없이 이어짐 — 키, 온도, 매출</td></tr>
+          <tr><td>이산형</td><td>셀 수 있는 정수 — 구매 횟수, 방문 수</td></tr>
+          <tr><td class="hl" rowspan="2">범주형<br>(종류·구분)</td><td>순서형</td><td>순서 있음 — 평점(상/중/하)</td></tr>
+          <tr><td>명목형</td><td>순서 없음 — 성별, 지역, 상품 종류</td></tr>
+        </table>
+      </div>
+
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>대표 함정 — 회원 등급(1·2·3).</b> 숫자로 보이지만 크기·계산에 의미가 없으므로
+        <b>범주형</b>입니다. 시험에 자주 등장하니 반드시 기억하세요.</div>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 분류 연습</span>
+        <h4>🗂 이 데이터는 수치형? 범주형?</h4>
+        <p class="desc">제시되는 변수를 보고 유형을 골라보세요. 회원 등급 함정을 잡을 수 있는지 확인합니다.</p>
+        <div id="data-sorter">
+          <div class="ds-body">
+            <div class="ds-progress"></div>
+            <div class="ds-item"></div>
+            <div class="ds-opts">
+              <button class="ds-btn" data-v="수치형">수치형</button>
+              <button class="ds-btn" data-v="범주형">범주형</button>
+            </div>
+            <div class="ds-feedback"></div>
+            <button class="ds-next">다음 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. AIDU 시작 (실습) -->
+    <section class="block" id="aidu" data-reveal>
+      <h2>7. AIDU 시작하기 — 첫 실행 (실습)</h2>
+      <p class="block-intro">이제 손을 움직입니다. AIDU는 <span class="kw">코딩 없이</span> 데이터 분석부터 모델 개발까지
+      가능한 노코드 도구입니다. PC에 설치해 오프라인에서 무료로 사용합니다.</p>
+
+      <div class="practice">
+        <h4>AIDU 설치 & 데이터 불러오기</h4>
+        <ol>
+          <li><code class="inline">aicestudy.com</code> 접속 → 회원가입 / 로그인</li>
+          <li>상단 메뉴 <b>AICE 학습 → AI Studio</b> 이동</li>
+          <li><b>[AIDU 다운로드]</b> 버튼 → 설치 파일 실행 → 설치 완료</li>
+          <li>내 PC에서 AIDU 실행</li>
+          <li>데이터 가져오기 → <code class="inline">titanic.csv</code> 업로드
+            <ul style="margin:6px 0 0 18px;color:var(--ink-faint)">
+              <li>인코딩: UTF-8 / Cp949 / EUC-KR 중 선택</li>
+              <li>구분자: Comma / Tab / Pipe</li>
+            </ul>
+          </li>
+          <li>데이터 구조 확인 (행·열, 컬럼명)</li>
+        </ol>
+        <div class="goal">🎯 <b>오늘의 도달점:</b> "AIDU에 데이터를 띄우고 화면 구성을 파악한다"까지.
+        시험에서는 데이터가 이미 업로드돼 있지만, 직접 해봐야 화면이 손에 익습니다.</div>
+      </div>
+
+      <div class="callout tip"><span class="ic">🖥️</span>
+        <div class="ctxt"><b>화면 구성.</b> 좌측은 <b>설정 영역</b>, 우측은 <b>조회/결과 영역</b>. 이 좌-우 구조는 EDA·전처리·모델링 내내 동일합니다.</div>
+      </div>
+    </section>
+
+    <!-- 8. 문제 유형 판단 + 퀴즈 -->
+    <section class="block" id="qtype" data-reveal>
+      <h2>8. 문제 유형 판단하기 — 분류 vs 회귀</h2>
+      <p class="block-intro">AI 문제의 출발점. <span class="kw">목표 변수(예측 대상)가 어떤 형태인가</span>로 결정됩니다.
+      여기서 틀리면 이후 전처리·모델 선택이 전부 어긋납니다.</p>
+
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">🏷️</span><h4>분류 (Classification)</h4>
+          <p>결과가 <b>범주</b> — 해지/유지, 스팸/정상, 개/고양이/새<br><span style="color:var(--amber)">"구분"을 예측</span></p></div>
+        <div class="mini-card"><span class="ic">📈</span><h4>회귀 (Regression)</h4>
+          <p>결과가 <b>연속 수치</b> — 가격, 기온, 사용량<br><span style="color:var(--amber)">"값"을 예측</span></p></div>
+      </div>
+
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>판단 한 줄 요령.</b> 목표 변수가 <b>"~여부 / ~인지 아닌지 / 어느 종류"</b> → 분류,
+        <b>"얼마 / 몇 개 / 몇 도"</b> → 회귀.</div>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 판단 퀴즈</span>
+        <h4>🧩 분류일까, 회귀일까?</h4>
+        <p class="desc">6개의 상황을 보고 직접 판단해보세요. 시험의 '문제 유형 판단형'을 그대로 연습합니다.</p>
+        <div id="type-quiz">
+          <div class="tq-body">
+            <div class="tq-progress"></div>
+            <div class="tq-question"></div>
+            <div class="tq-opts">
+              <button class="tq-opt" data-v="분류">분류</button>
+              <button class="tq-opt" data-v="회귀">회귀</button>
+            </div>
+            <div class="tq-feedback"></div>
+            <button class="tq-next">다음 문제 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EDA 입문 -->
+    <section class="block" id="eda" data-reveal>
+      <h2>9. 탐색적 데이터 분석(EDA) 입문 — 개념까지</h2>
+      <p class="block-intro">모델 버튼을 누르기 전에 <span class="kw">데이터를 먼저 들여다보는 단계</span>입니다.
+      오늘은 "무엇을·왜 보는가"까지. 실제 그래프를 그려 값을 읽는 본격 실습은 <b>Day 2</b>에서 합니다.</p>
+
+      <h3 class="sub">EDA에서 먼저 확인할 것</h3>
+      <ol style="margin-left:20px;color:var(--ink-soft);font-size:15px;line-height:2">
+        <li>열 이름과 <b>목표 변수</b>가 무엇인지</li>
+        <li>각 열이 <b>수치형인지 범주형인지</b></li>
+        <li><b>결측치</b>(비어 있는 값)가 있는지</li>
+        <li>값의 범위가 비정상적으로 크거나 작은지</li>
+      </ol>
+
+      <h3 class="sub">기초통계 — 데이터의 건강검진</h3>
+      <p>평균·중앙값·표준편차·최소/최대·사분위수를 통해 데이터가 정상인지 빠르게 점검합니다.
+      나이 최댓값이 999라면? → 입력 오류 의심. 표준편차가 비정상적으로 크면? → 이상치 의심.</p>
+
+      <h3 class="sub">상관관계 — 변수끼리의 관계</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>상관계수 (r)</th><th>의미</th></tr>
+          <tr><td class="hl">+1에 가까움</td><td>강한 양의 관계 (함께 증가)</td></tr>
+          <tr><td class="hl">0에 가까움</td><td>뚜렷한 관계 약함/없음</td></tr>
+          <tr><td class="hl">−1에 가까움</td><td>강한 음의 관계 (반대로 움직임)</td></tr>
+        </table>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>다중공선성 & 인과 ≠ 상관.</b> 상관계수가 매우 높은(±0.8↑) 두 변수를 함께 쓰면
+        각 변수의 영향력 구분이 어려워집니다. 또한 <b>상관관계가 있다고 인과관계는 아닙니다.</b></div>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>시험 필수 습관.</b> 기초정보분석·시각화 시 반드시
+        <b>데이터 범위를 최대값(전체)으로</b> 설정하세요. 일부만 분석하면 정답이 달라집니다.</div>
+      </div>
+    </section>
+
+    <!-- 정리 -->
+    <section class="block" id="wrapup" data-reveal>
+      <h2>오늘 정리 — 한 장 복습</h2>
+      <div class="card">
+        <ul style="margin-left:18px;line-height:2.1;color:var(--ink-soft)">
+          <li>AICE BASIC = <span class="kw">AIDU 노코드 실습 시험</span> (15문제·60분·80점)</li>
+          <li>AI는 <span class="kw">확률로 판단</span>하고 <span class="kw">임계값(0.5)</span>으로 분류를 가른다</li>
+          <li>AI가 틀리는 5이유: 데이터 부족·품질·임계값·과적합·환경변화</li>
+          <li>문제 해결 6단계: 정의→수집→전처리→분석→학습→평가</li>
+          <li>데이터는 <span class="kw-amber">양보다 질·구성</span> / 회원등급은 <span class="kw-amber">범주형</span></li>
+          <li>목표 변수가 <span class="kw">범주형→분류</span>, <span class="kw">연속형→회귀</span></li>
+          <li>EDA는 모델 전에 데이터를 점검하는 단계 / <span class="kw">데이터 범위 전체 설정</span></li>
+        </ul>
+      </div>
+      <div class="callout tip"><span class="ic">➡️</span>
+        <div class="ctxt"><b>다음 시간(Day 2)</b>은 오늘 개념만 잡은 EDA를 <b>직접 그래프로 그려 값을 읽고</b>,
+        전처리 전 과정을 손으로 돌립니다. 시험 점수가 가장 많이 갈리는 핵심 구간입니다.</div>
+      </div>
+    </section>
+
+    <!-- 푸터 네비 -->
+    <nav class="footer-nav">
+      <a class="prev disabled" href="#"><span class="lbl">PREV</span>이전 강의 없음</a>
+      <a class="next" href="day2.html"><span class="lbl">DAY 2 →</span>EDA 실습 + 데이터 전처리</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/day1.js"></script>
+</body>
+</html>

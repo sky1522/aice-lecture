@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4일차 · 회귀 · 딥러닝 · 모델 평가 | AICE BASIC</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress-bar"></div>
+
+<header class="lec-header">
+  <div class="wrap">
+    <div class="brand">
+      <span class="badge">DAY 4</span>
+      <div>
+        <div class="title">회귀 · 딥러닝 · 모델 평가</div>
+        <div class="sub">Part 3 Ch1 회귀~Ch3 평가 · 교재 p.195–261</div>
+      </div>
+    </div>
+    <a class="nav-home" href="index.html">← 전체 목차</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <h4>오늘의 흐름</h4>
+    <a href="#intro">0. 오늘의 무게중심</a>
+    <a href="#regression">1. 회귀 실습</a>
+    <a href="#reg-metric">2. 회귀 평가지표 ★</a>
+    <a href="#unsupervised">3. 비지도·강화 (빠르게)</a>
+    <a href="#deeplearning">4. 딥러닝 핵심</a>
+    <a href="#dl-setup">5. 딥러닝 학습 설정</a>
+    <a href="#overfit">6. 과적합·과소적합 ★</a>
+    <a href="#cv-imbalance">7. 교차검증·불균형</a>
+    <a href="#dl-eval">8. 딥러닝 손실함수</a>
+    <a href="#wrapup">오늘 정리</a>
+  </aside>
+
+  <main class="content">
+
+    <!-- HERO -->
+    <div class="day-hero" data-reveal>
+      <div class="eyebrow">DAY 4 — 2026.07.09</div>
+      <h1>가장 많은 걸 다루는 날<br>— 회귀부터 딥러닝, 평가까지</h1>
+      <p class="lead">오늘은 분량이 많습니다. 하지만 핵심은 분명합니다. 회귀 실습과 평가지표,
+      딥러닝 학습 설정에 집중하고, <b>비지도·강화학습은 개념만</b> 빠르게 훑습니다.</p>
+      <div class="day-meta">
+        <span class="chip">📖 교재 <b>p.195–261</b></span>
+        <span class="chip">⏱ <b>5시간</b> (점심 제외)</span>
+        <span class="chip">🎯 <b>회귀·딥러닝·평가</b></span>
+        <span class="chip">⚡ 가장 <b>빡빡한 날</b></span>
+      </div>
+    </div>
+
+    <!-- 0. 무게중심 -->
+    <section class="block" id="intro" data-reveal>
+      <h2>0. 오늘의 무게중심 — 선택과 집중</h2>
+      <p class="block-intro">양이 많으니 강약 조절이 중요합니다. 시험 비중에 맞춰 시간을 배분합니다.</p>
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">🎯</span><h4>집중 (실습·시험 단골)</h4><p>회귀 모델 생성 / MAE·RMSE / 과적합 판단 / 딥러닝 설정·손실함수</p></div>
+        <div class="mini-card"><span class="ic">💨</span><h4>빠르게 (개념만)</h4><p>비지도학습(군집·차원축소) / 강화학습 / 딥러닝 내부 수식</p></div>
+      </div>
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt">회귀는 Day 3 분류와 학습 흐름이 거의 같습니다. <b>Output 유형과 평가지표</b>만 다르다고 보면 됩니다.</div>
+      </div>
+    </section>
+
+    <!-- 1. 회귀 실습 -->
+    <section class="block" id="regression" data-reveal>
+      <h2>1. 회귀 실습 — 연속값 예측</h2>
+      <p class="block-intro">회귀는 <span class="kw">연속적인 숫자</span>를 예측합니다(가격, 임대료, 온도).
+      대표 모델은 <span class="kw">선형 회귀(Linear Regression)</span>입니다.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>구분</th><th>분류 (Day 3)</th><th>회귀 (오늘)</th></tr>
+          <tr><td class="hl">예측 대상</td><td>범주</td><td>연속 수치</td></tr>
+          <tr><td class="hl">Output 데이터 유형</td><td>Categorical</td><td><b>Numeric</b></td></tr>
+          <tr><td class="hl">교차검증</td><td>stratified k-fold</td><td>k-fold</td></tr>
+          <tr><td class="hl">평가지표</td><td>정확도·F1·AUC</td><td><b>MAE·MSE·RMSE</b></td></tr>
+        </table>
+      </div>
+      <div class="practice">
+        <h4>회귀 모델 학습 (AIDU)</h4>
+        <ol>
+          <li>AI 모델 학습 → 머신러닝 학습</li>
+          <li>전처리 완료 파일 선택 → <b>Output 컬럼</b>(예: 월임대료) → 데이터 유형 <span class="kw">Numeric</span></li>
+          <li>제외 컬럼: ID(예: 매물ID) 이동</li>
+          <li>모델 선택(Linear Regression 등) → 학습 시작</li>
+          <li>결과 화면에서 <b>MAE·RMSE·R²</b> 확인</li>
+        </ol>
+        <div class="goal">🎯 분류와 차이는 단 둘 — Output 유형이 <b>Numeric</b>, 평가지표가 <b>오차 기반</b>.</div>
+      </div>
+      <div class="callout tip"><span class="ic">💡</span>
+        <div class="ctxt"><b>선형 회귀</b>: 입력과 출력 관계를 직선으로 가정. 구조 단순·해석 쉬움. 단, 비선형 관계엔 약하고 <b>이상치에 민감</b>.</div>
+      </div>
+    </section>
+
+    <!-- 2. 회귀 평가지표 (메인 위젯) -->
+    <section class="block" id="reg-metric" data-reveal>
+      <h2>2. 회귀 평가지표 ★ — MAE · MSE · RMSE</h2>
+      <p class="block-intro">회귀는 정답/오답이 아니라 <span class="kw">예측값과 실제값의 오차 크기</span>로 평가합니다.
+      세 지표 모두 <span class="kw-amber">작을수록 좋습니다.</span></p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>지표</th><th>계산</th><th>특징</th></tr>
+          <tr><td class="hl">MAE</td><td>절댓값 평균</td><td>원래 단위, <b>이상치 영향 적음</b></td></tr>
+          <tr><td class="hl">MSE</td><td>제곱 평균</td><td>단위², <b>큰 오차에 민감</b> (손실함수로 사용)</td></tr>
+          <tr><td class="hl">RMSE</td><td>√MSE</td><td>원래 단위, 해석 쉬움 (가장 널리 사용)</td></tr>
+        </table>
+      </div>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 오차 체감</span>
+        <h4>📐 오차가 커지면 지표가 어떻게 변할까</h4>
+        <p class="desc">예측 정확도를 바꿔가며 MAE·MSE·RMSE가 어떻게 달라지는지 보세요.
+        특히 "이상치" 케이스에서 MSE·RMSE가 치솟는 걸 확인하세요.</p>
+        <div id="reg-metrics">
+          <div class="d4-tabs">
+            <button class="d4-tab reg-tab" data-lv="0">예측 정확</button>
+            <button class="d4-tab reg-tab active" data-lv="1">보통 오차</button>
+            <button class="d4-tab reg-tab" data-lv="2">이상치 있음</button>
+          </div>
+          <div class="reg-wrap">
+            <div class="reg-table"></div>
+            <div class="reg-out"></div>
+          </div>
+          <div class="reg-note"></div>
+        </div>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>시험 유형.</b> "MSE 값을 확인하고 작성", "두 회귀 모델 중 R²가 더 높은 모델은?" — 결과 화면에서 값을 읽습니다.</div>
+      </div>
+    </section>
+
+    <!-- 3. 비지도·강화 (빠르게) -->
+    <section class="block" id="unsupervised" data-reveal>
+      <h2>3. 비지도학습 · 강화학습 — 개념만 빠르게</h2>
+      <p class="block-intro">시험 비중이 낮으니 <span class="kw">"이런 게 있다"</span> 수준으로 정리합니다.</p>
+
+      <h3 class="sub">비지도학습 — 군집화</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>방법</th><th>군집 수 지정</th><th>특징</th></tr>
+          <tr><td class="hl">K-Means</td><td><b>필수</b></td><td>중심점 거리 기반, 스케일 민감</td></tr>
+          <tr><td class="hl">계층적 군집화</td><td>불필요</td><td>덴드로그램(트리)</td></tr>
+          <tr><td class="hl">DBSCAN</td><td>불필요</td><td>밀도 기반, <b>이상치 자동 처리</b></td></tr>
+        </table>
+      </div>
+
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">📉</span><h4>차원 축소</h4><p>변수 수 줄이되 핵심 정보 유지. 대표: <b>PCA</b>(분산 큰 방향). 차원의 저주 완화</p></div>
+        <div class="mini-card"><span class="ic">🎮</span><h4>강화학습</h4><p>보상(Reward)으로 학습. 에이전트가 환경과 상호작용. 게임·로봇</p></div>
+      </div>
+    </section>
+
+    <!-- 4. 딥러닝 핵심 -->
+    <section class="block" id="deeplearning" data-reveal>
+      <h2>4. 딥러닝 핵심</h2>
+      <p class="block-intro">머신러닝과 딥러닝의 가장 큰 차이는 <span class="kw">특징을 누가 찾느냐</span>입니다.</p>
+      <div class="card-grid cols-2">
+        <div class="mini-card"><span class="ic">🧑‍🔧</span><h4>머신러닝</h4><p>사람이 중요한 특징을 직접 선택</p></div>
+        <div class="mini-card"><span class="ic">🧠</span><h4>딥러닝</h4><p>모델이 특징을 <b>스스로</b> 학습 (다층 신경망)</p></div>
+      </div>
+
+      <h3 class="sub">신경망 구조 & 활성화 함수</h3>
+      <p>입력층 → 은닉층(특징 추출) → 출력층. 각 뉴런: 입력×가중치 → 합산 → 편향 → <span class="kw">활성화 함수</span> → 출력.</p>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>활성화 함수</th><th>사용 위치</th><th>특징</th></tr>
+          <tr><td class="hl">Sigmoid</td><td>출력층(이진분류)</td><td>0~1 확률</td></tr>
+          <tr><td class="hl">Softmax</td><td>출력층(다중분류)</td><td>클래스별 확률 합=1</td></tr>
+          <tr><td class="hl">ReLU</td><td>은닉층(기본)</td><td>계산 빠름</td></tr>
+          <tr><td class="hl">Tanh / Leaky ReLU</td><td>은닉층</td><td>ReLU 대안·보완</td></tr>
+        </table>
+      </div>
+      <div class="callout tip"><span class="ic">🔁</span>
+        <div class="ctxt"><b>학습 흐름.</b> 순전파(예측) → 오차 계산 → 역전파(가중치 조정) → 반복. 수식은 몰라도 <b>흐름</b>만 이해하면 됩니다.</div>
+      </div>
+    </section>
+
+    <!-- 5. 딥러닝 학습 설정 -->
+    <section class="block" id="dl-setup" data-reveal>
+      <h2>5. 딥러닝 학습 설정 요소</h2>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>설정</th><th>역할</th><th>비고</th></tr>
+          <tr><td class="hl">Epoch</td><td>전체 데이터 반복 횟수</td><td>많으면 과적합 / 적으면 과소적합</td></tr>
+          <tr><td class="hl">Batch Size</td><td>한 번에 쓰는 데이터 수</td><td>작을수록 자주 업데이트</td></tr>
+          <tr><td class="hl">Learning Rate</td><td>가중치 조정 폭</td><td>크면 발산 / 작으면 느림</td></tr>
+          <tr><td class="hl">Optimizer</td><td>업데이트 전략</td><td>SGD·Momentum·<b>Adam</b></td></tr>
+          <tr><td class="hl">Early Stopping</td><td>개선 없으면 종료</td><td><b>과적합 방지</b></td></tr>
+          <tr><td class="hl">Dropout</td><td>뉴런 무작위 비활성화</td><td><b>과적합 방지</b> (예측 시엔 전부 사용)</td></tr>
+        </table>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>AIDU 차이점.</b> 디코더는 Output 유형에 따라 <b>자동</b> 결정(Categorical→classifier / Numeric→regressor).
+        딥러닝에는 <b>학습 데이터 비율 설정과 타겟 불균형 처리가 없습니다.</b></div>
+      </div>
+    </section>
+
+    <!-- 6. 과적합·과소적합 (메인 위젯) -->
+    <section class="block" id="overfit" data-reveal>
+      <h2>6. 과적합 vs 과소적합 ★</h2>
+      <p class="block-intro">모델 학습 상태를 판단하는 핵심 개념. 시험에서 "이 상태를 해결하려면 파라미터를 어떻게?"가 나옵니다.</p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 시각 비교</span>
+        <h4>📈 세 가지 학습 상태를 비교하세요</h4>
+        <p class="desc">같은 데이터에 대한 세 가지 모델입니다. 탭을 바꿔가며 학습/테스트 성능이 어떻게 달라지는지 보세요.</p>
+        <div id="fit-demo">
+          <div class="d4-tabs">
+            <button class="d4-tab fit-tab" data-f="under">과소적합</button>
+            <button class="d4-tab fit-tab active" data-f="good">적절한 학습</button>
+            <button class="d4-tab fit-tab" data-f="over">과적합</button>
+          </div>
+          <div class="fit-flex">
+            <div>
+              <div class="fit-chart"></div>
+              <div class="fit-desc"></div>
+            </div>
+            <div class="fit-stat"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>구분</th><th>과적합</th><th>과소적합</th></tr>
+          <tr><td class="hl">학습 데이터</td><td>매우 높음</td><td>낮음</td></tr>
+          <tr><td class="hl">테스트 데이터</td><td>낮음</td><td>낮음</td></tr>
+          <tr><td class="hl">복잡도</td><td>너무 복잡</td><td>너무 단순</td></tr>
+          <tr><td class="hl">해결</td><td>복잡도 <b>줄이기</b></td><td>복잡도 <b>높이기</b></td></tr>
+        </table>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>시험 유형.</b> 학습 결과를 보고 과적합/과소적합을 판단 → 파라미터 수정 방향 결정.
+        과적합이면 복잡도↓(Dropout·Early Stopping), 과소적합이면 복잡도↑(층·에포크).</div>
+      </div>
+    </section>
+
+    <!-- 7. 교차검증·불균형 -->
+    <section class="block" id="cv-imbalance" data-reveal>
+      <h2>7. 교차검증 · 타겟 불균형 처리</h2>
+      <h3 class="sub">교차검증 3종</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>방법</th><th>핵심</th><th>주 사용</th></tr>
+          <tr><td class="hl">K-Fold</td><td>데이터 K등분 번갈아 검증</td><td>분류·회귀</td></tr>
+          <tr><td class="hl">Stratified K-Fold</td><td>클래스 비율 유지</td><td><b>분류(불균형)</b></td></tr>
+          <tr><td class="hl">Time Series</td><td>시간 순서 유지</td><td>시계열(시험 거의 X)</td></tr>
+        </table>
+      </div>
+      <h3 class="sub">타겟 불균형 처리 (분류·머신러닝 전용)</h3>
+      <div class="tbl-wrap">
+        <table class="data">
+          <tr><th>방법</th><th>개념</th></tr>
+          <tr><td class="hl">언더샘플링</td><td>다수 클래스 일부 제거</td></tr>
+          <tr><td class="hl">오버샘플링</td><td>소수 클래스 복제</td></tr>
+          <tr><td class="hl">SMOTE</td><td>소수 클래스 <b>새 샘플 생성</b></td></tr>
+        </table>
+      </div>
+      <div class="callout warn"><span class="ic">⚠️</span>
+        <div class="ctxt"><b>딥러닝에는 타겟 불균형 처리가 없습니다.</b> 머신러닝 학습에서만 제공됩니다.</div>
+      </div>
+    </section>
+
+    <!-- 8. 딥러닝 손실함수 + 위젯 -->
+    <section class="block" id="dl-eval" data-reveal>
+      <h2>8. 딥러닝 손실함수 — 문제 유형별 조합</h2>
+      <p class="block-intro">딥러닝은 <span class="kw">손실값(Loss)</span> 기준으로 평가합니다(작을수록 정확).
+      문제 유형에 따라 <span class="kw">출력층 활성화 함수 + 손실 함수</span> 조합이 정해집니다.</p>
+
+      <div class="interactive" data-reveal>
+        <span class="tag">LEVEL 3 · 조합 매칭</span>
+        <h4>🔗 문제 유형별 활성화 함수 + 손실 함수</h4>
+        <p class="desc">문제 유형을 선택하면 짝이 되는 출력층 활성화 함수와 손실 함수가 나타납니다.</p>
+        <div id="dl-match">
+          <div class="d4-tabs">
+            <button class="d4-tab dlm-tab active" data-c="binary">이진 분류</button>
+            <button class="d4-tab dlm-tab" data-c="multi">다중 분류</button>
+            <button class="d4-tab dlm-tab" data-c="reg">회귀</button>
+          </div>
+          <div class="dlm-out"></div>
+        </div>
+      </div>
+      <div class="callout exam"><span class="ic">📌</span>
+        <div class="ctxt"><b>외우는 조합.</b> 이진→Sigmoid+BCE / 다중→Softmax+CCE / 회귀→ReLU+MAE·MSE.</div>
+      </div>
+    </section>
+
+    <!-- 정리 -->
+    <section class="block" id="wrapup" data-reveal>
+      <h2>오늘 정리 — 한 장 복습</h2>
+      <div class="card">
+        <ul style="margin-left:18px;line-height:2.1;color:var(--ink-soft)">
+          <li>회귀: Output <span class="kw">Numeric</span> / 평가 <span class="kw">MAE·MSE·RMSE</span>(작을수록 좋음)</li>
+          <li>MAE는 이상치 영향 적고, MSE·RMSE는 <span class="kw-amber">큰 오차에 민감</span></li>
+          <li>군집화: K-Means(K필수)·계층적(덴드로그램)·DBSCAN(이상치 자동)</li>
+          <li>딥러닝: 특징을 <span class="kw">스스로 학습</span> / Dropout·Early Stopping은 <span class="kw">과적합 방지</span></li>
+          <li>과적합=복잡도↓, 과소적합=복잡도↑</li>
+          <li>손실함수: 이진→<span class="kw">BCE</span> / 다중→<span class="kw">CCE</span> / 회귀→MAE·MSE</li>
+        </ul>
+      </div>
+      <div class="callout tip"><span class="ic">➡️</span>
+        <div class="ctxt"><b>다음 시간(Day 5)</b>부터는 모의고사입니다. 시험 전략을 정리하고 1·2회를 실전처럼 풀며 시간 관리를 단련합니다.
+        오늘까지가 개념·실습의 마지막 날입니다.</div>
+      </div>
+    </section>
+
+    <!-- 푸터 네비 -->
+    <nav class="footer-nav">
+      <a class="prev" href="day3.html"><span class="lbl">← DAY 3</span>머신러닝 — 분류 실습</a>
+      <a class="next" href="day5.html"><span class="lbl">DAY 5 →</span>시험 전략 + 모의고사 1·2회</a>
+    </nav>
+
+  </main>
+</div>
+
+<script src="assets/common.js"></script>
+<script src="assets/day4.js"></script>
+</body>
+</html>
