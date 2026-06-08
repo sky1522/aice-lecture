@@ -303,6 +303,32 @@ code.inline {
 .th-stat { font-size: 15px; text-align: center; color: var(--ink-soft); background: var(--surface-2); border-radius: 8px; padding: 12px; }
 @media (max-width: 560px) { .th-grid { grid-template-columns: repeat(2,1fr); } }
 
+/* ===== 히어로 이미지 ===== */
+.day-hero-img {
+  width: 100%; max-width: 520px; height: auto;
+  display: block; margin: 0 auto 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.hub-hero-img {
+  width: 100%; max-width: 440px; height: auto;
+  display: block; margin: 28px auto 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+/* ===== 본문 개념도 ===== */
+.lesson-figure { margin: 24px 0; }
+.lesson-figure img {
+  display: block; width: 100%; max-width: 720px; margin: 0 auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.lesson-figure figcaption {
+  margin-top: 10px; font-size: 13px;
+  color: var(--ink-faint); text-align: center;
+}
+
 /* ============================================
    2일차 위젯 전용 스타일
    ============================================ */

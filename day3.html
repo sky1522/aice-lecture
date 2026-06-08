@@ -41,6 +41,7 @@
 
     <!-- HERO -->
     <div class="day-hero" data-reveal>
+      <img class="day-hero-img" src="assets/images/hero-day3.webp" alt="경계선을 기준으로 데이터가 두 그룹으로 나뉘는 분류 개념" loading="lazy">
       <div class="eyebrow">DAY 3 — 2026.07.08</div>
       <h1>처음으로 모델을 만든다<br>— 분류 모델 학습과 결과 읽기</h1>
       <p class="lead">어제 깨끗하게 다듬은 데이터로, 오늘은 직접 분류 모델을 학습시킵니다.
@@ -69,6 +70,10 @@
       <h2>1. 머신러닝 3종류</h2>
       <p class="block-intro">머신러닝은 사람이 규칙을 만드는 게 아니라 <span class="kw">데이터로 스스로 규칙을 찾는</span> 방식입니다.
       정답(라벨) 유무와 목적에 따라 셋으로 나뉩니다.</p>
+      <figure class="lesson-figure">
+        <img src="assets/images/concept-ml-types.svg" alt="머신러닝의 세 종류: 지도학습(분류·회귀), 비지도학습, 강화학습의 위계 구조" loading="lazy">
+        <figcaption>AICE BASIC 시험 범위는 지도학습(분류·회귀)이다.</figcaption>
+      </figure>
       <div class="tbl-wrap">
         <table class="data">
           <tr><th>구분</th><th>정답(라벨)</th><th>목적</th><th>예시</th></tr>
@@ -87,6 +92,10 @@
       <h2>2. 지도학습이란 — 채점 가능한 문제집</h2>
       <p class="block-intro">정답(라벨)을 함께 주고 학습시키는 방식입니다.
       문제(입력 변수)를 풀고 정답(라벨)과 비교하며 틀린 부분을 고쳐갑니다. 정답 형태에 따라 둘로 나뉩니다.</p>
+      <figure class="lesson-figure">
+        <img src="assets/images/concept-supervised.svg" alt="지도학습 흐름: 정답이 포함된 학습 데이터로 모델이 예측과 정답을 비교하며 학습하고 예측 결과를 내는 과정" loading="lazy">
+        <figcaption>지도학습은 정답이 있는 문제집으로 공부하는 것과 같다.</figcaption>
+      </figure>
       <div class="card-grid cols-2">
         <div class="mini-card"><span class="ic">🏷️</span><h4>분류 (오늘)</h4><p>정답이 <b>범주</b> — 합격/불합격, 생존/사망</p></div>
         <div class="mini-card"><span class="ic">📈</span><h4>회귀 (Day 4)</h4><p>정답이 <b>연속 수치</b> — 가격, 점수</p></div>

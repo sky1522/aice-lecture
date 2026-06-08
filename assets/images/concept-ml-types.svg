@@ -1,0 +1,81 @@
+<svg viewBox="0 0 760 440" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans KR', sans-serif">
+  <defs>
+    <style>
+      .ttl { font-family: 'Gowun Dodum', sans-serif; }
+      .mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+    <linearGradient id="rootg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e7c86"/>
+      <stop offset="1" stop-color="#0a5860"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="760" height="440" fill="#f4f6f5" rx="16"/>
+
+  <!-- 루트 -->
+  <rect x="300" y="24" width="160" height="56" rx="12" fill="url(#rootg)"/>
+  <text x="380" y="50" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" class="ttl">머신러닝</text>
+  <text x="380" y="68" text-anchor="middle" font-size="11" fill="#d8ecee" class="mono">Machine Learning</text>
+
+  <!-- 연결선 (루트 → 3종) -->
+  <path d="M380 80 L380 104 M150 104 L610 104 M150 104 L150 128 M380 104 L380 128 M610 104 L610 128"
+        stroke="#b8cccd" stroke-width="2" fill="none"/>
+
+  <!-- 3종 헤더 박스 -->
+  <!-- 지도학습 -->
+  <rect x="60" y="128" width="180" height="64" rx="11" fill="#0e7c86"/>
+  <text x="150" y="154" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" class="ttl">지도학습</text>
+  <text x="150" y="174" text-anchor="middle" font-size="10.5" fill="#d8ecee" class="mono">정답(라벨) 있음</text>
+
+  <!-- 비지도학습 -->
+  <rect x="290" y="128" width="180" height="64" rx="11" fill="#5a9aa1"/>
+  <text x="380" y="154" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" class="ttl">비지도학습</text>
+  <text x="380" y="174" text-anchor="middle" font-size="10.5" fill="#e3f0f1" class="mono">정답 없음</text>
+
+  <!-- 강화학습 -->
+  <rect x="520" y="128" width="180" height="64" rx="11" fill="#8fb4b8"/>
+  <text x="610" y="154" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" class="ttl">강화학습</text>
+  <text x="610" y="174" text-anchor="middle" font-size="10.5" fill="#eef5f5" class="mono">보상 기반</text>
+
+  <!-- 연결선 (각 → 하위) -->
+  <!-- 지도 → 분류/회귀 -->
+  <path d="M150 192 L150 210 M100 210 L200 210 M100 210 L100 228 M200 210 L200 228"
+        stroke="#b8cccd" stroke-width="2" fill="none"/>
+  <!-- 비지도 → 군집/차원축소 -->
+  <path d="M380 192 L380 210 M330 210 L430 210 M330 210 L330 228 M430 210 L430 228"
+        stroke="#cdd9d9" stroke-width="2" fill="none"/>
+  <!-- 강화 → 예시 -->
+  <path d="M610 192 L610 228" stroke="#cdd9d9" stroke-width="2" fill="none"/>
+
+  <!-- 하위 박스: 지도학습 (강조 - 오늘 배움) -->
+  <rect x="56" y="228" width="88" height="50" rx="9" fill="#fff" stroke="#d98324" stroke-width="2.5"/>
+  <text x="100" y="251" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a5860">분류</text>
+  <text x="100" y="268" text-anchor="middle" font-size="9.5" fill="#7c8c91" class="mono">Day 3</text>
+
+  <rect x="156" y="228" width="88" height="50" rx="9" fill="#fff" stroke="#d98324" stroke-width="2.5"/>
+  <text x="200" y="251" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a5860">회귀</text>
+  <text x="200" y="268" text-anchor="middle" font-size="9.5" fill="#7c8c91" class="mono">Day 4</text>
+
+  <!-- 하위 박스: 비지도 -->
+  <rect x="286" y="228" width="88" height="50" rx="9" fill="#eef3f3" stroke="#d9e2e2" stroke-width="1.5"/>
+  <text x="330" y="251" text-anchor="middle" font-size="13" font-weight="600" fill="#4a5c61">군집화</text>
+  <text x="330" y="268" text-anchor="middle" font-size="9" fill="#7c8c91" class="mono">K-Means</text>
+
+  <rect x="386" y="228" width="88" height="50" rx="9" fill="#eef3f3" stroke="#d9e2e2" stroke-width="1.5"/>
+  <text x="430" y="248" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4a5c61">차원축소</text>
+  <text x="430" y="266" text-anchor="middle" font-size="9" fill="#7c8c91" class="mono">PCA</text>
+
+  <!-- 하위 박스: 강화 -->
+  <rect x="566" y="228" width="88" height="50" rx="9" fill="#eef3f3" stroke="#d9e2e2" stroke-width="1.5"/>
+  <text x="610" y="248" text-anchor="middle" font-size="12" font-weight="600" fill="#4a5c61">게임·로봇</text>
+  <text x="610" y="266" text-anchor="middle" font-size="9" fill="#7c8c91" class="mono">Agent</text>
+
+  <!-- 강조 캡션 (지도학습 = 시험 범위) -->
+  <rect x="40" y="320" width="680" height="84" rx="12" fill="#fbedda"/>
+  <circle cx="72" cy="362" r="16" fill="#d98324"/>
+  <text x="72" y="368" text-anchor="middle" font-size="18" fill="#fff">★</text>
+  <text x="104" y="350" font-size="14" font-weight="700" fill="#18272b">AICE BASIC 시험 범위 = 지도학습 (분류 · 회귀)</text>
+  <text x="104" y="374" font-size="12.5" fill="#4a5c61">비지도·강화학습은 개념만 알면 충분합니다. 시계열은 시험에 나오지 않습니다.</text>
+  <text x="104" y="393" font-size="12.5" fill="#4a5c61">분류는 정답이 범주, 회귀는 정답이 연속 수치라는 점이 핵심 구분입니다.</text>
+</svg>

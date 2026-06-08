@@ -1,0 +1,63 @@
+<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans KR', sans-serif">
+  <defs>
+    <style>.ttl{font-family:'Gowun Dodum',sans-serif;}.mono{font-family:'JetBrains Mono',monospace;}</style>
+    <linearGradient id="modelg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7c86"/><stop offset="1" stop-color="#0a5860"/></linearGradient>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#0e7c86"/></marker>
+    <marker id="arrC" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="#c8553d"/></marker>
+  </defs>
+  <rect width="760" height="360" fill="#f4f6f5" rx="16"/>
+
+  <!-- 단계 1: 입력 + 정답(라벨) -->
+  <text x="120" y="46" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a5860" class="ttl">① 학습 데이터 (정답 포함)</text>
+  <g>
+    <rect x="48" y="64" width="144" height="34" rx="8" fill="#fff" stroke="#d9e2e2"/>
+    <text x="60" y="86" font-size="11.5" fill="#4a5c61" class="mono">나이·소득·등급</text>
+    <rect x="158" y="70" width="26" height="22" rx="6" fill="#d8ecee"/>
+    <text x="171" y="85" text-anchor="middle" font-size="11" font-weight="700" fill="#0a5860">1</text>
+  </g>
+  <g>
+    <rect x="48" y="106" width="144" height="34" rx="8" fill="#fff" stroke="#d9e2e2"/>
+    <text x="60" y="128" font-size="11.5" fill="#4a5c61" class="mono">나이·소득·등급</text>
+    <rect x="158" y="112" width="26" height="22" rx="6" fill="#fbedda"/>
+    <text x="171" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#b5651a">0</text>
+  </g>
+  <g>
+    <rect x="48" y="148" width="144" height="34" rx="8" fill="#fff" stroke="#d9e2e2"/>
+    <text x="60" y="170" font-size="11.5" fill="#4a5c61" class="mono">나이·소득·등급</text>
+    <rect x="158" y="154" width="26" height="22" rx="6" fill="#d8ecee"/>
+    <text x="171" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="#0a5860">1</text>
+  </g>
+  <text x="120" y="206" text-anchor="middle" font-size="10.5" fill="#7c8c91">입력 변수 + 정답(라벨)을 함께 제공</text>
+
+  <!-- 화살표 1 -->
+  <line x1="200" y1="123" x2="270" y2="123" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 단계 2: 모델 학습 -->
+  <rect x="282" y="78" width="180" height="90" rx="14" fill="url(#modelg)"/>
+  <text x="372" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" class="ttl">② 모델 학습</text>
+  <text x="372" y="134" text-anchor="middle" font-size="11" fill="#d8ecee">예측 → 정답과 비교</text>
+  <text x="372" y="150" text-anchor="middle" font-size="11" fill="#d8ecee">→ 오차 줄이기</text>
+
+  <!-- 피드백 루프 (코랄 강조) -->
+  <path d="M372 168 Q372 200 300 200 Q250 200 250 150 Q250 123 268 123" fill="none" stroke="#c8553d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrC)"/>
+  <text x="300" y="220" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c8553d">정답과 비교하며 반복 수정</text>
+
+  <!-- 화살표 2 -->
+  <line x1="470" y1="123" x2="540" y2="123" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- 단계 3: 예측 결과 -->
+  <text x="638" y="46" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0a5860" class="ttl">③ 예측 결과</text>
+  <rect x="552" y="72" width="172" height="44" rx="9" fill="#d8ecee"/>
+  <circle cx="576" cy="94" r="9" fill="#0e7c86"/><text x="576" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">1</text>
+  <text x="596" y="98" font-size="12" fill="#0a5860">우수 고객으로 예측</text>
+  <rect x="552" y="124" width="172" height="44" rx="9" fill="#fbedda"/>
+  <circle cx="576" cy="146" r="9" fill="#d98324"/><text x="576" y="150" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">0</text>
+  <text x="596" y="150" font-size="12" fill="#b5651a">일반 고객으로 예측</text>
+
+  <!-- 하단 캡션 -->
+  <rect x="40" y="252" width="680" height="84" rx="12" fill="#fbedda"/>
+  <circle cx="72" cy="294" r="16" fill="#d98324"/><text x="72" y="300" text-anchor="middle" font-size="16" fill="#fff">💡</text>
+  <text x="104" y="282" font-size="14" font-weight="700" fill="#18272b">지도학습 = 정답이 있는 문제집으로 공부하기</text>
+  <text x="104" y="306" font-size="12.5" fill="#4a5c61">입력 변수와 정답(라벨)을 함께 주면, 모델이 예측과 정답을 비교하며 스스로 규칙을 다듬습니다.</text>
+  <text x="104" y="325" font-size="12.5" fill="#4a5c61">정답이 범주면 분류(Day 3), 연속 수치면 회귀(Day 4)로 갈립니다.</text>
+</svg>

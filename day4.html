@@ -41,6 +41,7 @@
 
     <!-- HERO -->
     <div class="day-hero" data-reveal>
+      <img class="day-hero-img" src="assets/images/hero-day4.webp" alt="데이터 점들을 관통하는 예측선과 미래 값을 예측하는 회귀 개념" loading="lazy">
       <div class="eyebrow">DAY 4 — 2026.07.09</div>
       <h1>가장 많은 걸 다루는 날<br>— 회귀부터 딥러닝, 평가까지</h1>
       <p class="lead">오늘은 분량이 많습니다. 하지만 핵심은 분명합니다. 회귀 실습과 평가지표,
@@ -158,6 +159,10 @@
     <section class="block" id="deeplearning" data-reveal>
       <h2>4. 딥러닝 핵심</h2>
       <p class="block-intro">머신러닝과 딥러닝의 가장 큰 차이는 <span class="kw">특징을 누가 찾느냐</span>입니다.</p>
+      <figure class="lesson-figure">
+        <img src="assets/images/concept-neural-net.svg" alt="신경망 구조: 입력층, 은닉층(특징 추출), 출력층과 각 층의 활성화 함수 위치" loading="lazy">
+        <figcaption>입력층 → 은닉층 → 출력층으로 이어지며, 층마다 활성화 함수가 작동한다.</figcaption>
+      </figure>
       <div class="card-grid cols-2">
         <div class="mini-card"><span class="ic">🧑‍🔧</span><h4>머신러닝</h4><p>사람이 중요한 특징을 직접 선택</p></div>
         <div class="mini-card"><span class="ic">🧠</span><h4>딥러닝</h4><p>모델이 특징을 <b>스스로</b> 학습 (다층 신경망)</p></div>
@@ -177,6 +182,10 @@
       <div class="callout tip"><span class="ic">🔁</span>
         <div class="ctxt"><b>학습 흐름.</b> 순전파(예측) → 오차 계산 → 역전파(가중치 조정) → 반복. 수식은 몰라도 <b>흐름</b>만 이해하면 됩니다.</div>
       </div>
+      <figure class="lesson-figure">
+        <img src="assets/images/concept-dl-cycle.svg" alt="딥러닝 학습 사이클: 순전파, 손실 계산, 역전파, 반복(Epoch)의 순환" loading="lazy">
+        <figcaption>순전파 → 손실 → 역전파 → 반복. 이 흐름만 이해하면 충분하다.</figcaption>
+      </figure>
     </section>
 
     <!-- 5. 딥러닝 학습 설정 -->
