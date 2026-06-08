@@ -91,7 +91,6 @@ body {
 /* ---- 본문 ---- */
 .content { padding: 48px 0 120px; min-width: 0; }
 
-.day-hero { margin-bottom: 48px; }
 .day-hero .eyebrow {
   font-family: var(--mono); font-size: 13px; color: var(--teal); font-weight: 600;
   letter-spacing: 1px; margin-bottom: 12px;
@@ -304,17 +303,12 @@ code.inline {
 @media (max-width: 560px) { .th-grid { grid-template-columns: repeat(2,1fr); } }
 
 /* ===== 히어로 이미지 ===== */
-.day-hero-img {
-  width: 100%; max-width: 520px; height: auto;
-  display: block; margin: 0 auto 28px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
-}
-.hub-hero-img {
-  width: 100%; max-width: 440px; height: auto;
-  display: block; margin: 28px auto 0;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-lg);
+.day-hero { display: grid; grid-template-columns: 1fr 210px; gap: 40px; align-items: center; margin-bottom: 48px; }
+.day-hero-text { min-width: 0; }
+.day-hero-img { width: 210px; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-lg); align-self: center; margin: 0; }
+@media (max-width: 720px){
+  .day-hero { grid-template-columns: 1fr; gap: 0; }
+  .day-hero-img { width: 150px; margin: 0 auto 18px; display: block; }
 }
 /* ===== 본문 개념도 ===== */
 .lesson-figure { margin: 24px 0; }
@@ -327,6 +321,20 @@ code.inline {
 .lesson-figure figcaption {
   margin-top: 10px; font-size: 13px;
   color: var(--ink-faint); text-align: center;
+}
+
+/* ===== index 허브 좌우 분할 ===== */
+.hub-wrap { max-width: 1100px; margin: 0 auto; padding: 56px 24px 80px; display: grid; grid-template-columns: 430px 1fr; gap: 52px; align-items: start; }
+.hub-left { position: sticky; top: 40px; }
+.hub-left .eyebrow { font-family: var(--mono); color: var(--teal); font-weight: 600; letter-spacing: 2px; font-size: 13px; margin-bottom: 14px; }
+.hub-left h1 { font-family: var(--display); font-size: 36px; color: var(--ink); font-weight: 400; line-height: 1.25; margin-bottom: 16px; }
+.hub-left p { font-size: 16px; color: var(--ink-soft); margin-bottom: 24px; max-width: none; }
+.hub-left img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-lg); }
+.hub-wrap .day-list { max-width: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 860px){
+  .hub-wrap { grid-template-columns: 1fr; gap: 28px; }
+  .hub-left { position: static; text-align: center; }
+  .hub-left img { max-width: 340px; margin: 0 auto; }
 }
 
 /* ============================================
