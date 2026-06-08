@@ -303,7 +303,7 @@ code.inline {
 @media (max-width: 560px) { .th-grid { grid-template-columns: repeat(2,1fr); } }
 
 /* ===== 히어로 이미지 ===== */
-.day-hero { display: grid; grid-template-columns: 1fr 210px; gap: 40px; align-items: center; margin-bottom: 48px; }
+.day-hero { display: grid; grid-template-columns: 210px 1fr; gap: 40px; align-items: center; margin-bottom: 48px; }
 .day-hero-text { min-width: 0; }
 .day-hero-img { width: 210px; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-lg); align-self: center; margin: 0; }
 @media (max-width: 720px){
