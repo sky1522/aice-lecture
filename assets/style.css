@@ -644,7 +644,7 @@ code.inline {
 /* ---- 자가 점검 (self-check, 네이티브 details) ---- */
 .self-check {
   margin: 20px 0; border: 1px solid var(--line); border-left: 3px solid var(--teal);
-  border-radius: 10px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+  border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
 }
 .self-check > summary {
   cursor: pointer; list-style: none; padding: 14px 18px;
@@ -666,7 +666,7 @@ code.inline {
 /* ---- 더 알아보기 (more, 심화 접이식) ---- */
 .more {
   margin: 18px 0; border: 1px solid var(--line); border-left: 3px solid var(--amber);
-  border-radius: 10px; background: var(--surface-2);
+  border-radius: var(--radius); background: var(--surface-2);
 }
 .more > summary {
   cursor: pointer; list-style: none; padding: 12px 18px;
@@ -684,7 +684,7 @@ code.inline {
 /* ---- 실습 화면 서술 (screen-walk, .practice 내부) ---- */
 .screen-walk {
   margin: 14px 0 0; padding: 14px 16px; font-size: 14px; color: var(--ink-soft);
-  background: var(--surface); border-radius: 8px; border-left: 3px solid var(--teal);
+  background: var(--surface); border-radius: var(--radius); border-left: 3px solid var(--teal);
   line-height: 1.75;
 }
 .screen-walk b { color: var(--teal-deep); }
