@@ -73,7 +73,7 @@
       </div>
 
       <p>이 루틴이 효과적인 이유는 간단합니다. AICE는 <span class="kw">지식이 아니라 손이 만든 결과 화면</span>을 채점합니다.
-      정답을 눈으로 확인만 하고 넘어가면, 실제 시험에서 <span class="kw-amber">같은 지점(조건 필터·저장·범위 설정)에서 똑같이 손이 빠뜨립니다.</span>
+      정답을 눈으로 확인만 하고 넘어가면, 실제 시험에서 <span class="kw-amber">같은 지점(조건 필터·저장·범위 설정)에서 똑같이 그 단계를 놓칩니다.</span>
       그래서 ③ 재실습에서 반드시 AIDU 화면을 다시 열어 그 조작을 손으로 완성해야, 시험장에서 같은 실수가 반복되지 않습니다.</p>
 
       <details class="self-check">
@@ -135,7 +135,7 @@
       </div>
 
       <details class="self-check">
-        <summary>✅ 스스로 점검 — "failure=1인 데이터만 대상으로 runtime 평균을 구하라"는 문제를 풀 때, 전체 데이터의 runtime 평균을 그대로 답하면 왜 틀릴까?</summary>
+        <summary>✅ 스스로 점검 — "failure=1인 데이터만 대상으로 runtime 중앙값을 구하라"는 문제를 풀 때, 전체 데이터의 runtime 중앙값을 그대로 답하면 왜 틀릴까?</summary>
         <div class="sc-answer">문제가 <b>"failure=1"이라는 조건</b>을 먼저 지정했기 때문입니다. 전체 데이터로 계산하면 failure=0인 정상 설비까지 섞여 값이 달라집니다. 반드시 <b>먼저 failure=1로 필터(구분)한 뒤</b> 그 부분집합만으로 평균·중앙값 등 통계를 내야 합니다 — "특정 집단만"이라는 조건이 나오면 통계보다 필터가 먼저입니다.</div>
       </details>
     </section>
