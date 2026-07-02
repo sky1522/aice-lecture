@@ -306,7 +306,7 @@ code.inline {
 .day-hero { display: grid; grid-template-columns: 210px 1fr; gap: 40px; align-items: center; margin-bottom: 48px; }
 .day-hero-text { min-width: 0; }
 .day-hero-img { width: 210px; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-lg); align-self: center; margin: 0; }
-@media (max-width: 720px){
+@media (max-width: 860px){
   .day-hero { grid-template-columns: 1fr; gap: 0; }
   .day-hero-img { width: 150px; margin: 0 auto 18px; display: block; }
 }
