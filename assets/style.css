@@ -553,7 +553,7 @@ code.inline {
 .sg-item { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; overflow: hidden; background: var(--surface); }
 .sg-head { display: flex; align-items: center; gap: 14px; padding: 16px 20px; cursor: pointer; transition: background .18s; }
 .sg-head:hover { background: var(--surface-2); }
-.sg-num { font-family: var(--mono); font-size: 12px; font-weight: 600; color: #fff; background: var(--teal); width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sg-num { font-family: var(--mono); font-size: 11px; font-weight: 600; color: #fff; background: var(--teal); min-width: 28px; height: 28px; padding: 0 9px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; white-space: nowrap; }
 .sg-title { flex: 1; font-size: 15px; font-weight: 600; color: var(--ink); }
 .sg-tag { font-size: 11px; font-weight: 600; color: var(--teal-deep); background: var(--teal-light); padding: 3px 10px; border-radius: 12px; }
 .sg-arrow { color: var(--ink-faint); transition: transform .25s; }
