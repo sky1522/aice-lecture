@@ -182,6 +182,10 @@
         <summary>✅ 스스로 점검 — 군집 개수를 미리 몇 개로 할지 모르는 상태에서, 이상치까지 자동으로 걸러주는 군집화 방법은?</summary>
         <div class="sc-answer"><b>DBSCAN</b>입니다. K-Means는 군집 수(K)를 반드시 지정해야 하고, 계층적 군집화는 덴드로그램으로 결과를 보여줄 뿐 이상치를 자동 처리하진 않습니다. DBSCAN만 밀도 기반으로 군집 수 지정 없이 이상치를 자동으로 걸러냅니다.</div>
       </details>
+      <div class="chart-row">
+        <figure class="chart-fig" data-chart="cluster"><figcaption>K-Means — 비슷한 것끼리 묶고 <b>중심점(×)</b>을 찾습니다 (군집 수 K 지정)</figcaption></figure>
+        <figure class="chart-fig" data-chart="dendrogram"><figcaption>계층적 군집 — 가까운 것부터 병합, <b>덴드로그램</b>으로 표현</figcaption></figure>
+      </div>
     </section>
 
     <!-- 4. 딥러닝 핵심 -->
@@ -223,6 +227,7 @@
         <summary>✅ 스스로 점검 — 강아지·고양이·토끼 3종류를 구분하는 딥러닝 모델의 출력층에는 어떤 활성화 함수를 써야 할까?</summary>
         <div class="sc-answer"><b>Softmax</b>입니다. 클래스가 3개 이상인 <b>다중분류</b>는 출력층에서 각 클래스일 확률을 구하고 그 합이 1이 되도록 Softmax를 사용합니다. 둘 중 하나만 고르는 <b>이진분류</b>였다면 Sigmoid를 썼을 것이라는 점과 구분해서 기억하세요.</div>
       </details>
+      <figure class="chart-fig" data-chart="activation"><figcaption>은닉층엔 <b>ReLU</b>(계산 빠름), 이진분류 출력층엔 <b>Sigmoid</b>(0~1 확률)</figcaption></figure>
     </section>
 
     <!-- 5. 딥러닝 학습 설정 -->
@@ -253,6 +258,7 @@
         <summary>💡 더 알아보기 — SGD·Momentum·Adam, 왜 대부분 Adam을 쓸까</summary>
         <div class="more-body">SGD는 매 스텝 단순하게 가중치를 조정해 계산은 가볍지만 최적점을 찾는 속도가 느리고 진동이 심할 수 있습니다. Momentum은 이전 방향을 '관성'처럼 참고해 진동을 줄입니다. <b>Adam</b>은 Momentum의 관성 개념에 더해 파라미터마다 학습률을 자동으로 조절해줘서, 별도 튜닝 없이도 대체로 안정적이고 빠르게 수렴합니다. 그래서 AIDU를 포함한 대부분의 실무·시험 환경에서 기본 선택지로 Adam을 씁니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="lrcurve"><figcaption>학습률이 너무 크면 <b>발산</b>, 너무 작으면 <b>느림</b> — 적정값에서 매끄럽게 수렴</figcaption></figure>
     </section>
 
     <!-- 6. 과적합·과소적합 (메인 위젯) -->
@@ -332,6 +338,7 @@
         <summary>✅ 스스로 점검 — 사기 거래 탐지처럼 정상 99% · 사기 1%로 극심하게 치우친 분류 데이터를 교차검증할 때, K-Fold 대신 무엇을 써야 하고 왜일까?</summary>
         <div class="sc-answer"><b>Stratified K-Fold</b>를 써야 합니다. 일반 K-Fold로 무작위 분할하면 어떤 폴드에는 사기 거래가 하나도 없을 수 있어 검증 자체가 의미 없어집니다. Stratified K-Fold는 각 폴드에 <b>원본과 같은 클래스 비율(정상:사기 ≈ 99:1)</b>을 유지시켜 이런 문제를 막습니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="kfold"><figcaption>K-Fold 교차검증 — 데이터를 5등분해 <b>회차마다 다른 조각</b>을 검증에 사용합니다</figcaption></figure>
       <figure class="chart-fig" data-chart="imbalance"><figcaption>클래스 <b>불균형</b>은 <b>SMOTE</b> 등으로 소수 클래스를 늘려 균형을 맞춥니다</figcaption></figure>
     </section>
 

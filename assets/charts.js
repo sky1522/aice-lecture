@@ -214,6 +214,114 @@
     return s + "</svg>";
   };
 
+  R.roc = function () {
+    var w = 310, h = 178, s = svg(w, h), L = 44, Rr = 288, T = 18, B = 142;
+    function X(f) { return L + f * (Rr - L); } function Y(t) { return B - t * (B - T); }
+    s += line(L, T, L, B, C.line, 1.2) + line(L, B, Rr, B, C.line, 1.2);
+    s += line(L, B, Rr, T, C.faint, 1.4, "5 4");
+    var pts = [[0, 0], [.05, .42], [.1, .63], [.2, .79], [.35, .89], [.55, .95], [1, 1]];
+    var d = "M" + X(0) + " " + B;
+    for (var i = 0; i < pts.length; i++) d += " L" + X(pts[i][0]).toFixed(1) + " " + Y(pts[i][1]).toFixed(1);
+    d += " L" + X(1) + " " + B + " Z";
+    s += '<path d="' + d + '" fill="' + C.teal + '" fill-opacity="0.15" stroke="none"/>';
+    var dl = "M";
+    for (var j = 0; j < pts.length; j++) dl += (j ? "L" : "") + X(pts[j][0]).toFixed(1) + " " + Y(pts[j][1]).toFixed(1) + " ";
+    s += '<path d="' + dl + '" fill="none" stroke="' + C.teal + '" stroke-width="2.4"/>';
+    s += txt(X(.55), B - 44, "AUC", { a: "middle", s: 13, w: 700, f: C.td }) + txt(X(.55), B - 31, "(곡선 아래 면적)", { a: "middle", s: 8, f: C.faint });
+    s += txt(X(.73), Y(.57), "무작위 0.5", { a: "start", s: 8.5, f: C.faint, mono: 1 });
+    s += txt((L + Rr) / 2, B + 16, "FPR (거짓 양성률) →", { a: "middle", s: 9, f: C.faint, mono: 1 });
+    s += txt(L - 6, T + 4, "TPR", { a: "end", s: 9, f: C.faint, mono: 1, rot: -90 });
+    return s + "</svg>";
+  };
+
+  R.kfold = function () {
+    var w = 310, h = 184, s = svg(w, h), x0 = 48, y0 = 22, cw = 42, ch = 22, g = 3;
+    for (var r = 0; r < 5; r++) {
+      s += txt(x0 - 6, y0 + r * (ch + g) + ch / 2 + 3, (r + 1) + "회", { a: "end", s: 9, f: C.soft, mono: 1 });
+      for (var c = 0; c < 5; c++) {
+        var x = x0 + c * (cw + g), y = y0 + r * (ch + g), val = (c === r);
+        s += rect(x, y, cw, ch, val ? "#fbedda" : C.tl, val ? C.amber : "#bcdadd", val ? 1.6 : 1, 3);
+        s += txt(x + cw / 2, y + ch / 2 + 3, val ? "검증" : "학습", { a: "middle", s: 8.5, w: val ? 700 : 400, f: val ? C.warm : C.td });
+      }
+    }
+    s += txt(w / 2, h - 8, "회차마다 다른 조각을 검증에 — 모든 데이터가 한 번씩 검증됨", { a: "middle", s: 9, f: C.faint });
+    return s + "</svg>";
+  };
+
+  R.activation = function () {
+    var w = 310, h = 178, s = svg(w, h), pw = 118, T = 22, B = 126, pad = 8;
+    function panel(ox, fn, title, sub) {
+      var out = line(ox, T, ox, B, C.line, 1.1) + line(ox, B, ox + pw, B, C.line, 1.1);
+      var d = "M", N = 40;
+      for (var i = 0; i <= N; i++) {
+        var t = i / N, xv = -6 + 12 * t, yv = fn(xv);
+        var px = ox + pad + t * (pw - pad * 1.5), py = B - yv * (B - T);
+        d += (i ? "L" : "") + px.toFixed(1) + " " + py.toFixed(1) + " ";
+      }
+      out += '<path d="' + d + '" fill="none" stroke="' + C.teal + '" stroke-width="2.2"/>';
+      out += txt(ox + pw / 2, B + 16, title, { a: "middle", s: 10.5, w: 700, f: C.td });
+      out += txt(ox + pw / 2, B + 30, sub, { a: "middle", s: 8, f: C.faint });
+      return out;
+    }
+    s += panel(20, function (x) { return 1 / (1 + Math.exp(-x)); }, "Sigmoid", "출력층 · 0~1 확률");
+    s += panel(172, function (x) { return Math.max(0, x) / 6; }, "ReLU", "은닉층 · 계산 빠름");
+    return s + "</svg>";
+  };
+
+  R.lrcurve = function () {
+    var w = 310, h = 182, s = svg(w, h), L = 42, Rr = 288, T = 18, B = 138;
+    s += line(L, T, L, B, C.line, 1.2) + line(L, B, Rr, B, C.line, 1.2);
+    function path(arr, col) { var d = "M"; for (var i = 0; i < arr.length; i++) { var x = L + i / (arr.length - 1) * (Rr - L), y = B - arr[i] * (B - T); d += (i ? "L" : "") + x.toFixed(1) + " " + y.toFixed(1) + " "; } return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2.2"/>'; }
+    var good = [.9, .6, .38, .24, .15, .1, .07, .05, .04, .03];
+    var big = [.9, .55, .78, .5, .82, .58, .85, .6, .88, .62];
+    var small = [.9, .85, .8, .76, .72, .68, .65, .62, .59, .56];
+    s += path(big, C.coral) + path(small, C.amber) + path(good, C.teal);
+    s += txt(Rr - 2, B - good[9] * (B - T) - 4, "적정 ↓", { a: "end", s: 9, w: 700, f: C.td, mono: 1 });
+    s += txt(Rr - 2, B - big[9] * (B - T) - 15, "너무 큼(발산)", { a: "end", s: 9, w: 700, f: C.coral, mono: 1 });
+    s += txt(Rr - 2, B - small[9] * (B - T) + 14, "너무 작음(느림)", { a: "end", s: 9, w: 700, f: C.warm, mono: 1 });
+    s += txt((L + Rr) / 2, B + 16, "Epoch →", { a: "middle", s: 9, f: C.faint, mono: 1 });
+    s += txt(L - 6, T + 2, "Loss", { a: "end", s: 9, f: C.faint, mono: 1, rot: -90 });
+    return s + "</svg>";
+  };
+
+  R.cluster = function () {
+    var w = 310, h = 178, s = svg(w, h), L = 30, Rr = 280, T = 16, B = 140;
+    s += line(L, T, L, B, C.line, 1.1) + line(L, B, Rr, B, C.line, 1.1);
+    var groups = [
+      { c: C.teal, cen: [.25, .3], pts: [[.18, .22], [.3, .28], [.22, .38], [.32, .4], [.26, .32]] },
+      { c: C.amber, cen: [.7, .28], pts: [[.62, .2], [.75, .25], [.68, .36], [.8, .32], [.72, .3]] },
+      { c: C.coral, cen: [.48, .72], pts: [[.4, .65], [.52, .7], [.45, .8], [.56, .78], [.5, .72]] }
+    ];
+    function PX(x) { return L + x * (Rr - L); } function PY(y) { return B - y * (B - T); }
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      for (var i = 0; i < grp.pts.length; i++) s += circ(PX(grp.pts[i][0]), PY(grp.pts[i][1]), 3.4, grp.c);
+      var cx = PX(grp.cen[0]), cy = PY(grp.cen[1]);
+      s += circ(cx, cy, 6.5, "none", grp.c) + txt(cx, cy + 3.5, "×", { a: "middle", s: 11, w: 700, f: grp.c });
+    }
+    s += txt((L + Rr) / 2, B + 16, "K-Means — 비슷한 것끼리 3개 군집 (× = 중심점)", { a: "middle", s: 9.5, w: 600, f: C.soft });
+    return s + "</svg>";
+  };
+
+  R.dendrogram = function () {
+    var w = 310, h = 178, s = svg(w, h), B = 128, T = 24;
+    var leaves = ["A", "B", "C", "D", "E"], n = leaves.length, lx = [], x0 = 42, gap = 52;
+    for (var i = 0; i < n; i++) { lx[i] = x0 + i * gap; s += txt(lx[i], B + 16, leaves[i], { a: "middle", s: 10, w: 700, f: C.soft, mono: 1 }); }
+    function Hb(x1, x2, y) { return line(x1, y, x2, y, C.td, 1.8); }
+    function Vb(x, y1, y2) { return line(x, y1, x, y2, C.td, 1.8); }
+    var yAB = B - 26, xAB = (lx[0] + lx[1]) / 2;
+    s += Vb(lx[0], B, yAB) + Vb(lx[1], B, yAB) + Hb(lx[0], lx[1], yAB);
+    var yDE = B - 22, xDE = (lx[3] + lx[4]) / 2;
+    s += Vb(lx[3], B, yDE) + Vb(lx[4], B, yDE) + Hb(lx[3], lx[4], yDE);
+    var yABC = B - 58, xABC = (xAB + lx[2]) / 2;
+    s += Vb(xAB, yAB, yABC) + Vb(lx[2], B, yABC) + Hb(xAB, lx[2], yABC);
+    var yTop = B - 90, xTop = (xABC + xDE) / 2;
+    s += Vb(xABC, yABC, yTop) + Vb(xDE, yDE, yTop) + Hb(xABC, xDE, yTop);
+    s += txt(w / 2, T - 8, "계층적 군집 — 가까운 것부터 차례로 병합", { a: "middle", s: 9.5, w: 600, f: C.soft });
+    s += txt(16, (T + B) / 2, "↑ 거리", { a: "middle", s: 8, f: C.faint, mono: 1, rot: -90 });
+    return s + "</svg>";
+  };
+
   function render() {
     var figs = document.querySelectorAll(".chart-fig[data-chart]");
     for (var i = 0; i < figs.length; i++) {
