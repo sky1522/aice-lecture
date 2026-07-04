@@ -183,6 +183,7 @@
         <summary>✅ 스스로 점검 — 이탈여부(0/1)를 예측하는데 Output 컬럼의 데이터 유형을 실수로 Categorical이 아닌 Numeric으로 설정했다. 어떤 문제가 생길까?</summary>
         <div class="sc-answer">AIDU가 이를 <b>회귀 문제</b>로 인식해버립니다. 분류 모델·혼동행렬이 아니라 회귀 모델과 회귀 지표(MAE·RMSE 등)가 나오게 되어 처음부터 다시 설정해야 합니다. 목표 변수가 범주(0/1, 등급 등)라면 Output 컬럼의 데이터 유형은 반드시 <b>Categorical</b>로 맞춰야 합니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="imbalance"><figcaption>클래스 <b>불균형</b>(95:5)은 오버샘플링·<b>SMOTE</b>로 소수 클래스를 늘려 보정</figcaption></figure>
     </section>
 
     <!-- 5. 실습 -->
@@ -263,6 +264,7 @@
         <summary>✅ 스스로 점검 — 앞 섹션과 같은 모델(TP=40, FP=10, FN=20, TN=130)의 정밀도는?</summary>
         <div class="sc-answer">정밀도 = TP / (TP+FP) = 40 / (40+10) = 40/50 = <b>0.8 (80%)</b>입니다. 분모가 FP(양성으로 '예측'한 전체)라는 점이 핵심 — FN을 분모에 넣어 재현율(TP/(TP+FN))과 헷갈리는 것이 시험 단골 실수입니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="confusion"><figcaption>혼동행렬 — <b>정밀도</b>는 '예측 양성' <b>열</b>, <b>재현율</b>은 '실제 양성' <b>행</b>이 분모</figcaption></figure>
     </section>
 
     <!-- 8. 정밀도 vs 재현율 + 위젯 -->
@@ -296,6 +298,7 @@
         <summary>✅ 스스로 점검 — 같은 모델(TP=40, FP=10, FN=20, TN=130)의 재현율은? 정밀도(0.8)와 비교하면 이 모델은 어떤 성향인가?</summary>
         <div class="sc-answer">재현율 = TP / (TP+FN) = 40 / (40+20) = 40/60 ≈ <b>0.67 (67%)</b>입니다. 정밀도(0.8)가 재현율(0.67)보다 높으므로 이 모델은 <b>양성으로 찍으면 꽤 정확하지만(FP는 적음), 실제 양성 중 놓치는 경우(FN=20)가 더 많은</b> 성향입니다. 암 진단처럼 놓치면 치명적인 문제라면 이 모델은 임계값을 낮춰 재현율을 더 끌어올릴 필요가 있습니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="prcurve"><figcaption>임계값을 올리면 <b>정밀도 ↑ · 재현율 ↓</b> — 둘은 <b>맞바꿈(트레이드오프)</b> 관계</figcaption></figure>
     </section>
 
     <!-- 정리 -->
@@ -333,5 +336,6 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/day3.js"></script>
+  <script src="assets/charts.js"></script>
 </body>
 </html>

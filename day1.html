@@ -441,6 +441,11 @@
         <summary>✅ 스스로 점검 — 기초통계에서 "나이" 열의 최댓값이 999로 나왔다. 무엇을 의심해야 할까?</summary>
         <div class="sc-answer"><b>입력 오류(이상치)</b>를 의심합니다. 사람 나이 999는 현실적으로 불가능하므로, 결측치를 999로 채웠거나 잘못 입력됐을 가능성이 큽니다. EDA의 목적이 바로 이런 "이상한 값"을 모델 학습 전에 미리 찾아내는 것입니다.</div>
       </details>
+
+      <div class="chart-row">
+        <figure class="chart-fig" data-chart="histogram"><figcaption>히스토그램 — 값이 한쪽으로 <b>치우쳤는지(왜도)</b>·<b>이상치</b>를 눈으로 확인</figcaption></figure>
+        <figure class="chart-fig" data-chart="scatter"><figcaption>산점도 — 두 변수 관계가 <b>양·음·무</b> 중 어떤 모양인지, <b>이상치</b>가 있는지 확인</figcaption></figure>
+      </div>
     </section>
 
     <!-- 정리 -->
@@ -474,5 +479,6 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/day1.js"></script>
+<script src="assets/charts.js"></script>
 </body>
 </html>

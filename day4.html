@@ -106,6 +106,7 @@
         <summary>✅ 스스로 점검 — Output 컬럼으로 "월임대료"를 선택했는데 데이터 유형이 Categorical로 잡혀 있다. 무엇을 바꿔야 할까?</summary>
         <div class="sc-answer">데이터 유형을 <b>Numeric</b>으로 바꿔야 합니다. 월임대료는 연속적인 숫자값(회귀 대상)인데 Categorical로 잡히면 AIDU가 이를 분류 문제로 오인해 엉뚱한 모델(분류기)과 평가지표(정확도·F1 등)를 적용합니다. Output 데이터 유형 설정은 분류·회귀를 가르는 첫 단추입니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="regscatter"><figcaption>예측값 vs 실제값 — 점이 <b>대각선(y=x)</b>에 붙을수록 정확한 회귀 모델</figcaption></figure>
     </section>
 
     <!-- 2. 회귀 평가지표 (메인 위젯) -->
@@ -297,6 +298,7 @@
         <summary>✅ 스스로 점검 — 학습 정확도는 99%인데 테스트 정확도는 61%다. 어떤 상태이고, 어떻게 대응해야 할까?</summary>
         <div class="sc-answer"><b>과적합(Overfitting)</b>입니다. 학습 데이터는 거의 외우다시피 맞히지만 새로운 데이터에는 성능이 뚝 떨어지는 전형적인 패턴입니다. 대응은 <b>모델 복잡도를 낮추는 것</b> — Dropout 비율을 높이거나 Early Stopping으로 학습을 일찍 멈추거나, 층·에폭 수를 줄이는 방향입니다. 반대로 학습·테스트 정확도가 <b>둘 다 낮다면</b> 과소적합이므로 복잡도를 오히려 높여야 합니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="learncurve"><figcaption>학습곡선 — 검증 손실(val)이 <b>다시 오르는</b> 지점이 <b>과적합</b> 신호(Early Stopping)</figcaption></figure>
     </section>
 
     <!-- 7. 교차검증·불균형 -->
@@ -330,6 +332,7 @@
         <summary>✅ 스스로 점검 — 사기 거래 탐지처럼 정상 99% · 사기 1%로 극심하게 치우친 분류 데이터를 교차검증할 때, K-Fold 대신 무엇을 써야 하고 왜일까?</summary>
         <div class="sc-answer"><b>Stratified K-Fold</b>를 써야 합니다. 일반 K-Fold로 무작위 분할하면 어떤 폴드에는 사기 거래가 하나도 없을 수 있어 검증 자체가 의미 없어집니다. Stratified K-Fold는 각 폴드에 <b>원본과 같은 클래스 비율(정상:사기 ≈ 99:1)</b>을 유지시켜 이런 문제를 막습니다.</div>
       </details>
+      <figure class="chart-fig" data-chart="imbalance"><figcaption>클래스 <b>불균형</b>은 <b>SMOTE</b> 등으로 소수 클래스를 늘려 균형을 맞춥니다</figcaption></figure>
     </section>
 
     <!-- 8. 딥러닝 손실함수 + 위젯 -->
@@ -391,5 +394,6 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/day4.js"></script>
+  <script src="assets/charts.js"></script>
 </body>
 </html>

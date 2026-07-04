@@ -139,6 +139,8 @@
         <summary>💡 더 알아보기 — 히트맵인데 범주형 변수가 안 보인다면?</summary>
         <div class="more-body">상관계수는 숫자로 "함께 움직이는 정도"를 계산하는 지표라서 <b>수치형 변수만</b> 대상이 됩니다. 성별·등급 같은 범주형 변수를 상관관계에 포함하고 싶다면 먼저 인코딩(Day 2)으로 수치화해야 합니다. 지문에 "범주형 변수도 포함해 상관관계를 확인하라"는 조건이 있다면, 인코딩 단계를 빠뜨리지 않았는지부터 점검하세요.</div>
       </details>
+
+      <figure class="chart-fig" data-chart="histogram"><figcaption>'한쪽으로 치우쳤나?' → <b>히스토그램</b>. 오른쪽 꼬리가 길면 <b>평균 &gt; 중앙값</b></figcaption></figure>
     </section>
 
     <!-- 3. 실수 방지 -->
@@ -180,6 +182,8 @@
         <summary>✅ 스스로 점검 — 전처리에서 이상치를 제거하고 저장한 뒤 이어진 시각화 문제에서, 데이터 개수가 지문에서 예상한 값과 다르게 나왔다. 어떻게 대응해야 할까?</summary>
         <div class="sc-answer">그대로 진행하지 말고 <b>전 단계(전처리)로 돌아가</b> 무엇을 놓쳤는지 확인해야 합니다. 예를 들어 <b>가공 데이터 저장</b>을 누르지 않았거나, 필터 조건(IQR 배수 등)을 지문과 다르게 설정했을 가능성이 큽니다. AICE는 앞 문제의 결과가 뒤 문제의 입력이 되는 연계 구조이므로, 개수·값이 예상과 다른 신호를 그냥 넘기면 이후 문제까지 연쇄적으로 틀리게 됩니다.</div>
       </details>
+
+      <figure class="chart-fig" data-chart="flow"><figcaption>연계 문제 — <b>조건을 먼저 거른 뒤</b> 통계. 순서가 틀리면 답이 통째로 어긋납니다</figcaption></figure>
     </section>
 
     <!-- 5. 모의고사 1회 풀이 가이드 -->
@@ -271,6 +275,11 @@
         <summary>✅ 스스로 점검 — 채점해보니 Q6~Q8(박스차트 문제)에서 틀렸다. 해설을 보기 전에 스스로 먼저 확인해야 할 것은?</summary>
         <div class="sc-answer">박스차트에서 <b>X축(집단 변수)과 Y축(분포 변수)을 지문과 반대로 넣지 않았는지</b>, 그리고 상자 위에 마우스를 올려 확인한 값이 <b>중앙값인지 Q1·Q3인지 착각하지 않았는지</b>부터 다시 짚어봐야 합니다. 결과 해석형 문제의 오답 대부분은 개념을 몰라서가 아니라 "화면에서 어느 값을 읽었는가"를 잘못 짚은 데서 나옵니다.</div>
       </details>
+
+      <div class="chart-row">
+        <figure class="chart-fig" data-chart="heatmap"><figcaption>히트맵 문제 — 기준 변수 <b>행을 훑어</b> 가장 강한 (양/음) 상관 칸 찾기</figcaption></figure>
+        <figure class="chart-fig" data-chart="boxplot"><figcaption>박스차트 문제 — <b>중앙값·Q1·Q3·IQR·이상치</b> 위치를 그림에서 바로 읽기</figcaption></figure>
+      </div>
     </section>
 
     <!-- 6. 모의고사 2회 포인트 -->
@@ -337,5 +346,6 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/day5.js"></script>
+  <script src="assets/charts.js"></script>
 </body>
 </html>

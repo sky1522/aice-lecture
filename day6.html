@@ -138,6 +138,8 @@
         <summary>✅ 스스로 점검 — "failure=1인 데이터만 대상으로 runtime 중앙값을 구하라"는 문제를 풀 때, 전체 데이터의 runtime 중앙값을 그대로 답하면 왜 틀릴까?</summary>
         <div class="sc-answer">문제가 <b>"failure=1"이라는 조건</b>을 먼저 지정했기 때문입니다. 전체 데이터로 계산하면 failure=0인 정상 설비까지 섞여 값이 달라집니다. 반드시 <b>먼저 failure=1로 필터(구분)한 뒤</b> 그 부분집합만으로 평균·중앙값 등 통계를 내야 합니다 — "특정 집단만"이라는 조건이 나오면 통계보다 필터가 먼저입니다.</div>
       </details>
+
+      <figure class="chart-fig" data-chart="boxplot"><figcaption>박스차트에서 <b>이상치</b>와 사분위(<b>Q1·Q3·IQR</b>)를 읽는 유형</figcaption></figure>
     </section>
 
     <!-- 3. 3회 vs 4회 비교 위젯 -->
@@ -235,6 +237,11 @@
         <summary>✅ 스스로 점검 — "경기 지역이면서 아파트인 매물"의 중앙값을 구하는데, region=경기 조건만 걸고 중앙값을 냈다면 무엇이 빠진 걸까?</summary>
         <div class="sc-answer"><b>building_type=아파트라는 두 번째 조건</b>이 빠졌습니다. 지문이 <b>"A이면서 B"</b>(AND)로 두 조건을 걸었다면 둘 다 동시에 만족하는 행만 남겨야 하며, 하나만 걸면 경기 지역의 다른 건물 유형(단독주택 등)이 섞여 값이 달라집니다. 조건이 여러 개면 <b>모두 동시에</b> 적용했는지 지문을 다시 확인하는 습관이 필요합니다.</div>
       </details>
+
+      <div class="chart-row">
+        <figure class="chart-fig" data-chart="scatter"><figcaption>산점도로 관계의 <b>방향</b>을 판단하는 유형</figcaption></figure>
+        <figure class="chart-fig" data-chart="heatmap"><figcaption>히트맵에서 <b>가장 강한 상관</b> 조합을 찾는 유형</figcaption></figure>
+      </div>
     </section>
 
     <!-- 5. 반복 오답 패턴 (메인 위젯) -->
@@ -262,6 +269,8 @@
         <summary>✅ 스스로 점검 — 위 체크리스트의 실수들(조건 누락·저장 빠뜨림 등)은 대부분 "몰라서"가 아니라 무엇 때문에 반복될까?</summary>
         <div class="sc-answer">대부분 <b>개념을 몰라서가 아니라, 시간 압박 속에서 정해진 절차의 한 단계를 건너뛰기 때문</b>입니다. 조건 필터→통계, 전처리→저장처럼 AICE는 순서가 있는 절차를 요구하는데, 서두르면 중간 단계(조건 적용·저장)를 빠뜨리고 바로 다음 화면으로 넘어가기 쉽습니다. 그래서 복습은 "개념 재학습"이 아니라 <b>손이 순서를 기억하도록 체크리스트로 절차를 굳히는 것</b>이어야 합니다.</div>
       </details>
+
+      <figure class="chart-fig" data-chart="flow"><figcaption>가장 잦은 실수 — <b>조건 필터를 먼저</b> 걸지 않고 통계를 내는 것</figcaption></figure>
     </section>
 
     <!-- 정리 -->
@@ -293,5 +302,6 @@
 
 <script src="assets/common.js"></script>
 <script src="assets/day6.js"></script>
+<script src="assets/charts.js"></script>
 </body>
 </html>
