@@ -72,7 +72,7 @@ body {
 
 /* ---- 레이아웃 ---- */
 .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
-.layout { display: grid; grid-template-columns: 220px 1fr; gap: 40px; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+.layout { display: grid; grid-template-columns: 190px 1fr; gap: 32px; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
 /* ---- 사이드 목차 ---- */
 .toc {
