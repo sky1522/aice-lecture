@@ -66,10 +66,6 @@
         <div class="ctxt">회귀는 Day 3 분류와 학습 흐름이 거의 같습니다. <b>Output 유형과 평가지표</b>만 다르다고 보면 됩니다.</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 시간이 부족하다면 "비지도학습 알고리즘의 수학적 원리"와 "MAE·RMSE 값 읽고 해석하기" 중 어느 쪽에 시간을 더 써야 할까?</summary>
-        <div class="sc-answer"><b>MAE·RMSE 값 읽고 해석하기</b>입니다. 시험은 회귀 실습·평가지표·딥러닝 설정처럼 <b>AIDU 결과 화면에서 값을 읽고 판단하는 능력</b>을 반복해서 묻습니다. 비지도학습·강화학습·딥러닝 내부 수식은 "이런 게 있다" 정도만 알아도 충분합니다.</div>
-      </details>
     </section>
 
     <!-- 1. 회귀 실습 -->
@@ -102,10 +98,6 @@
         <div class="ctxt"><b>선형 회귀</b>: 입력과 출력 관계를 직선으로 가정. 구조 단순·해석 쉬움. 단, 비선형 관계엔 약하고 <b>이상치에 민감</b>.</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — Output 컬럼으로 "월임대료"를 선택했는데 데이터 유형이 Categorical로 잡혀 있다. 무엇을 바꿔야 할까?</summary>
-        <div class="sc-answer">데이터 유형을 <b>Numeric</b>으로 바꿔야 합니다. 월임대료는 연속적인 숫자값(회귀 대상)인데 Categorical로 잡히면 AIDU가 이를 분류 문제로 오인해 엉뚱한 모델(분류기)과 평가지표(정확도·F1 등)를 적용합니다. Output 데이터 유형 설정은 분류·회귀를 가르는 첫 단추입니다.</div>
-      </details>
       <figure class="chart-fig" data-chart="regscatter"><figcaption>예측값 vs 실제값 — 점이 <b>대각선(y=x)</b>에 붙을수록 정확한 회귀 모델</figcaption></figure>
     </section>
 
@@ -152,10 +144,6 @@
         <div class="ctxt"><b>시험 유형.</b> "MSE 값을 확인하고 작성", "두 회귀 모델 중 R²가 더 높은 모델은?" — 결과 화면에서 값을 읽습니다.</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — A 모델은 R²=0.85, B 모델은 R²=0.62다. 어느 모델이 더 좋고, 그 이유는?</summary>
-        <div class="sc-answer"><b>A 모델</b>이 더 좋습니다. R²는 <b>실제값 변동을 모델이 설명하는 비율</b>이라 1에 가까울수록 좋고, A는 변동의 85%를, B는 62%만 설명하기 때문입니다. MAE·MSE·RMSE는 값이 <b>작을수록</b> 좋다는 것과 방향이 반대라는 점에 주의하세요 — R²만 유일하게 클수록 좋은 지표입니다.</div>
-      </details>
     </section>
 
     <!-- 3. 비지도·강화 (빠르게) -->
@@ -178,10 +166,6 @@
         <div class="mini-card"><span class="ic">🎮</span><h4>강화학습</h4><p>보상(Reward)으로 학습. 에이전트가 환경과 상호작용. 게임·로봇</p></div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 군집 개수를 미리 몇 개로 할지 모르는 상태에서, 이상치까지 자동으로 걸러주는 군집화 방법은?</summary>
-        <div class="sc-answer"><b>DBSCAN</b>입니다. K-Means는 군집 수(K)를 반드시 지정해야 하고, 계층적 군집화는 덴드로그램으로 결과를 보여줄 뿐 이상치를 자동 처리하진 않습니다. DBSCAN만 밀도 기반으로 군집 수 지정 없이 이상치를 자동으로 걸러냅니다.</div>
-      </details>
       <div class="chart-row">
         <figure class="chart-fig" data-chart="cluster"><figcaption>K-Means — 비슷한 것끼리 묶고 <b>중심점(×)</b>을 찾습니다 (군집 수 K 지정)</figcaption></figure>
         <figure class="chart-fig" data-chart="dendrogram"><figcaption>계층적 군집 — 가까운 것부터 병합, <b>덴드로그램</b>으로 표현</figcaption></figure>
@@ -223,10 +207,6 @@
         <figcaption>순전파 → 손실 → 역전파 → 반복. 이 흐름만 이해하면 충분하다.</figcaption>
       </figure>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 강아지·고양이·토끼 3종류를 구분하는 딥러닝 모델의 출력층에는 어떤 활성화 함수를 써야 할까?</summary>
-        <div class="sc-answer"><b>Softmax</b>입니다. 클래스가 3개 이상인 <b>다중분류</b>는 출력층에서 각 클래스일 확률을 구하고 그 합이 1이 되도록 Softmax를 사용합니다. 둘 중 하나만 고르는 <b>이진분류</b>였다면 Sigmoid를 썼을 것이라는 점과 구분해서 기억하세요.</div>
-      </details>
       <figure class="chart-fig" data-chart="activation"><figcaption>은닉층엔 <b>ReLU</b>(계산 빠름), 이진분류 출력층엔 <b>Sigmoid</b>(0~1 확률)</figcaption></figure>
     </section>
 
@@ -248,11 +228,6 @@
         <div class="ctxt"><b>AIDU 차이점.</b> 디코더는 Output 유형에 따라 <b>자동</b> 결정(Categorical→classifier / Numeric→regressor).
         딥러닝에는 <b>학습 데이터 비율 설정과 타겟 불균형 처리가 없습니다.</b></div>
       </div>
-
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 손실(Loss)이 줄어들다가 어느 순간부터 들쭉날쭉 튀며 줄지 않는다면, 무엇을 의심하고 어떻게 조정해야 할까?</summary>
-        <div class="sc-answer"><b>Learning Rate(학습률)가 너무 크다</b>는 신호입니다. 학습률이 크면 가중치가 한 번에 너무 크게 움직여 최적점 근처에서 왔다 갔다 하며 발산하듯 보입니다. 이럴 땐 학습률을 <b>낮춰서</b> 더 조심스럽게 조정해야 합니다 — 반대로 학습률이 너무 작으면 손실이 아주 천천히 줄어듭니다.</div>
-      </details>
 
       <details class="more">
         <summary>💡 더 알아보기 — SGD·Momentum·Adam, 왜 대부분 Adam을 쓸까</summary>
@@ -300,10 +275,6 @@
         과적합이면 복잡도↓(Dropout·Early Stopping), 과소적합이면 복잡도↑(층·에포크).</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 학습 정확도는 99%인데 테스트 정확도는 61%다. 어떤 상태이고, 어떻게 대응해야 할까?</summary>
-        <div class="sc-answer"><b>과적합(Overfitting)</b>입니다. 학습 데이터는 거의 외우다시피 맞히지만 새로운 데이터에는 성능이 뚝 떨어지는 전형적인 패턴입니다. 대응은 <b>모델 복잡도를 낮추는 것</b> — Dropout 비율을 높이거나 Early Stopping으로 학습을 일찍 멈추거나, 층·에폭 수를 줄이는 방향입니다. 반대로 학습·테스트 정확도가 <b>둘 다 낮다면</b> 과소적합이므로 복잡도를 오히려 높여야 합니다.</div>
-      </details>
       <figure class="chart-fig" data-chart="learncurve"><figcaption>학습곡선 — 검증 손실(val)이 <b>다시 오르는</b> 지점이 <b>과적합</b> 신호(Early Stopping)</figcaption></figure>
     </section>
 
@@ -334,10 +305,6 @@
         <div class="ctxt"><b>딥러닝에는 타겟 불균형 처리가 없습니다.</b> 머신러닝 학습에서만 제공됩니다.</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 사기 거래 탐지처럼 정상 99% · 사기 1%로 극심하게 치우친 분류 데이터를 교차검증할 때, K-Fold 대신 무엇을 써야 하고 왜일까?</summary>
-        <div class="sc-answer"><b>Stratified K-Fold</b>를 써야 합니다. 일반 K-Fold로 무작위 분할하면 어떤 폴드에는 사기 거래가 하나도 없을 수 있어 검증 자체가 의미 없어집니다. Stratified K-Fold는 각 폴드에 <b>원본과 같은 클래스 비율(정상:사기 ≈ 99:1)</b>을 유지시켜 이런 문제를 막습니다.</div>
-      </details>
       <figure class="chart-fig" data-chart="kfold"><figcaption>K-Fold 교차검증 — 데이터를 5등분해 <b>회차마다 다른 조각</b>을 검증에 사용합니다</figcaption></figure>
       <figure class="chart-fig" data-chart="imbalance"><figcaption>클래스 <b>불균형</b>은 <b>SMOTE</b> 등으로 소수 클래스를 늘려 균형을 맞춥니다</figcaption></figure>
     </section>
@@ -365,10 +332,6 @@
         <div class="ctxt"><b>외우는 조합.</b> 이진→Sigmoid+BCE / 다중→Softmax+CCE / 회귀→ReLU+MAE·MSE.</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — Output이 "정상/불량" 둘 중 하나인 딥러닝 모델을 만든다면, 출력층 활성화 함수와 손실 함수 조합은?</summary>
-        <div class="sc-answer"><b>Sigmoid + BCE(Binary Cross Entropy)</b>입니다. 클래스가 정확히 둘인 <b>이진분류</b>는 출력을 0~1 확률 하나로 내는 Sigmoid를 쓰고, 그 확률과 실제 정답의 차이를 BCE로 계산합니다. 클래스가 셋 이상이면 Softmax+CCE, 회귀라면 ReLU 계열 출력에 MAE·MSE를 쓴다는 것과 짝지어 기억하세요.</div>
-      </details>
     </section>
 
     <!-- 정리 -->

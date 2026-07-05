@@ -76,10 +76,6 @@
       정답을 눈으로 확인만 하고 넘어가면, 실제 시험에서 <span class="kw-amber">같은 지점(조건 필터·저장·범위 설정)에서 똑같이 그 단계를 놓칩니다.</span>
       그래서 ③ 재실습에서 반드시 AIDU 화면을 다시 열어 그 조작을 손으로 완성해야, 시험장에서 같은 실수가 반복되지 않습니다.</p>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 어제 "필터 조건을 빠뜨려" 틀렸던 문제를, 오늘 정답만 읽고 넘어갔다면 시험에서 무슨 일이 벌어질까?</summary>
-        <div class="sc-answer">같은 실수가 <b>그대로 반복될 가능성이 큽니다.</b> AICE는 답을 아는지가 아니라 AIDU에서 조건을 걸고 결과를 읽어내는 <b>손의 절차</b>를 채점하기 때문에, 정답 확인만으로는 그 절차가 몸에 붙지 않습니다. 틀린 문제는 반드시 AIDU를 다시 열어 <b>같은 조건을 손으로 다시 걸어보는 재실습</b>까지 해야 시험장에서 재발하지 않습니다.</div>
-      </details>
     </section>
 
     <!-- 2. 모의고사 3회 -->
@@ -134,11 +130,6 @@
         전체 데이터로 통계를 내면 틀립니다. 조건을 먼저 거르세요.</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — "failure=1인 데이터만 대상으로 runtime 중앙값을 구하라"는 문제를 풀 때, 전체 데이터의 runtime 중앙값을 그대로 답하면 왜 틀릴까?</summary>
-        <div class="sc-answer">문제가 <b>"failure=1"이라는 조건</b>을 먼저 지정했기 때문입니다. 전체 데이터로 계산하면 failure=0인 정상 설비까지 섞여 값이 달라집니다. 반드시 <b>먼저 failure=1로 필터(구분)한 뒤</b> 그 부분집합만으로 평균·중앙값 등 통계를 내야 합니다 — "특정 집단만"이라는 조건이 나오면 통계보다 필터가 먼저입니다.</div>
-      </details>
-
       <figure class="chart-fig" data-chart="boxplot"><figcaption>박스차트에서 <b>이상치</b>와 사분위(<b>Q1·Q3·IQR</b>)를 읽는 유형</figcaption></figure>
     </section>
 
@@ -169,10 +160,6 @@
         <div class="more-body">일반 <b>k-fold</b>는 데이터를 무작위로 N등분해 학습·검증을 반복합니다. 그런데 분류 문제에서 목표 클래스 비율이 한쪽으로 치우쳐 있으면(예: 고장 1% · 정상 99%), 무작위로 나눴을 때 어느 폴드엔 고장 사례가 하나도 안 들어갈 수 있습니다. <b>stratified k-fold</b>는 각 폴드마다 클래스 비율을 원본과 똑같이 유지해 이 쏠림을 막습니다. 회귀는 "클래스 비율"이라는 개념 자체가 없으므로 일반 k-fold로 충분합니다.</div>
       </details>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 3회(분류) 모델과 4회(회귀) 모델의 성능을 비교하는데, "정확도"라는 지표를 4회에도 그대로 쓰면 왜 틀릴까?</summary>
-        <div class="sc-answer">정확도는 <b>예측이 범주와 정확히 일치하는 비율</b>을 재는 지표라, Output이 <b>Categorical(범주)</b>인 분류에만 성립합니다. 4회는 월 임대료처럼 <b>연속 수치(Numeric)</b>를 예측하는 회귀라서 "정확히 맞았는지"를 셀 수 없고, 대신 예측값과 실제값의 <b>차이 크기</b>를 재는 <b>MAE·RMSE·R²</b>로 평가해야 합니다.</div>
-      </details>
     </section>
 
     <!-- 4. 모의고사 4회 -->
@@ -233,11 +220,6 @@
         하나만 걸면 틀립니다. 그리고 회귀이므로 모델 비교는 정확도가 아닌 <b>R²·RMSE</b>로.</div>
       </div>
 
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — "경기 지역이면서 아파트인 매물"의 중앙값을 구하는데, region=경기 조건만 걸고 중앙값을 냈다면 무엇이 빠진 걸까?</summary>
-        <div class="sc-answer"><b>building_type=아파트라는 두 번째 조건</b>이 빠졌습니다. 지문이 <b>"A이면서 B"</b>(AND)로 두 조건을 걸었다면 둘 다 동시에 만족하는 행만 남겨야 하며, 하나만 걸면 경기 지역의 다른 건물 유형(단독주택 등)이 섞여 값이 달라집니다. 조건이 여러 개면 <b>모두 동시에</b> 적용했는지 지문을 다시 확인하는 습관이 필요합니다.</div>
-      </details>
-
       <div class="chart-row">
         <figure class="chart-fig" data-chart="scatter"><figcaption>산점도로 관계의 <b>방향</b>을 판단하는 유형</figcaption></figure>
         <figure class="chart-fig" data-chart="heatmap"><figcaption>히트맵에서 <b>가장 강한 상관</b> 조합을 찾는 유형</figcaption></figure>
@@ -264,11 +246,6 @@
         <div class="ctxt"><b>AICE 최다 오답 TOP 3.</b> ① 조건 누락(변환 전·특정 집단만) ② 저장 빠뜨림 ③ 분류/회귀 Output 유형 혼동.
         이 셋만 안 틀려도 점수가 확 올라갑니다.</div>
       </div>
-
-      <details class="self-check">
-        <summary>✅ 스스로 점검 — 위 체크리스트의 실수들(조건 누락·저장 빠뜨림 등)은 대부분 "몰라서"가 아니라 무엇 때문에 반복될까?</summary>
-        <div class="sc-answer">대부분 <b>개념을 몰라서가 아니라, 시간 압박 속에서 정해진 절차의 한 단계를 건너뛰기 때문</b>입니다. 조건 필터→통계, 전처리→저장처럼 AICE는 순서가 있는 절차를 요구하는데, 서두르면 중간 단계(조건 적용·저장)를 빠뜨리고 바로 다음 화면으로 넘어가기 쉽습니다. 그래서 복습은 "개념 재학습"이 아니라 <b>손이 순서를 기억하도록 체크리스트로 절차를 굳히는 것</b>이어야 합니다.</div>
-      </details>
 
       <figure class="chart-fig" data-chart="flow"><figcaption>가장 잦은 실수 — <b>조건 필터를 먼저</b> 걸지 않고 통계를 내는 것</figcaption></figure>
     </section>

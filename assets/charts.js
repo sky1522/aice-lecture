@@ -322,6 +322,28 @@
     return s + "</svg>";
   };
 
+  R.spread = function () {
+    // 같은 평균 · 다른 표준편차 — 좁은 분포(SD 작음) vs 넓은 분포(SD 큼)
+    var w = 310, h = 182, s = svg(w, h), pw = 128, gap = 22, ox0 = 14, T = 24, B = 132, PH = B - T;
+    function panel(ox, sig, ampf, col, tc, title, sub) {
+      var xc = ox + pw / 2, amp = ampf * PH, out = line(ox, B, ox + pw, B, C.line, 1.4);
+      out += line(xc, T - 4, xc, B, C.faint, 1.3, "4 3") + txt(xc, T - 8, "평균", { a: "middle", s: 9, w: 700, f: C.soft });
+      var d = "M" + ox.toFixed(1) + " " + B + " ", N = 56;
+      for (var i = 0; i <= N; i++) {
+        var x = ox + i / N * pw, yv = amp * Math.exp(-((x - xc) * (x - xc)) / (2 * sig * sig));
+        d += "L" + x.toFixed(1) + " " + (B - yv).toFixed(1) + " ";
+      }
+      d += "L" + (ox + pw).toFixed(1) + " " + B + " Z";
+      out += '<path d="' + d + '" fill="' + col + '" fill-opacity="0.13" stroke="' + col + '" stroke-width="2.4"/>';
+      out += txt(xc, B + 18, title, { a: "middle", s: 11, w: 700, f: tc });
+      out += txt(xc, B + 32, sub, { a: "middle", s: 9, f: C.faint });
+      return out;
+    }
+    s += panel(ox0, 15, 0.82, C.teal, C.td, "표준편차 작음", "평균 근처에 촘촘");
+    s += panel(ox0 + pw + gap, 37, 0.52, C.amber, C.warm, "표준편차 큼", "넓게 퍼짐");
+    return s + "</svg>";
+  };
+
   function render() {
     var figs = document.querySelectorAll(".chart-fig[data-chart]");
     for (var i = 0; i < figs.length; i++) {
