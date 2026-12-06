@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAY 2 · 데이터 가공과 모델 학습 | AICE BASIC 3일 완성</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  .cm { border-collapse: separate; border-spacing: 6px; font-size: 22px; }
+  .cm th { font-size: 16px; color: var(--ink-soft); font-weight: 700; padding: 4px 8px; }
+  .cm td { width: 150px; height: 86px; text-align: center; border-radius: 12px; font-family: var(--mono); font-weight: 600; font-size: 30px; }
+  .cm td small { display: block; font-family: var(--sans); font-size: 14px; font-weight: 700; }
+  .cm .ok { background: var(--teal); color: #fff; }
+  .cm .no { background: var(--coral-light); color: var(--coral); }
+  .split { display: flex; height: 64px; border-radius: 12px; overflow: hidden; font-weight: 700; font-size: 20px; color: #fff; }
+  .split > div { display: grid; place-items: center; }
+  .fold { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 6px; font-size: 16px; align-items: center; }
+  .fold .lab { font-family: var(--mono); color: var(--ink-faint); font-size: 14px; }
+  .fold .b { height: 34px; border-radius: 6px; background: var(--teal-light); }
+  .fold .v { background: var(--amber); }
+  .encode { display: grid; grid-template-columns: 1fr 60px 1.4fr; gap: 12px; align-items: center; }
+  .encode .arr { font-size: 34px; color: var(--teal); text-align: center; }
+  .rec { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .rec .cell { background: var(--surface); border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 12px; font-size: 16px; color: var(--ink-faint); min-height: 74px; }
+  .rec .cell b { display: block; color: var(--ink); font-size: 17px; }
+</style>
+</head>
+<body class="deck-body" data-deck="DAY 2">
+<div class="stage">
+
+<section class="slide cover" data-title="표지">
+  <div class="eyebrow">AICE BASIC · 3일 완성 · DAY 2</div>
+  <h1>데이터를 <em>다듬고</em>,<br>AI를 <em>학습</em>시킨다</h1>
+  <p class="sub">전처리 · 머신러닝/딥러닝 학습 · 평가지표 · 주택가격 예측</p>
+  <div class="meta">
+    <span>📅 12월 16일(수) · 1~6차시</span>
+    <span>📖 교재 5~6강 (p.77~119)</span>
+    <span>💻 타이타닉 → 보스턴 주택가격</span>
+  </div>
+  <div class="deco">D2</div>
+  <aside class="note">어제 로그인 실패했던 학생 먼저 확인. 오늘은 실습 비중이 가장 큰 날 — 차시 끝마다 "가공 데이터 저장"을 했는지 확인할 것.</aside>
+</section>
+
+<section class="slide" data-title="오늘의 시간표">
+  <div class="kicker">Today</div>
+  <h2>오늘은 <em>6차시</em> — 실습이 가장 많은 날</h2>
+  <table class="t">
+    <tr><th style="width:110px">차시</th><th>주제</th><th>핵심 키워드</th></tr>
+    <tr><td>1</td><td>복습 + 데이터 전처리 개념</td><td>결측치 · 이상치 · 스케일링 · 인코딩</td></tr>
+    <tr><td>2</td><td>타이타닉 전처리 실습</td><td>_IM · _SS · 가공 데이터 저장</td></tr>
+    <tr><td>3</td><td>모델 학습 이론</td><td>데이터 분할, 과적합, 하이퍼파라미터, 평가지표</td></tr>
+    <tr><td>4</td><td>타이타닉 모델 학습 실습</td><td>머신러닝 비교 · 혼동행렬 · 딥러닝 · 시뮬레이션</td></tr>
+    <tr><td>5</td><td>주택가격 예측 ① 탐색·가공</td><td>회귀 문제, 기초통계, 결측치 중앙값</td></tr>
+    <tr><td>6</td><td>주택가격 예측 ② 딥러닝·고도화</td><td>MSE, 변수 영향도, 하이퍼파라미터 조정</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="어제 복습 퀴즈">
+  <div class="kicker">Warm-up</div>
+  <h2>어제 배운 것, <em>기억나나요?</em> <span class="hint-click">클릭하면 정답</span></h2>
+  <div class="qlist">
+    <div class="flip"><span class="qn">1</span><span class="q">"집값을 예측한다"는 분류? 회귀?</span><span class="a"><span class="tag num">회귀</span></span></div>
+    <div class="flip"><span class="qn">2</span><span class="q">생존 여부 <code>Survived (0/1)</code>의 변수 유형은?</span><span class="a"><span class="tag cat">범주형</span></span></div>
+    <div class="flip"><span class="qn">3</span><span class="q">이상치가 있을 때 더 믿을 만한 대표값은?</span><span class="a"><b class="c-teal">중앙값</b></span></div>
+    <div class="flip"><span class="qn">4</span><span class="q">IQR을 구하는 공식은?</span><span class="a"><b class="mono c-teal">Q3 − Q1</b></span></div>
+    <div class="flip"><span class="qn">5</span><span class="q">"가장 큰 양의 상관관계"를 찾는 차트는?</span><span class="a"><b class="c-teal">히트맵</b></span></div>
+    <div class="flip"><span class="qn">6</span><span class="q">타이타닉에서 결측치가 있던 컬럼 3개는?</span><span class="a" style="min-width:250px"><b>Age · Cabin · Embarked</b></span></div>
+  </div>
+</section>
+
+<!-- ===================== 1차시 ===================== -->
+<section class="slide chapter" data-chapter="1차시 · 전처리 개념" data-title="1차시 시작">
+  <div class="time">12/16 · 08:50~</div>
+  <div class="pnum">PERIOD 1</div>
+  <h2>데이터 전처리, 왜 필요할까?</h2>
+  <ul class="goals">
+    <li>전처리 4가지(결측치·이상치·스케일링·인코딩)를 안다</li>
+    <li>변수 유형별 결측치 처리 규칙을 외운다</li>
+    <li>AIDU 가공 규칙(사본 생성 → 원본 삭제 → 저장)을 익힌다</li>
+  </ul>
+  <div class="big-n">01</div>
+  <aside class="note">교재 5강(p.77~96). "수치형=평균/중앙값, 범주형=최빈값" 규칙은 시험 문항 8~10번에 매번 나옴. 마지막 장(AIDU 가공 규칙)은 2차시 실습 직전에 다시 짚기.</aside>
+</section>
+
+<section class="slide" data-title="전처리 4가지">
+  <div class="kicker">Preprocessing</div>
+  <h2>"쓰레기를 넣으면 <em>쓰레기가 나온다</em>"</h2>
+  <p class="lead">AI가 오류 없이 이해하고 정확하게 배우도록 데이터를 다듬는 과정 = <b>전처리</b></p>
+  <div class="grid4 mt">
+    <div class="card top-teal"><div class="kicker">01</div><h3>결측치 처리</h3><p>빈칸 채우기 / 지우기</p></div>
+    <div class="card top-teal"><div class="kicker">02</div><h3>이상치 처리</h3><p>튀는 값 확인·제거</p></div>
+    <div class="card top-teal"><div class="kicker">03</div><h3>스케일링</h3><p>숫자 크기(범위) 맞추기</p></div>
+    <div class="card top-teal"><div class="kicker">04</div><h3>인코딩</h3><p>글자 → 숫자로 바꾸기</p></div>
+  </div>
+  <div class="callout tip mt-l"><span class="ci">🍳</span><div>요리로 치면 재료 손질. 손질이 엉망이면 최고의 셰프(모델)도 맛을 못 냅니다.</div></div>
+</section>
+
+<section class="slide" data-title="결측치 처리 규칙">
+  <div class="kicker">Missing values</div>
+  <h2>결측치는 <em>유형에 따라</em> 채웁니다</h2>
+  <table class="t">
+    <tr><th style="width:230px">상황</th><th>처리 방법</th><th>AIDU 선택지</th></tr>
+    <tr><td><span class="tag num">수치형</span></td><td>평균 또는 중앙값으로 채우기 (이상치 많으면 중앙값)</td><td><code>mean</code> · <code>median</code></td></tr>
+    <tr><td><span class="tag cat">범주형</span></td><td>가장 많이 나온 값(최빈값)으로 채우기</td><td><code>most_freq</code></td></tr>
+    <tr><td>빈칸이 너무 많음</td><td>컬럼 자체를 삭제 (예: Cabin 687/891 비어 있음)</td><td>컬럼 삭제</td></tr>
+  </table>
+  <div class="grid2 mt">
+    <div class="card soft"><h3>🤔 왜 그냥 두면 안 될까?</h3><p>대부분의 모델은 빈칸을 계산하지 못하고, 학습이 한쪽으로 치우칠 수 있어요.</p></div>
+    <div class="card soft"><h3>🤔 왜 무조건 지우면 안 될까?</h3><p>행을 지우면 멀쩡한 다른 정보까지 함께 사라져요.</p></div>
+  </div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 단골 지문</span>"수치형 변수는 <b>평균값</b>, 범주형 변수는 <b>최빈값</b>으로 결측치를 대체하시오" — 모의고사 5회 모두 등장</div></div>
+</section>
+
+<section class="slide" data-title="이상치 처리">
+  <div class="kicker">Outliers</div>
+  <h2>이상치는 <em>오류</em>일까, <em>신호</em>일까?</h2>
+  <div class="grid2">
+    <div class="card top-coral">
+      <h3>🗑️ 오류라면 → 제거</h3>
+      <p>나이 <b class="mono">999</b>세, 키 <b class="mono">−5</b>cm</p>
+      <p>입력 실수 → 모델을 망침</p>
+    </div>
+    <div class="card top-green">
+      <h3>🔎 진짜 사건이라면 → 살펴보기</h3>
+      <p>한 번에 <b class="mono">1,000만원</b> 결제</p>
+      <p>사기 거래 탐지처럼 오히려 중요한 신호</p>
+    </div>
+  </div>
+  <table class="t compact mt">
+    <tr><th>찾는 방법</th><th>기준</th></tr>
+    <tr><td>박스차트 / IQR</td><td>Q1 − 1.5×IQR 보다 작거나 Q3 + 1.5×IQR 보다 크면 이상치</td></tr>
+    <tr><td>Z-Score</td><td>평균에서 표준편차의 몇 배만큼 떨어져 있는지</td></tr>
+  </table>
+  <div class="callout mt"><span class="ci">💡</span><div>이상치 하나가 평균을 크게 흔듭니다 (어제 용돈 예시 기억!). 그래서 처리 전 <b>박스차트로 먼저 확인</b>합니다.</div></div>
+</section>
+
+<section class="slide" data-title="스케일링">
+  <div class="kicker">Scaling</div>
+  <h2>스케일링 — <em>숫자 크기</em>를 공평하게</h2>
+  <div class="card soft mb">
+    <p style="color:var(--ink);margin:0">타이타닉 <b>Age</b>는 0~80, <b>Fare</b>는 0~512, <b>SibSp</b>는 0~8 → 범위가 제각각이면 큰 숫자가 더 중요해 보이는 착시!</p>
+  </div>
+  <div class="grid2">
+    <div class="card top-teal">
+      <h3>Min-Max Scaler</h3>
+      <p>모든 값을 <b>0 ~ 1</b> 사이로</p>
+      <p class="mono" style="color:var(--ink)">0, 40, 80 → 0, 0.5, 1</p>
+    </div>
+    <div class="card top-amber">
+      <h3>Standard Scaler ★</h3>
+      <p><b>평균 0, 표준편차 1</b>로 바꿈</p>
+      <p class="mono" style="color:var(--ink)">35세 → 0.3652 &nbsp; $300 → 5.3920</p>
+    </div>
+  </div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>모의고사 지문엔 대부분 "<b>별도의 스케일링 처리 불필요</b>"라고 적혀 있어요. 지시가 없으면 하지 않습니다.</div></div>
+</section>
+
+<section class="slide" data-title="인코딩">
+  <div class="kicker">Encoding</div>
+  <h2>인코딩 — <em>글자를 숫자로</em></h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>🏷️ 레이블 인코딩</h3>
+      <p>범주마다 번호표: S=0, C=1, Q=2</p>
+      <p class="tiny">단점: 번호의 크기에 의미가 생겨버림 (Q가 S보다 2배?)</p>
+    </div>
+    <div class="card top-teal">
+      <h3>☑️ 원-핫 인코딩 ★</h3>
+      <p>범주마다 칸을 만들어 해당 칸만 1</p>
+      <p class="mono" style="color:var(--ink)">S → [1,0,0] · C → [0,1,0] · Q → [0,0,1]</p>
+    </div>
+  </div>
+  <div class="card soft mt">
+    <div class="encode">
+      <table class="t compact center"><tr><th>Embarked</th></tr><tr><td>S</td></tr><tr><td>C</td></tr><tr><td>Q</td></tr></table>
+      <div class="arr">➜</div>
+      <table class="t compact center"><tr><th>_S</th><th>_C</th><th>_Q</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table>
+    </div>
+  </div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">AIDU 용어</span>딥러닝 설정의 <b>데이터 인코더 = <code>sparse</code></b>가 원-핫 인코딩입니다. 지문 "범주형 변수는 sparse로" 단골!</div></div>
+</section>
+
+<section class="slide" data-title="AIDU 가공 규칙">
+  <div class="kicker">AIDU rule</div>
+  <h2>AIDU 가공의 <em>철칙</em> — 사본 → 삭제 → 저장</h2>
+  <div class="flow">
+    <div><span class="n">1</span><b>컬럼 선택</b><span class="s">처리할 컬럼<br>(예: Age)</span></div>
+    <div><span class="n">2</span><b>방법 선택</b><span class="s">mean / median<br>most_freq / Scaler</span></div>
+    <div><span class="n">3</span><b>보기 → 적용</b><span class="s">새 사본 컬럼 생성<br><code>Age_IM</code></span></div>
+    <div><span class="n">4</span><b>원본 삭제</b><span class="s">기존 Age는<br>휴지통으로</span></div>
+    <div class="on"><span class="n">5</span><b>가공 데이터 저장</b><span class="s">새 파일로 저장<br><code>_processed</code></span></div>
+  </div>
+  <table class="t compact mt-l">
+    <tr><th>꼬리표</th><th>뜻</th><th>예</th></tr>
+    <tr><td><code>_IM</code></td><td>결측치를 채운 사본 (Imputation)</td><td>Age → <b>Age_IM</b></td></tr>
+    <tr><td><code>_SS</code></td><td>Standard Scaler를 적용한 사본</td><td>Fare → <b>Fare_SS</b></td></tr>
+  </table>
+  <div class="callout warn mt"><span class="ci">⚠️</span><div><span class="lbl">가장 흔한 실수</span><b>가공 데이터 저장</b>을 안 누르면 다음 문제(모델 학습)가 줄줄이 틀립니다.</div></div>
+</section>
+
+<!-- ===================== 2차시 ===================== -->
+<section class="slide chapter" data-chapter="2차시 · 타이타닉 전처리" data-title="2차시 시작">
+  <div class="pnum">PERIOD 2</div>
+  <h2>타이타닉 전처리 실습</h2>
+  <ul class="goals">
+    <li>Age·Embarked 결측치를 채운다</li>
+    <li>Cabin을 삭제하고 Age·Fare를 스케일링한다</li>
+    <li>가공 데이터를 저장하고 결과를 점검한다</li>
+  </ul>
+  <div class="big-n">02</div>
+  <aside class="note">"가공 데이터 저장은 모든 가공이 끝난 뒤 마지막에 한 번" (채유정 강사 PPT 방식). 중간 저장 시 파일이 여러 개 생겨 헷갈림. 끝나면 짝꿍끼리 결측 0 확인.</aside>
+</section>
+
+<section class="slide" data-title="전처리 계획표">
+  <div class="kicker">Plan</div>
+  <h2>오늘의 <em>가공 계획표</em></h2>
+  <table class="t">
+    <tr><th>컬럼</th><th>문제</th><th>처리</th><th>결과 컬럼</th></tr>
+    <tr><td>Age</td><td>결측 177개 <span class="tag num">수치</span></td><td>평균(<code>mean</code>)으로 채움</td><td><code>Age_IM</code></td></tr>
+    <tr><td>Cabin</td><td>결측 687개 (77%)</td><td>컬럼 <b>삭제</b></td><td>—</td></tr>
+    <tr><td>Embarked</td><td>결측 2개 <span class="tag cat">범주</span></td><td>최빈값(<code>most_freq</code>)으로 채움</td><td><code>Embarked_IM</code></td></tr>
+    <tr><td>Age_IM</td><td>범위 0~80</td><td>Standard Scaler</td><td><code>Age_IM_SS</code></td></tr>
+    <tr><td>Fare</td><td>범위 0~512</td><td>Standard Scaler</td><td><code>Fare_SS</code></td></tr>
+  </table>
+  <div class="callout mt"><span class="ci">🧭</span><div>원본 컬럼(Age, Embarked, Age_IM, Fare)은 사본을 만든 뒤 <b>바로 삭제</b>. 저장은 <b>맨 마지막에 한 번</b>.</div></div>
+</section>
+
+<section class="slide" data-title="실습: 결측치 처리">
+  <div class="kicker">Hands-on</div>
+  <h2>실습 ① — <em>결측치</em> 처리</h2>
+  <div class="grid2">
+    <div class="practice">
+      <ol class="clicks">
+        <li><span class="m">데이터 가공</span> → 컬럼 <b>Age</b> 선택</li>
+        <li>결측치 처리 → <code>mean</code> → <span class="m">보기</span> → <span class="m">적용</span></li>
+        <li><code>Age_IM</code> 생성 확인 → 원본 <b>Age 삭제</b></li>
+        <li><b>Cabin</b> 컬럼 삭제</li>
+        <li><b>Embarked</b> → <code>most_freq</code> → 보기 → 적용 → 원본 삭제</li>
+      </ol>
+    </div>
+    <div class="vcenter">
+      <div class="card top-amber mb"><h3>✅ 체크</h3><p><code>Age_IM</code>, <code>Embarked_IM</code>의 Missing이 <b>0</b>인가요?</p></div>
+      <div class="card soft"><h3>💾 아직 저장 X</h3><p>스케일링까지 끝낸 뒤 한 번에 저장합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="실습: 스케일링 + 저장">
+  <div class="kicker">Hands-on</div>
+  <h2>실습 ② — <em>스케일링</em> 후 저장</h2>
+  <div class="grid2">
+    <div class="practice">
+      <ol class="clicks">
+        <li>컬럼 <b>Age_IM</b> 선택 → <code>Standard Scaler</code></li>
+        <li>보기 → 적용 → <code>Age_IM_SS</code> 확인 → Age_IM 삭제</li>
+        <li>컬럼 <b>Fare</b> → <code>Standard Scaler</code> → <code>Fare_SS</code> → Fare 삭제</li>
+        <li><span class="m">가공 데이터 저장</span> 클릭</li>
+        <li><code>…_processed</code> 파일이 생겼는지 확인</li>
+      </ol>
+    </div>
+    <div class="vcenter">
+      <div class="card mb"><h3>📏 왜 Age와 Fare만?</h3><p>SibSp·Parch(0~8)와 달리 범위가 매우 커서 범위를 비슷하게 맞춰 줍니다.</p></div>
+      <div class="qlist">
+        <div class="flip"><span class="q">최종 컬럼에 Cabin이 있나요?</span><span class="a"><b class="c-coral">없음</b></span></div>
+        <div class="flip"><span class="q">Age 관련 컬럼 이름은?</span><span class="a"><b class="mono">Age_IM_SS</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="시험 함정: 변환 전 변수">
+  <div class="kicker">Exam trap</div>
+  <h2>시험 함정 — <em>"변환하기 전 변수는 제외"</em></h2>
+  <div class="card mb">
+    <p style="color:var(--ink);margin:0">모의고사 모델 학습 문항의 고정 문구:</p>
+    <p class="mono" style="font-size:22px;color:var(--teal-deep);margin:8px 0 0">"결측치 처리에 사용된 '변환하기 전의 변수'는 제외 칼럼으로 지정"</p>
+  </div>
+  <div class="grid2">
+    <div class="card top-coral"><h3>❌ 틀린 Input</h3><p><code>income</code> + <code>income_IM</code> 둘 다 넣음</p><p class="tiny">학습은 되지만 결과값이 달라 오답</p></div>
+    <div class="card top-green"><h3>✅ 맞는 Input</h3><p><code>income_IM</code>만 넣고 원본 <code>income</code>은 제외</p><p class="tiny">원본을 삭제해 두면 실수할 일이 없음</p></div>
+  </div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">한 줄 요약</span>가공 후에는 <b>원본 삭제 → 가공 데이터 저장 → 저장된 새 파일로 학습</b>.</div></div>
+</section>
+
+<!-- ===================== 3차시 ===================== -->
+<section class="slide chapter" data-chapter="3차시 · 모델 학습 이론" data-title="3차시 시작">
+  <div class="pnum">PERIOD 3</div>
+  <h2>모델은 어떻게 배우고, 어떻게 평가할까?</h2>
+  <ul class="goals">
+    <li>학습·검증·테스트 데이터와 교차검증을 안다</li>
+    <li>과대적합·하이퍼파라미터를 설명한다</li>
+    <li>분류·회귀 평가지표를 읽는다</li>
+  </ul>
+  <div class="big-n">03</div>
+  <aside class="note">교재 6강(p.97~119). 이론 차시지만 혼동행렬 계산·MAE 계산은 직접 손으로. 하이퍼파라미터 표는 Day 3 '15번 문항 번역기'의 기초.</aside>
+</section>
+
+<section class="slide" data-title="데이터 분할">
+  <div class="kicker">Train · Valid · Test</div>
+  <h2>데이터를 <em>세 덩어리</em>로 나누는 이유</h2>
+  <div class="split">
+    <div style="flex:70;background:var(--teal)">훈련 Train 70%</div>
+    <div style="flex:10;background:var(--amber)">검증 10%</div>
+    <div style="flex:20;background:var(--teal-deep)">테스트 20%</div>
+  </div>
+  <div class="grid3 mt">
+    <div class="card top-teal"><span class="ic">📚</span><h3>훈련 = 교과서</h3><p>모델이 패턴을 배우는 데이터</p></div>
+    <div class="card top-amber"><span class="ic">📝</span><h3>검증 = 모의고사</h3><p>공부 중간에 실력 점검, 설정 조정</p></div>
+    <div class="card"><span class="ic">🎓</span><h3>테스트 = 수능</h3><p>한 번도 안 본 데이터로 최종 평가</p></div>
+  </div>
+  <div class="callout tip mt"><span class="ci">💡</span><div>본 문제만 다시 풀면 100점 나오죠? <b>처음 보는 문제</b>로 평가해야 진짜 실력(일반화 성능)을 압니다.</div></div>
+</section>
+
+<section class="slide" data-title="교차검증">
+  <div class="kicker">Cross validation</div>
+  <h2>교차검증 — <em>돌아가며</em> 모의고사 보기</h2>
+  <div class="card">
+    <div class="fold">
+      <span class="lab">1회차</span><div class="b v"></div><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div>
+      <span class="lab">2회차</span><div class="b"></div><div class="b v"></div><div class="b"></div><div class="b"></div><div class="b"></div>
+      <span class="lab">3회차</span><div class="b"></div><div class="b"></div><div class="b v"></div><div class="b"></div><div class="b"></div>
+      <span class="lab">4회차</span><div class="b"></div><div class="b"></div><div class="b"></div><div class="b v"></div><div class="b"></div>
+      <span class="lab">5회차</span><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div><div class="b v"></div>
+    </div>
+    <p class="small mt"><span class="tag gray">학습</span> &nbsp; <span class="tag cat">검증</span> &nbsp; — fold 수 5 = 데이터를 5조각으로 나눠 5번 반복 → 평균 성능</p>
+  </div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"교차 검증 <b>fold 수: 2</b>" 처럼 지문이 값을 정해 줍니다. 머신러닝 학습 화면의 Data Parameter에서 그대로 입력.</div></div>
+</section>
+
+<section class="slide" data-title="과소적합 · 과대적합">
+  <div class="kicker">Fitting</div>
+  <h2>너무 대충도, 너무 외워도 <em>안 된다</em></h2>
+  <div class="grid3">
+    <div class="card tc">
+      <svg class="dg" viewBox="0 0 260 170" style="width:100%">
+        <g fill="#0e7c86"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
+        <line x1="15" y1="100" x2="250" y2="85" stroke="#c8553d" stroke-width="4"/>
+      </svg>
+      <h3>과소적합</h3><p>너무 단순 — 패턴을 못 배움</p><p class="tiny">공부 부족</p>
+    </div>
+    <div class="card tc top-green">
+      <svg class="dg" viewBox="0 0 260 170" style="width:100%">
+        <g fill="#0e7c86"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
+        <path d="M15 145 Q130 110 250 28" fill="none" stroke="#2f8f5b" stroke-width="4"/>
+      </svg>
+      <h3>적정적합 ✅</h3><p>큰 흐름을 잘 잡음</p><p class="tiny">개념을 이해한 학생</p>
+    </div>
+    <div class="card tc">
+      <svg class="dg" viewBox="0 0 260 170" style="width:100%">
+        <g fill="#0e7c86"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
+        <path d="M30 140 L60 118 L90 125 L120 92 L150 80 L180 72 L210 42 L235 35" fill="none" stroke="#d98324" stroke-width="4"/>
+      </svg>
+      <h3>과대적합</h3><p>훈련 데이터를 통째로 외움</p><p class="tiny">문제집 답만 외운 학생 → 새 문제에 약함</p>
+    </div>
+  </div>
+  <div class="callout mt"><span class="ci">🛡️</span><div>과대적합 막는 장치: <b>드롭아웃(Dropout)</b>, <b>조기 종료(Early stop)</b>, 교차검증</div></div>
+</section>
+
+<section class="slide" data-title="하이퍼파라미터">
+  <div class="kicker">Hyperparameters</div>
+  <h2>하이퍼파라미터 = <em>사람이 미리 정하는</em> 학습 설정</h2>
+  <table class="t compact">
+    <tr><th style="width:210px">이름</th><th>뜻 (시험 지문에서 이렇게 설명됨)</th></tr>
+    <tr><td>Epochs</td><td><b>전체 데이터</b>를 몇 번 반복해서 학습할지</td></tr>
+    <tr><td>Batch Size</td><td>가중치를 <b>한 번 업데이트</b>할 때 쓰는 데이터 묶음 크기</td></tr>
+    <tr><td>Learning Rate</td><td>가중치를 고칠 때의 <b>보폭</b>(학습률)</td></tr>
+    <tr><td>Dropout</td><td>과적합 방지를 위해 <b>노드를 무작위로 끄는</b> 비율</td></tr>
+    <tr><td>Early Stop</td><td>성능이 더 안 좋아지면 <b>학습을 일찍 멈춤</b></td></tr>
+    <tr><td>FC 레이어 수 / 크기</td><td>은닉층의 <b>개수</b> / 층마다 <b>노드 수</b></td></tr>
+    <tr><td>Optimizer</td><td>오차를 줄이는 방법 (보통 Adam)</td></tr>
+  </table>
+  <p class="small mt">↔ <b>파라미터</b>(가중치·편향)는 학습 중에 모델이 <b>스스로</b> 정하는 값</p>
+</section>
+
+<section class="slide" data-title="대표 머신러닝 알고리즘">
+  <div class="kicker">Algorithms</div>
+  <h2>AIDU에서 만나는 <em>대표 알고리즘</em></h2>
+  <div class="grid3">
+    <div class="card top-amber"><h3>Logistic Regression</h3><p>확률로 "예/아니오"를 가르는 <b>분류</b> 모델</p></div>
+    <div class="card top-teal"><h3>Linear Regression</h3><p>직선으로 숫자를 예측하는 <b>회귀</b> 모델</p></div>
+    <div class="card"><h3>Decision Tree</h3><p>스무고개처럼 질문을 이어가며 판단</p></div>
+    <div class="card"><h3>Random Forest</h3><p>나무 여러 그루의 <b>다수결</b> — 안정적</p></div>
+    <div class="card"><h3>XGBoost / LightGBM</h3><p>앞 나무의 실수를 다음 나무가 보완</p></div>
+    <div class="card"><h3>KNN</h3><p>가장 <b>가까운 이웃</b> K개를 보고 판단</p></div>
+  </div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"3개 모델을 학습하고 <b>성능이 가장 좋은 것</b>을 고르시오" — 이름만 알면 되고, 원리는 깊게 안 묻습니다.</div></div>
+</section>
+
+<section class="slide" data-title="분류 평가: 혼동행렬">
+  <div class="kicker">Confusion matrix</div>
+  <h2>분류 평가의 출발점 — <em>혼동행렬</em></h2>
+  <div class="grid2">
+    <div class="vcenter">
+      <table class="cm">
+        <tr><th></th><th>예측: 사망 0</th><th>예측: 생존 1</th></tr>
+        <tr><th>실제: 사망 0</th><td class="ok">145<small>맞힘</small></td><td class="no">25<small>틀림</small></td></tr>
+        <tr><th>실제: 생존 1</th><td class="no">27<small>틀림</small></td><td class="ok">71<small>맞힘</small></td></tr>
+      </table>
+      <p class="tiny mt">타이타닉 머신러닝 결과 예시 (테스트 268명)</p>
+    </div>
+    <div class="vcenter">
+      <div class="card mb"><p style="color:var(--ink);margin:0"><b>대각선</b> = 맞힌 개수 · <b>대각선 밖</b> = 틀린 개수</p></div>
+      <div class="qlist">
+        <div class="flip"><span class="q">맞힌 사람 수는?</span><span class="a"><b class="mono c-teal">145+71 = 216</b></span></div>
+        <div class="flip"><span class="q">정확도(Accuracy)는?</span><span class="a"><b class="mono c-teal">216/268 ≈ 0.806</b></span></div>
+      </div>
+      <p class="hint-click mt">클릭하면 정답</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="분류 평가지표 4가지">
+  <div class="kicker">Classification metrics</div>
+  <h2>분류 지표 4가지 — <em>생존(1)</em> 기준으로</h2>
+  <table class="t">
+    <tr><th style="width:220px">지표</th><th>질문</th><th>계산 (앞 장 예시)</th></tr>
+    <tr><td>Accuracy 정확도</td><td>전체 중 맞힌 비율은?</td><td class="mono">216/268 = 0.806</td></tr>
+    <tr><td>Precision 정밀도</td><td>"생존"이라 예측한 것 중 진짜 생존은?</td><td class="mono">71/(71+25) = 0.740</td></tr>
+    <tr><td>Recall 재현율</td><td>실제 생존자 중 몇 명을 찾아냈나?</td><td class="mono">71/(71+27) = 0.724</td></tr>
+    <tr><td>F1 Score</td><td>정밀도와 재현율의 조화평균</td><td class="mono">0.732</td></tr>
+  </table>
+  <div class="grid2 mt">
+    <div class="card soft"><h3>📧 스팸 필터 → 정밀도</h3><p>정상 메일을 스팸으로 잘못 버리면 큰일</p></div>
+    <div class="card soft"><h3>🏥 암 진단 → 재현율</h3><p>실제 환자를 놓치면 큰일</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="회귀 평가지표">
+  <div class="kicker">Regression metrics</div>
+  <h2>회귀 지표 — <em>오차</em>가 얼마나 작은가</h2>
+  <div class="grid-3-2">
+    <table class="t">
+      <tr><th>지표</th><th>뜻</th><th>좋은 값</th></tr>
+      <tr><td>MAE</td><td>오차 크기(절댓값)의 평균</td><td>작을수록 ↓</td></tr>
+      <tr><td>MSE</td><td>오차 제곱의 평균 (큰 오차에 민감)</td><td>작을수록 ↓</td></tr>
+      <tr><td>RMSE</td><td>MSE의 제곱근 (원래 단위)</td><td>작을수록 ↓</td></tr>
+      <tr><td>R² 설명력</td><td>모델이 변화를 얼마나 설명하나</td><td><b class="c-teal">1에 가까울수록 ↑</b></td></tr>
+    </table>
+    <div class="card">
+      <h3>✏️ 직접 계산</h3>
+      <p>집 3채의 오차: <b class="mono">+2, −1, +3</b></p>
+      <div class="qlist mt">
+        <div class="flip"><span class="q">MAE</span><span class="a"><b class="mono">6/3 = 2</b></span></div>
+        <div class="flip"><span class="q">MSE</span><span class="a"><b class="mono">14/3 ≈ 4.67</b></span></div>
+        <div class="flip"><span class="q">RMSE</span><span class="a"><b class="mono">≈ 2.16</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="callout warn mt"><span class="ci">⚠️</span><div>"성능이 가장 좋은 모델" → MAE·MSE는 <b>가장 작은 것</b>, R²·Accuracy·F1은 <b>가장 큰 것</b>!</div></div>
+</section>
+
+<!-- ===================== 4차시 ===================== -->
+<section class="slide chapter" data-chapter="4차시 · 타이타닉 모델 학습" data-title="4차시 시작">
+  <div class="pnum">PERIOD 4</div>
+  <h2>타이타닉, AI에게 맡겨 보기</h2>
+  <ul class="goals">
+    <li>머신러닝 여러 모델을 학습하고 비교한다</li>
+    <li>딥러닝 설정(인코더·Epochs)을 직접 한다</li>
+    <li>변수 영향도와 시뮬레이션으로 결과를 해석한다</li>
+  </ul>
+  <div class="big-n">04</div>
+  <aside class="note">Output Survived를 category로 바꾸지 않으면 회귀로 학습됨 — 가장 많이 나오는 실수. 딥러닝 학습 후 [모델 저장] 꼭.</aside>
+</section>
+
+<section class="slide" data-title="실습: 머신러닝 학습 설정">
+  <div class="kicker">Hands-on</div>
+  <h2>실습 ③ — <em>머신러닝</em> 학습 설정</h2>
+  <div class="grid-3-2">
+    <div class="practice">
+      <ol class="clicks">
+        <li><span class="m">AI 모델 학습</span> → <span class="m">머신러닝 학습</span></li>
+        <li>작업 데이터: <b>_processed</b> 파일 (전처리 끝난 것!)</li>
+        <li>Output: <b>Survived</b> → 데이터 유형 <code>category</code></li>
+        <li>제외: PassengerId · Name · Ticket</li>
+        <li>범주형: Pclass · Sex · Embarked_IM<br>수치형: SibSp · Parch · Age_IM_SS · Fare_SS</li>
+        <li>모델 여러 개 선택 → <span class="m">학습 시작</span></li>
+      </ol>
+    </div>
+    <div class="vcenter">
+      <div class="callout warn mb"><span class="ci">⚠️</span><div>Output을 <code>category</code>로 바꿔야 <b>분류(Classifier)</b>로 학습됩니다. 숫자 0/1이라 그냥 두면 회귀로 착각!</div></div>
+      <div class="callout"><span class="ci">🎫</span><div>Pclass도 숫자로 인식되지만 실제론 <b>범주형</b>으로 바꿔 주기</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="결과 읽기">
+  <div class="kicker">Reading results</div>
+  <h2>학습 결과 화면 <em>읽는 법</em></h2>
+  <div class="grid2">
+    <div class="card top-teal">
+      <h3>📋 모델 비교표</h3>
+      <p>모델마다 Accuracy · Precision · Recall · F1이 한 줄씩</p>
+      <p>→ 지문이 말한 <b>기준 지표</b> 열만 비교</p>
+      <p>→ <b>가장 높은</b> 모델 선택</p>
+    </div>
+    <div class="card top-amber">
+      <h3>🟦 혼동행렬</h3>
+      <p>대각선(밝은 칸) = 맞힘</p>
+      <p>색이 밝을수록 데이터 수가 많음</p>
+      <p>모델 이름을 누르면 상세 결과</p>
+    </div>
+  </div>
+  <div class="practice exam mt">
+    <ol class="clicks">
+      <li>내 결과에서 <b>Accuracy가 가장 높은 모델</b>은? 짝꿍과 비교해 보기</li>
+      <li>그 모델의 혼동행렬에서 <b>맞힌 생존자 수</b>를 읽어 보기</li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-title="실습: 딥러닝 학습">
+  <div class="kicker">Hands-on</div>
+  <h2>실습 ④ — <em>딥러닝</em> 학습</h2>
+  <div class="grid-3-2">
+    <div class="practice">
+      <ol class="clicks">
+        <li><span class="m">AI 모델 학습</span> → <span class="m">딥러닝 학습</span></li>
+        <li>작업 데이터 · Output · 제외 컬럼은 머신러닝과 동일</li>
+        <li>범주형(Pclass · Sex · Embarked_IM) → 데이터 인코더 <code>sparse</code></li>
+        <li>학습 Parameter: <b>Epochs 100</b></li>
+        <li><span class="m">학습 시작</span> → 끝나면 오른쪽 위 <span class="m">모델 저장</span></li>
+      </ol>
+    </div>
+    <div class="vcenter">
+      <div class="card mb"><h3>📈 학습 곡선</h3><p>Epoch가 진행될수록 손실(loss)↓ 정확도↑ 인지 확인</p></div>
+      <div class="callout exam"><span class="ci">📝</span><div>시험은 <b>"모델 저장"까지가 정답 작성 조건</b>. 저장 안 하면 다음 문항(영향도·시뮬레이션)을 못 풉니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="딥러닝 설정 용어">
+  <div class="kicker">DL settings</div>
+  <h2>딥러닝 설정 화면의 <em>용어</em></h2>
+  <div class="grid2">
+    <div class="card top-amber">
+      <h3>활성 함수 (출력)</h3>
+      <p><b>Sigmoid</b> — 0~1 값, 0.5 기준으로 이진 분류</p>
+      <p><b>Softmax</b> — 여러 클래스 확률, 합이 1 (분류)</p>
+      <p><b>ReLU</b> — 회귀 문제 지문에서 자주 지정</p>
+    </div>
+    <div class="card top-teal">
+      <h3>구조</h3>
+      <p><b>FC 레이어 수</b> — 은닉층 개수</p>
+      <p><b>FC 레이어 크기</b> — 층마다 노드 수 (64, 128…)</p>
+      <p><b>드롭아웃</b> — 노드 무작위 제거 비율 (0.2 = 20%)</p>
+    </div>
+  </div>
+  <div class="callout exam mt-l"><span class="ci">📝</span><div><span class="lbl">시험 팁</span>지문이 "활성함수: softmax, FC레이어수: 1, FC레이어크기: 128, 드롭아웃: 0.2, Epochs: 20, Batch Size: 256"처럼 <b>모두 정해 줍니다</b>. 그대로 입력하고, 나머지는 <b>초기값</b>.</div></div>
+</section>
+
+<section class="slide" data-title="변수 영향도와 시뮬레이션">
+  <div class="kicker">Using the model</div>
+  <h2>모델 활용 — <em>왜?</em>와 <em>만약에?</em></h2>
+  <div class="grid2">
+    <div class="card top-teal">
+      <h3>📊 변수 영향도</h3>
+      <p>예측에 영향을 많이 준 <b>상위 5개 변수</b>를 보여줌</p>
+      <p>타이타닉: 생존(1) 예측엔 <b>Sex</b>가 가장 강력</p>
+      <p class="tiny">시험: "영향을 많이 준 변수 5개에 해당하지 <b>않는</b> 것은?"</p>
+    </div>
+    <div class="card top-amber">
+      <h3>🔮 시뮬레이션</h3>
+      <p>가상의 한 사람 값을 넣고 예측 결과 확인</p>
+      <p>예: 여성, 1등석, 35세 → <b>생존?</b></p>
+      <p class="tiny">시험: "다음 조건의 직원/건물을 예측하시오"</p>
+    </div>
+  </div>
+  <div class="callout warn mt"><span class="ci">⚠️</span><div>스케일링한 컬럼은 <b>변환된 값</b>으로 입력해야 합니다 (35세 → 0.3652). 시험은 대부분 스케일링을 안 하므로 <b>지문 값을 그대로</b> 입력하면 됩니다.</div></div>
+</section>
+
+<!-- ===================== 5차시 ===================== -->
+<section class="slide chapter" data-chapter="5차시 · 주택가격 ①" data-title="5차시 시작">
+  <div class="pnum">PERIOD 5</div>
+  <h2>주택가격 예측 ① 탐색과 가공</h2>
+  <ul class="goals">
+    <li>회귀 문제의 종속변수를 찾는다</li>
+    <li>시험처럼 값을 찾아 적는 연습을 한다</li>
+    <li>결측치를 중앙값으로 처리하고 저장한다</li>
+  </ul>
+  <div class="big-n">05</div>
+  <aside class="note">시험 형식(문제 1~11)으로 진행. 학생이 먼저 풀고 → 화면으로 함께 확인. 값이 사람마다 다르면 '데이터 범위 전체'부터 의심.</aside>
+</section>
+
+<section class="slide" data-title="과제: 주택가격 예측">
+  <div class="kicker">Project · Boston Housing</div>
+  <h2>A 부동산 연구소의 <em>주택가격 예측</em></h2>
+  <div class="grid-3-2">
+    <div class="card">
+      <table class="t compact">
+        <tr><th style="width:120px">항목</th><th>내용</th></tr>
+        <tr><td>배경</td><td>동네의 특성·환경 데이터로 집값을 예측해 개발 우선순위·투자 전략에 활용</td></tr>
+        <tr><td>과제</td><td>각 지역의 주택 가격 <b>medv</b> 예측</td></tr>
+        <tr><td>데이터</td><td><code>BostonHousing.csv</code></td></tr>
+        <tr><td>지표</td><td>MSE (작을수록 좋음)</td></tr>
+      </table>
+    </div>
+    <div class="vcenter">
+      <div class="bigq" style="font-size:40px">문제 유형은?</div>
+      <div class="frag mt tc"><span class="tag num" style="font-size:30px;padding:6px 26px">회귀</span><p class="small mt">집값 = 연속 숫자</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="주택 데이터 컬럼">
+  <div class="kicker">Columns</div>
+  <h2>주택 데이터 <em>컬럼 14개</em></h2>
+  <div class="grid2">
+    <table class="t compact">
+      <tr><th>컬럼</th><th>뜻</th></tr>
+      <tr><td>crim</td><td>범죄율</td></tr>
+      <tr><td>zn</td><td>대형 주택지 비율</td></tr>
+      <tr><td>indus</td><td>비소매 상업지역 비율</td></tr>
+      <tr><td>chas</td><td>찰스강 인접 (0/1) <span class="tag cat">범주</span></td></tr>
+      <tr><td>nox</td><td>일산화질소 농도</td></tr>
+      <tr><td>rm</td><td>주택당 방 수</td></tr>
+      <tr><td>age</td><td>1940년 이전 건축 비율</td></tr>
+    </table>
+    <table class="t compact">
+      <tr><th>컬럼</th><th>뜻</th></tr>
+      <tr><td>dis</td><td>주요 고용센터까지 거리</td></tr>
+      <tr><td>rad</td><td>고속도로 접근성</td></tr>
+      <tr><td>tax</td><td>재산세율</td></tr>
+      <tr><td>ptratio</td><td>학생-교사 비율</td></tr>
+      <tr><td>b</td><td>인구 구성 지수</td></tr>
+      <tr><td>lstat</td><td>저소득층 비율</td></tr>
+      <tr><td style="background:var(--amber-light)">medv</td><td style="background:var(--amber-light)"><b>주택 가격 ★ 종속변수</b></td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-title="대비 문제 1~3">
+  <div class="kicker">Exam-style · Q1~3</div>
+  <h2>시험처럼 풀기 — <em>문제 1~3</em></h2>
+  <div class="grid3">
+    <div class="card">
+      <h3>문제 1</h3><p>종속변수로 가장 적절한 컬럼은?</p>
+      <ul class="opts mt"><li>① crim</li><li>② rm</li><li data-ok>③ medv</li><li>④ age</li></ul>
+    </div>
+    <div class="card">
+      <h3>문제 2</h3><p>crim · zn · indus의 데이터 유형은?</p>
+      <ul class="opts mt"><li data-ok>① 수치형</li><li>② 범주형</li><li>③ 문자열</li><li>④ 이산형</li></ul>
+    </div>
+    <div class="card">
+      <h3>문제 3</h3><p>값이 0 또는 1인 chas의 유형은?</p>
+      <ul class="opts mt"><li>① 수치형 연속</li><li>② 수치형 이산</li><li data-ok>③ 범주형</li><li>④ 문자열</li></ul>
+    </div>
+  </div>
+  <p class="hint-click mt">보기를 클릭하면 정답 여부가 표시됩니다</p>
+</section>
+
+<section class="slide" data-title="실습: 문제 4~10">
+  <div class="kicker">Exam-style · Q4~10</div>
+  <h2>AIDU에서 <em>값 찾기</em> — 문제 4~10</h2>
+  <div class="qlist">
+    <div class="flip"><span class="qn">4</span><span class="q">총 관측치(행)의 개수는? <span class="tiny">→ 기초정보분석</span></span><span class="a" style="min-width:200px"><b class="mono c-teal">506</b></span></div>
+    <div class="flip"><span class="qn">5</span><span class="q">rm(방 개수)의 평균값은? <span class="tiny">→ 기초정보분석 mean</span></span><span class="a" style="min-width:200px"><b>내 화면 값</b></span></div>
+    <div class="flip"><span class="qn">6</span><span class="q">lstat(저소득층 비율)의 중앙값은? <span class="tiny">→ 50%</span></span><span class="a" style="min-width:200px"><b>내 화면 값</b></span></div>
+    <div class="flip"><span class="qn">7</span><span class="q">가장 비싼 집의 가격은? <span class="tiny">→ medv max</span></span><span class="a" style="min-width:200px"><b class="mono c-teal">50</b></span></div>
+    <div class="flip"><span class="qn">8</span><span class="q">medv 분포에서 빈도가 가장 높은 구간은? <span class="tiny">→ 분포차트</span></span><span class="a" style="min-width:200px"><b class="mono c-teal">20~25</b></span></div>
+    <div class="flip"><span class="qn">9</span><span class="q">chas=1 vs 0, 최빈 가격 구간은 어느 쪽이 높나? <span class="tiny">→ 분포차트 비교</span></span><span class="a" style="min-width:200px"><b>화면에서 비교</b></span></div>
+    <div class="flip"><span class="qn">10</span><span class="q">결측치가 있는 컬럼은? <span class="tiny">→ Missing 확인</span></span><span class="a" style="min-width:200px"><b class="mono c-teal">rm</b></span></div>
+  </div>
+  <p class="tiny mt">"내 화면 값" 문항은 각자 찾은 값을 칠판에 적어 비교 — 같아야 정상!</p>
+</section>
+
+<section class="slide" data-title="실습: 문제 11 결측치">
+  <div class="kicker">Exam-style · Q11</div>
+  <h2>문제 11 — rm 결측치를 <em>중앙값</em>으로</h2>
+  <div class="grid-3-2">
+    <div class="practice">
+      <ol class="clicks">
+        <li><span class="m">데이터 가공</span> → 컬럼 <b>rm</b> 선택</li>
+        <li><code>median</code> 선택 → <span class="m">보기</span> → <span class="m">적용</span></li>
+        <li>사본 <code>rm_IM</code> 확인 → 원본 <b>rm 삭제</b></li>
+        <li><span class="m">가공 데이터 저장</span></li>
+      </ol>
+    </div>
+    <div class="vcenter">
+      <div class="card top-amber mb"><h3>📝 정답은?</h3><p>대체에 쓰인 값 = <b>rm의 중앙값</b> (기초정보분석 50%와 같은지 확인)</p></div>
+      <div class="callout"><span class="ci">💾</span><div>저장된 새 파일이 문제 12의 <b>작업 데이터</b>가 됩니다.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 6차시 ===================== -->
+<section class="slide chapter" data-chapter="6차시 · 주택가격 ②" data-title="6차시 시작">
+  <div class="pnum">PERIOD 6</div>
+  <h2>주택가격 예측 ② 딥러닝과 고도화</h2>
+  <ul class="goals">
+    <li>지문의 설정대로 딥러닝을 학습한다</li>
+    <li>MSE를 소수점 넷째 자리까지 적는다</li>
+    <li>하이퍼파라미터를 바꿔 성능을 개선한다</li>
+  </ul>
+  <div class="big-n">06</div>
+  <aside class="note">문제 14(고도화)는 정답이 없는 탐구 활동. 학생별 최고 MSE를 칠판 랭킹으로 → 동기 부여. 마지막 10분은 Day 2 정리 + 내일 시험 안내.</aside>
+</section>
+
+<section class="slide" data-title="문제 12: 딥러닝 MSE">
+  <div class="kicker">Exam-style · Q12</div>
+  <h2>문제 12 — 딥러닝 학습 후 <em>MSE</em> 쓰기</h2>
+  <div class="practice exam">
+    <ol class="clicks">
+      <li><b>작업 데이터</b>: 문제 11에서 저장한 데이터</li>
+      <li><b>Input</b>: 종속변수를 제외한 나머지 · <b>Output</b>: <code>medv</code></li>
+      <li><b>데이터 유형</b>은 모델 유형에 맞게 → medv는 수치형(회귀)</li>
+      <li><b>범주형</b> chas → 데이터 인코더 <code>sparse</code></li>
+      <li><b>FC 레이어 수 1</b>, <b>Epochs 20</b>, 나머지는 초기값</li>
+      <li>학습 → <span class="m">모델 저장</span> → MSE를 <b>반올림해 소수점 넷째 자리</b>까지</li>
+    </ol>
+  </div>
+  <div class="callout exam mt"><span class="ci">✍️</span><div>예) 화면 값 <code>21.873649</code> → 답안 <b class="mono">21.8736</b> (다섯째 자리에서 반올림)</div></div>
+</section>
+
+<section class="slide" data-title="문제 13·14">
+  <div class="kicker">Exam-style · Q13~14</div>
+  <h2>문제 13 · 14 — <em>해석</em>하고 <em>개선</em>하기</h2>
+  <div class="grid2">
+    <div class="card top-teal">
+      <h3>문제 13 · 변수 영향도</h3>
+      <p>집값(medv)에 영향을 <b>가장 많이</b> 준 변수는?</p>
+      <p>→ <span class="m">AI 모델 활용</span>에서 막대가 가장 긴 변수</p>
+      <p class="tiny">예상 후보: lstat(저소득층 비율), rm(방 수)</p>
+    </div>
+    <div class="card top-amber">
+      <h3>문제 14 · 모델 고도화</h3>
+      <p>MSE를 <b>더 작게</b> 만들어 보기 (자율)</p>
+      <p>· Epochs 늘리기 · FC 레이어 크기 바꾸기</p>
+      <p>· 드롭아웃 조정 · 영향 적은 변수 빼기</p>
+    </div>
+  </div>
+  <div class="rec mt">
+    <div class="cell"><b>시도 1</b>Epochs 20 → MSE</div>
+    <div class="cell"><b>시도 2</b>Epochs 50 → MSE</div>
+    <div class="cell"><b>시도 3</b>FC 크기 128 → MSE</div>
+    <div class="cell"><b>최고 기록 🏆</b>설정 / MSE</div>
+  </div>
+</section>
+
+<section class="slide" data-title="분류 vs 회귀 실습 비교">
+  <div class="kicker">Compare</div>
+  <h2>오늘 두 실습, <em>무엇이 달랐나?</em></h2>
+  <table class="t">
+    <tr><th style="width:220px">구분</th><th>🚢 타이타닉</th><th>🏠 주택가격</th></tr>
+    <tr><td>문제 유형</td><td><span class="tag cat">분류</span></td><td><span class="tag num">회귀</span></td></tr>
+    <tr><td>종속변수</td><td>Survived (0/1)</td><td>medv (가격)</td></tr>
+    <tr><td>Output 데이터 유형</td><td>category (범주형)</td><td>numeric (수치형)</td></tr>
+    <tr><td>평가 지표</td><td>Accuracy · Precision · Recall · F1 ↑</td><td>MAE · MSE · RMSE ↓ / R² ↑</td></tr>
+    <tr><td>결측치 처리</td><td>Age 평균, Embarked 최빈값</td><td>rm 중앙값</td></tr>
+    <tr><td>공통</td><td colspan="2">범주형 인코더 sparse · 원본 삭제 · 가공 데이터 저장 · 모델 저장</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="DAY 2 핵심 정리">
+  <div class="kicker">Summary</div>
+  <h2>DAY 2 — <em>한 장 정리</em></h2>
+  <div class="grid2">
+    <div class="card"><ul class="dots">
+      <li>결측치: <b>수치형 → 평균/중앙값</b>, <b>범주형 → 최빈값</b></li>
+      <li>AIDU 가공: 보기 → 적용 → <b>원본 삭제 → 가공 데이터 저장</b></li>
+      <li>스케일링은 지시가 있을 때만 (시험은 대부분 "불필요")</li>
+      <li>인코더 <code>sparse</code> = 원-핫 인코딩</li>
+    </ul></div>
+    <div class="card"><ul class="dots">
+      <li>Output 유형: 분류 <code>category</code> / 회귀 <code>numeric</code></li>
+      <li>정확도·F1·R²는 <b>클수록</b>, MAE·MSE는 <b>작을수록</b> 좋음</li>
+      <li>Epochs = 전체 반복, Batch = 한 번 업데이트 묶음, Dropout = 과적합 방지</li>
+      <li>딥러닝 후 <b>모델 저장</b> → 영향도·시뮬레이션</li>
+    </ul></div>
+  </div>
+  <div class="callout exam mt-l"><span class="ci">🎯</span><div>오늘 한 흐름(분석 → 가공 → 저장 → 학습 → 저장 → 활용)이 <b>내일 시험 15문항의 흐름 그대로</b>입니다.</div></div>
+</section>
+
+<section class="slide cover" data-title="내일 예고">
+  <div class="eyebrow">NEXT · DAY 3 · 12/17(목) · 시험 날</div>
+  <h1>내일은 <em>실전</em>,<br>11:30에 시험을 봅니다</h1>
+  <p class="sub">15문항 공략 지도 → 실전 모의고사 → 함정 체크리스트 → AICE BASIC 시험</p>
+  <div class="meta">
+    <span>⏰ 08:50 시작 · 시험 11:30~12:30</span>
+    <span>🔑 AIDU 계정 · 신분 확인</span>
+    <span>📷 웹캠 감독 시험</span>
+  </div>
+  <div class="deco">D3</div>
+</section>
+
+</div>
+<script src="deck.js"></script>
+</body>
+</html>

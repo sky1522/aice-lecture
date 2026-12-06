@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DAY 3 · 실전과 시험 | AICE BASIC 3일 완성</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  .qmap { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .qmap .q { border-radius: 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); min-height: 96px; }
+  .qmap .q .n { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+  .qmap .q b { display: block; font-size: 18px; line-height: 1.3; margin: 2px 0; }
+  .qmap .q span { font-size: 14px; color: var(--ink-faint); }
+  .qmap .judge { border-top: 5px solid var(--ink-faint); }
+  .qmap .basic { border-top: 5px solid var(--teal); }
+  .qmap .viz { border-top: 5px solid #5a8fd6; }
+  .qmap .prep { border-top: 5px solid var(--amber); }
+  .qmap .model { border-top: 5px solid var(--coral); }
+  .legend { display: flex; gap: 16px; font-size: 15px; color: var(--ink-soft); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  table.sol td { vertical-align: middle; }
+  table.sol td.a { width: 150px; text-align: center; }
+  table.sol tr.flip td.a { visibility: visible; }
+  table.sol tr.flip { cursor: pointer; }
+  table.sol tr.flip:hover td { background: var(--teal-light) !important; }
+  table.sol tr.flip td.a span { display: none; }
+  table.sol tr.flip.shown td.a span { display: inline; animation: pop .25s ease; }
+  table.sol tr.flip td.a::before { content: '👆'; font-size: 16px; color: var(--ink-faint); }
+  table.sol tr.flip.shown td.a::before { content: ''; }
+  table.key { font-size: 16.5px; }
+  table.key th, table.key td { padding: 10px 5px; text-align: center; font-family: var(--mono); }
+  table.key td:first-child { font-family: var(--sans); text-align: left; white-space: nowrap; }
+  .plan { display: flex; height: 70px; border-radius: 12px; overflow: hidden; font-size: 16px; font-weight: 700; color: #fff; }
+  .plan > div { display: flex; flex-direction: column; justify-content: center; align-items: center; line-height: 1.25; text-align: center; }
+  .plan small { font-weight: 500; font-size: 13px; opacity: .9; }
+  .check { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; font-size: 20px; }
+  .check li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px 10px 48px; position: relative; cursor: pointer; user-select: none; }
+  .check li::before { content: ''; position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; border: 2.5px solid var(--teal); border-radius: 6px; }
+  .check li.done { background: var(--green-light); border-color: var(--green); }
+  .check li.done::before { content: '✓'; color: #fff; background: var(--green); border-color: var(--green); font-weight: 700; font-size: 16px; display: grid; place-items: center; }
+</style>
+</head>
+<body class="deck-body" data-deck="DAY 3">
+<div class="stage">
+
+<section class="slide cover" data-title="표지">
+  <div class="eyebrow">AICE BASIC · 3일 완성 · DAY 3 · 시험 날</div>
+  <h1>오늘, <em>합격</em>합니다</h1>
+  <p class="sub">15문항 공략 지도 → 실전 모의고사 → 최종 점검 → 11:30 AICE BASIC 시험</p>
+  <div class="meta">
+    <span>📅 12월 17일(목) · 1~3차시</span>
+    <span>📝 시험 11:30 ~ 12:30</span>
+    <span>📖 교재 실전 모의고사 p.124~151</span>
+  </div>
+  <div class="deco">D3</div>
+  <aside class="note">시험 응시 인원 약 70명 예상(112명 중). 웹캠 지원 필요 — 1차시 시작 전 시험용 PC/웹캠 상태 먼저 확인. 오늘은 새 개념 금지, 실전 감각과 실수 방지에만 집중.</aside>
+</section>
+
+<section class="slide" data-title="오늘의 일정">
+  <div class="kicker">Today</div>
+  <h2>시험까지 <em>3차시</em>, 이렇게 씁니다</h2>
+  <div class="flow">
+    <div><span class="n">1차시</span><b>15문항 지도</b><span class="s">문항 패턴 · 키워드<br>시간 전략 · 함정</span></div>
+    <div><span class="n">2차시</span><b>실전 모의고사</b><span class="s">1회(분류) 35분 풀이<br>즉시 해설</span></div>
+    <div><span class="n">3차시</span><b>최종 점검</b><span class="s">2회(회귀) 핵심<br>시험 직전 체크</span></div>
+    <div class="on" style="background:var(--amber);border-color:var(--amber)"><span class="n">11:30</span><b>AICE BASIC</b><span class="s">60분 · 15문항<br>웹캠 감독</span></div>
+  </div>
+  <div class="callout exam mt-l"><span class="ci">🎯</span><div><span class="lbl">오늘의 원칙</span>새로 배우는 것 없음. <b>이미 아는 것을 실수 없이</b> 해내는 연습만 합니다.</div></div>
+</section>
+
+<!-- ===================== 1차시 ===================== -->
+<section class="slide chapter" data-chapter="1차시 · 15문항 공략 지도" data-title="1차시 시작">
+  <div class="time">12/17 · 08:50~</div>
+  <div class="pnum">PERIOD 1</div>
+  <h2>15문항 공략 지도</h2>
+  <ul class="goals">
+    <li>시험 15문항이 나오는 순서를 예측한다</li>
+    <li>지문 키워드를 보면 메뉴가 떠오른다</li>
+    <li>시간 배분과 함정 목록을 머리에 넣는다</li>
+  </ul>
+  <div class="big-n">01</div>
+  <aside class="note">교재 모의고사 5회를 분석한 패턴. "15번은 하이퍼파라미터 이름 맞히기" 번역기 퀴즈는 학생들이 가장 헷갈려 하는 부분.</aside>
+</section>
+
+<section class="slide" data-title="15문항 흐름">
+  <div class="kicker">Exam map</div>
+  <h2>15문항은 <em>분석 순서 그대로</em> 나온다</h2>
+  <div class="qmap">
+    <div class="q judge"><span class="n">01</span><b>알고리즘 유형</b><span>회귀/분류/군집/시계열</span></div>
+    <div class="q judge"><span class="n">02</span><b>종속변수 · 변수 유형</b><span>"범주형이 아닌 것"</span></div>
+    <div class="q basic"><span class="n">03</span><b>행 수 · 입력 변수 수</b><span>기초정보분석</span></div>
+    <div class="q basic"><span class="n">04</span><b>평균 · 최댓값</b><span>기초정보분석</span></div>
+    <div class="q viz"><span class="n">05</span><b>상관관계</b><span>히트맵</span></div>
+    <div class="q viz"><span class="n">06</span><b>조건별 중앙값</b><span>박스차트</span></div>
+    <div class="q viz"><span class="n">07</span><b>그룹 비교 · Q3</b><span>박스차트</span></div>
+    <div class="q viz"><span class="n">08</span><b>가장 많은 구간</b><span>분포차트</span></div>
+    <div class="q viz"><span class="n">09</span><b>구간 · 사분위수</b><span>분포/박스차트</span></div>
+    <div class="q prep"><span class="n">10</span><b>결측치 대체 + 저장</b><span>데이터 가공</span></div>
+    <div class="q model"><span class="n">11</span><b>ML 3개 비교</b><span>머신러닝 학습</span></div>
+    <div class="q model"><span class="n">12</span><b>딥러닝 지표</b><span>딥러닝 학습 + 저장</span></div>
+    <div class="q model"><span class="n">13</span><b>변수 영향도</b><span>"상위 5개가 아닌 것"</span></div>
+    <div class="q model"><span class="n">14</span><b>시뮬레이션 예측</b><span>조건 입력 → 결과</span></div>
+    <div class="q model"><span class="n">15</span><b>하이퍼파라미터 변경</b><span>재학습 후 지표</span></div>
+  </div>
+  <div class="legend mt">
+    <span><i style="background:var(--ink-faint)"></i>판단</span><span><i style="background:var(--teal)"></i>기초정보</span><span><i style="background:#5a8fd6"></i>시각화</span><span><i style="background:var(--amber)"></i>가공</span><span><i style="background:var(--coral)"></i>모델</span>
+    <span style="margin-left:auto">※ 회차마다 순서가 조금씩 바뀝니다 (예: 1회는 8번이 가공)</span>
+  </div>
+</section>
+
+<section class="slide" data-title="지문 키워드 → 행동">
+  <div class="kicker">Keyword → Action</div>
+  <h2>지문을 읽는 순간 <em>손이 먼저</em> <span class="hint-click">클릭하면 정답</span></h2>
+  <div class="qlist">
+    <div class="flip"><span class="qn">1</span><span class="q">"~과 가장 큰 <b>음의 상관관계</b>를 가지는 변수"</span><span class="a" style="min-width:380px"><b>히트맵</b> — 가장 작은 음수 칸</span></div>
+    <div class="flip"><span class="qn">2</span><span class="q">"A가 urban인 직원의 B <b>중앙값</b>"</span><span class="a" style="min-width:380px"><b>박스차트</b> X=A, Y=B → 중앙값</span></div>
+    <div class="flip"><span class="qn">3</span><span class="q">"요일 유형별 ~의 <b>Q3 값의 차</b>"</span><span class="a" style="min-width:380px"><b>박스차트</b> 두 박스 Q3 읽고 빼기</span></div>
+    <div class="flip"><span class="qn">4</span><span class="q">"<b>가장 많은</b> 날이 포함된 구간"</span><span class="a" style="min-width:380px"><b>분포차트</b> 가장 높은 막대</span></div>
+    <div class="flip"><span class="qn">5</span><span class="q">"결측치를 대체하시오 … <b>변환된</b> ~의 중앙값"</span><span class="a" style="min-width:380px"><b>가공 → 저장</b> → 새 컬럼(_IM) 통계</span></div>
+    <div class="flip"><span class="qn">6</span><span class="q">"영향을 많이 준 변수 5개에 해당하지 <b>않는</b> 것"</span><span class="a" style="min-width:380px"><b>변수 영향도</b> 목록에 없는 보기</span></div>
+    <div class="flip"><span class="qn">7</span><span class="q">"다음 조건의 ~를 <b>예측</b>하시오"</span><span class="a" style="min-width:380px"><b>시뮬레이션</b>에 값 입력</span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="15번 하이퍼파라미터 번역기">
+  <div class="kicker">Q15 decoder</div>
+  <h2>15번은 <em>설명 → 이름</em> 번역 문제 <span class="hint-click">클릭하면 정답</span></h2>
+  <div class="qlist">
+    <div class="flip"><span class="qn">2회</span><span class="q">"1회 학습 시 <b>가중치 업데이트에 사용되는</b> 데이터 묶음"을 64로</span><span class="a" style="min-width:210px"><b class="mono c-teal">Batch Size</b></span></div>
+    <div class="flip"><span class="qn">4회</span><span class="q">"<b>전체 데이터</b>의 학습 횟수"를 50으로</span><span class="a" style="min-width:210px"><b class="mono c-teal">Epochs</b></span></div>
+    <div class="flip"><span class="qn">4회</span><span class="q">"학습률"을 0.01로</span><span class="a" style="min-width:210px"><b class="mono c-teal">Learning Rate</b></span></div>
+    <div class="flip"><span class="qn">5회</span><span class="q">"과적합 방지를 위해 일부 뉴런을 <b>무작위로 제외</b>하는 비율"을 20%로</span><span class="a" style="min-width:210px"><b class="mono c-teal">Dropout 0.2</b></span></div>
+    <div class="flip"><span class="qn">+</span><span class="q">"은닉층의 <b>개수</b>"</span><span class="a" style="min-width:210px"><b class="mono c-teal">FC 레이어 수</b></span></div>
+    <div class="flip"><span class="qn">+</span><span class="q">"한 층을 구성하는 <b>노드 수</b>"</span><span class="a" style="min-width:210px"><b class="mono c-teal">FC 레이어 크기</b></span></div>
+  </div>
+  <div class="callout warn mt"><span class="ci">⚠️</span><div>20% → <b class="mono">0.2</b>로 입력. 그리고 "변경한 파라미터 <b>이외에는 12번과 동일</b>" — 나머지 설정은 그대로!</div></div>
+</section>
+
+<section class="slide" data-title="답안 형식 규칙">
+  <div class="kicker">Answer format</div>
+  <h2>답을 알고도 틀리는 곳 — <em>답안 형식</em></h2>
+  <table class="t">
+    <tr><th style="width:300px">지문 문구</th><th>화면 값</th><th>답안</th></tr>
+    <tr><td>"소수점 <b>넷째 자리까지</b>"</td><td class="mono">0.963047</td><td class="mono"><b>0.9630</b></td></tr>
+    <tr><td>"<b>00.00</b> 형식"</td><td class="mono">39.8952</td><td class="mono"><b>39.90</b></td></tr>
+    <tr><td>보기 고르기</td><td>Light Gradient Boosting</td><td><b>③</b> (번호)</td></tr>
+    <tr><td>"~ 유형을 작성"</td><td class="mono">high_protein</td><td class="mono"><b>high_protein</b> (철자 그대로)</td></tr>
+  </table>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">원칙</span>교재 정답에도 소수 2자리·4자리가 섞여 있습니다. <b>그 문항 지문의 형식·예시(예: 12.34)를 그대로</b> 따르세요. 끝자리 <b>0</b>도 지우지 않기 (0.9630).</div></div>
+</section>
+
+<section class="slide" data-title="60분 시간 전략">
+  <div class="kicker">Time plan</div>
+  <h2>60분 <em>시간 배분</em></h2>
+  <div class="plan">
+    <div style="flex:8;background:var(--ink-faint)">1~4<small>8분</small></div>
+    <div style="flex:15;background:#5a8fd6">5~9 시각화<small>15분</small></div>
+    <div style="flex:6;background:var(--amber)">10 가공<small>6분</small></div>
+    <div style="flex:24;background:var(--coral)">11~15 모델<small>24분</small></div>
+    <div style="flex:7;background:var(--teal-deep)">검토<small>7분</small></div>
+  </div>
+  <div class="grid3 mt-l">
+    <div class="card top-teal"><h3>⏱️ 4분 규칙</h3><p>한 문항 4분이 넘으면 표시하고 <b>넘어가기</b>. 마지막에 돌아오기</p></div>
+    <div class="card top-amber"><h3>🔗 연결 고리</h3><p>가공 문항(10번 무렵)은 11~15번의 출발점 → <b>반드시 해결 + 저장</b></p></div>
+    <div class="card top-coral"><h3>⏳ 학습 대기</h3><p>딥러닝이 도는 동안 <b>못 푼 시각화 문항</b>을 처리</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="함정 TOP 8">
+  <div class="kicker">Traps</div>
+  <h2>점수를 깎아 먹는 <em>함정 TOP 8</em></h2>
+  <div class="grid2">
+    <div class="card"><ol class="nums">
+      <li>분석 화면의 <b>데이터 범위 '전체'</b> 안 함</li>
+      <li>결측치 처리 후 <b>가공 데이터 저장</b> 안 함</li>
+      <li>학습 때 <b>새로 저장한 파일</b> 대신 원본 선택</li>
+      <li><b>변환 전 변수</b>(원본)를 Input에 그대로 둠</li>
+    </ol></div>
+    <div class="card"><ol class="nums" start="5">
+      <li>Output 데이터 유형 (분류 category / 회귀 numeric)</li>
+      <li>범주형 인코더 <code>sparse</code> 설정 빠뜨림</li>
+      <li>딥러닝 후 <b>모델 저장</b> 안 함 → 13~15 불가</li>
+      <li>최고 모델 고를 때 지표 방향 (MSE는 <b>작은</b> 것)</li>
+    </ol></div>
+  </div>
+  <div class="callout tip mt"><span class="ci">🧠</span><div>"결과가 이상하다" 싶으면 1→2→3 순서로 되짚기. 대부분 <b>범위·저장·파일 선택</b> 문제입니다.</div></div>
+</section>
+
+<!-- ===================== 2차시 ===================== -->
+<section class="slide chapter exam-ch" data-chapter="2차시 · 실전 모의고사 1회" data-title="2차시 시작">
+  <div class="pnum">PERIOD 2 · MOCK EXAM</div>
+  <h2>실전 모의고사 1회</h2>
+  <ul class="goals">
+    <li>교재 p.124 — 직장인 번아웃 위험 분석</li>
+    <li>35분 타이머, 실제 시험처럼 혼자 풀기</li>
+    <li>끝나면 바로 해설 → 오답 원인 분류</li>
+  </ul>
+  <div class="big-n">02</div>
+  <aside class="note">데이터 파일 work_life_wellbeing.csv를 AIDU에 미리 올려둘 것. 시간이 부족하면 1~10번만 풀고 11~15는 해설로 대체. 모델 값(12~13번)은 AIDU 버전·무작위성으로 소수점이 약간 다를 수 있다고 미리 안내.</aside>
+</section>
+
+<section class="slide" data-title="1회 과제 카드">
+  <div class="kicker">Mock 1 · work_life_wellbeing.csv</div>
+  <h2>1회 — 직원의 <em>번아웃 위험</em>을 예측하라</h2>
+  <div class="grid-3-2">
+    <div class="card">
+      <p style="color:var(--ink)">기업 인사팀이 직원의 근무·수면·운동·스트레스·화면 사용 시간 등 생활 패턴으로 <b>번아웃 위험 여부</b>를 미리 예측하려 합니다.</p>
+      <div class="mt" style="line-height:2.1">
+        <span class="tag num">age</span> <span class="tag num">income</span> <span class="tag num">work_hours_per_week</span> <span class="tag num">exercise_hours_per_week</span> <span class="tag num">sleep_hours_per_night</span> <span class="tag num">stress_level</span> <span class="tag num">daily_screen_time</span> <span class="tag num">health_score</span> <span class="tag num">productivity_score</span> <span class="tag num">wellbeing_index</span>
+        <span class="tag cat">city_type</span> <span class="tag cat">diet_type</span> <span class="tag cat">education_level</span>
+      </div>
+    </div>
+    <div class="vcenter">
+      <div class="card top-amber mb"><h3>🎯 종속변수</h3><p class="mono" style="color:var(--ink)">burnout_risk</p><p>1 = 위험 / 0 = 정상</p></div>
+      <div class="frag card dark tc"><h3 style="margin:0">→ 분류 문제</h3></div>
+    </div>
+  </div>
+  <p class="small mt"><span class="tag num">수치형 10</span> <span class="tag cat">범주형 3</span> + 종속변수 1 = 컬럼 14개</p>
+</section>
+
+<section class="slide" data-title="실전 타이머">
+  <div class="kicker">Mock 1 · Go!</div>
+  <h2>실전처럼 — <em>혼자서, 조용히</em></h2>
+  <div class="fill vcenter">
+    <div class="timer" data-min="35"></div>
+  </div>
+  <p class="small tc">교재 p.124~128 · 답은 교재 여백에 적기 · 막히면 표시하고 다음 문항으로</p>
+</section>
+
+<section class="slide" data-title="1회 해설 1~5">
+  <div class="kicker">Mock 1 · Solution</div>
+  <h2>1회 해설 — <em>문항 1~5</em> <span class="hint-click">행을 클릭하면 정답</span></h2>
+  <table class="t sol">
+    <tr><th style="width:70px">#</th><th>묻는 것</th><th>어디서 · 어떻게</th><th class="a">정답</th></tr>
+    <tr class="flip"><td>1</td><td>알고리즘 유형</td><td>burnout_risk가 1/0 → 분류</td><td class="a"><span><b>② 분류</b></span></td></tr>
+    <tr class="flip"><td>2</td><td>범주형이 <b>아닌</b> 것</td><td>stress_level은 0~10 점수 → 수치형</td><td class="a"><span><b>④</b></span></td></tr>
+    <tr class="flip"><td>3</td><td>입력 변수 개수</td><td>전체 14 − 종속변수 1</td><td class="a"><span><b class="mono">13</b></span></td></tr>
+    <tr class="flip"><td>4</td><td>주당 근무시간 평균</td><td>기초정보분석 → work_hours_per_week의 mean</td><td class="a"><span><b class="mono">39.90</b></span></td></tr>
+    <tr class="flip"><td>5</td><td>stress_level과 가장 큰 <b>양</b>의 상관</td><td>히트맵 → stress_level 행에서 가장 큰 양수</td><td class="a"><span><b>③</b> screen_time</span></td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="1회 해설 6~10">
+  <div class="kicker">Mock 1 · Solution</div>
+  <h2>1회 해설 — <em>문항 6~10</em> <span class="hint-click">행을 클릭하면 정답</span></h2>
+  <table class="t sol">
+    <tr><th style="width:70px">#</th><th>묻는 것</th><th>어디서 · 어떻게</th><th class="a">정답</th></tr>
+    <tr class="flip"><td>6</td><td>urban 직원의 웰빙 지수 중앙값</td><td>박스차트 X=city_type, Y=wellbeing_index → urban 박스</td><td class="a"><span><b class="mono">2.6435</b></span></td></tr>
+    <tr class="flip"><td>7</td><td>운동 시간이 가장 많은 식습관</td><td>diet_type별 exercise_hours_per_week 비교</td><td class="a"><span><b class="mono" style="font-size:17px">high_protein</b></span></td></tr>
+    <tr class="flip"><td>8</td><td>결측치 대체 후 diet_type 최빈값 비율(%)</td><td>수치 mean · 범주 most_freq → <b>저장</b> → freq ÷ count × 100</td><td class="a"><span><b class="mono">26.26</b></span></td></tr>
+    <tr class="flip"><td>9</td><td>balanced 식습관의 Q3</td><td>박스차트 X=diet_type_IM, Y=wellbeing_index</td><td class="a"><span><b class="mono">3.6872</b></span></td></tr>
+    <tr class="flip"><td>10</td><td>income_IM 최다 구간</td><td>분포차트 → 가장 높은 막대 구간</td><td class="a"><span><b>③</b> 59.5k~60.5k</span></td></tr>
+  </table>
+  <p class="tiny mt">8번부터는 <b>8번에서 저장한 새 데이터</b>로 풀어야 값이 맞습니다.</p>
+</section>
+
+<section class="slide" data-title="1회 해설 11~15">
+  <div class="kicker">Mock 1 · Solution</div>
+  <h2>1회 해설 — <em>문항 11~15</em> <span class="hint-click">행을 클릭하면 정답</span></h2>
+  <table class="t sol">
+    <tr><th style="width:70px">#</th><th>묻는 것</th><th>어디서 · 어떻게</th><th class="a">정답</th></tr>
+    <tr class="flip"><td>11</td><td>43세 직원 생산성 점수의 IQR 이상치 기준값</td><td>박스차트 X=age, Y=productivity_score → 43세 박스 Q1·Q3로 경계 계산</td><td class="a"><span><b class="mono">13.8538</b></span></td></tr>
+    <tr class="flip"><td>12</td><td>ML 3개 중 Accuracy 최고</td><td>머신러닝 학습 (fold 2, 원본 변수 제외) → 비교표</td><td class="a"><span><b>③</b> LightGBM</span></td></tr>
+    <tr class="flip"><td>13</td><td>딥러닝 Accuracy</td><td>softmax · FC 1 · 128 · 드롭아웃 0.2 · Epochs 20 · Batch 256 → <b>모델 저장</b></td><td class="a"><span><b class="mono">0.9630</b></span></td></tr>
+    <tr class="flip"><td>14</td><td>영향 상위 5개가 <b>아닌</b> 것</td><td>AI 모델 활용 → 변수 영향도</td><td class="a"><span><b>④</b> city_type</span></td></tr>
+    <tr class="flip"><td>15</td><td>35세·주52시간·수면5시간·스트레스8… 예측</td><td>시뮬레이션에 지문 값 그대로 입력</td><td class="a"><span><b>①</b> 위험 있음</span></td></tr>
+  </table>
+  <p class="tiny mt">※ 12~13번 모델 값은 AIDU 버전·학습 무작위성에 따라 소수점이 조금 다를 수 있습니다.</p>
+</section>
+
+<section class="slide" data-title="채점과 오답 분류">
+  <div class="kicker">Review</div>
+  <h2>채점하고, <em>왜 틀렸는지</em> 분류하기</h2>
+  <div class="grid-2-3">
+    <div class="card tc vcenter">
+      <div class="stat"><div class="v">12<small style="font-size:28px">/15</small></div><div class="l">이상이면 안정권 (80%)</div></div>
+      <p class="small mt">10~11개 → 아래 표에서 내 실수 유형 1개만 고치면 합격선</p>
+    </div>
+    <table class="t compact">
+      <tr><th>오답 원인</th><th>처방</th></tr>
+      <tr><td>🧭 메뉴를 못 찾음</td><td>15문항 지도 다시 보기 (어디서?)</td></tr>
+      <tr><td>👀 조건을 놓침</td><td>"아닌 것", "변환된", "~별" 동그라미</td></tr>
+      <tr><td>💾 저장을 안 함</td><td>가공 후·딥러닝 후 저장 습관</td></tr>
+      <tr><td>🧮 계산 실수</td><td>IQR·비율은 두 번 계산</td></tr>
+      <tr><td>✍️ 형식 실수</td><td>자릿수·반올림·철자 확인</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===================== 3차시 ===================== -->
+<section class="slide chapter" data-chapter="3차시 · 최종 점검" data-title="3차시 시작">
+  <div class="pnum">PERIOD 3</div>
+  <h2>최종 점검</h2>
+  <ul class="goals">
+    <li>회귀형 시험(2회)에서 달라지는 점을 확인한다</li>
+    <li>시험 직전 체크리스트를 함께 점검한다</li>
+    <li>마음 편하게 시험장으로!</li>
+  </ul>
+  <div class="big-n">03</div>
+  <aside class="note">11:30 시험 시작 전 최소 10분은 시험 환경(로그인·웹캠) 확인에 쓰기. 2회는 전체 풀이 대신 회귀형 핵심 문항만 짚기.</aside>
+</section>
+
+<section class="slide" data-title="2회 회귀형 핵심">
+  <div class="kicker">Mock 2 · energy_usage.csv</div>
+  <h2>2회 — 건물의 <em>전력 사용량</em>(kWh) 예측 <span class="hint-click">클릭하면 정답</span></h2>
+  <div class="qlist">
+    <div class="flip"><span class="qn">Q1</span><span class="q">종속변수 daily_energy_kwh(일일 전력 사용량) → 알고리즘 유형?</span><span class="a" style="min-width:260px"><b>① 회귀</b></span></div>
+    <div class="flip"><span class="qn">Q3</span><span class="q">며칠 동안의 기록인가? (하루 = 1행)</span><span class="a" style="min-width:260px"><b class="mono">1000</b></span></div>
+    <div class="flip"><span class="qn">Q5</span><span class="q">avg_temp와 가장 큰 <b>음</b>의 상관 변수</span><span class="a" style="min-width:260px"><b>①</b> equipment_runtime</span></div>
+    <div class="flip"><span class="qn">Q7</span><span class="q">요일 유형별 건물 사용률의 <b>Q3 차</b></span><span class="a" style="min-width:260px"><b class="mono">0.41</b></span></div>
+    <div class="flip"><span class="qn">Q11</span><span class="q">KNN·DT·RF 중 <b>R²</b>가 가장 좋은 모델</span><span class="a" style="min-width:260px"><b>③</b> Random Forest</span></div>
+    <div class="flip"><span class="qn">Q15</span><span class="q">"가중치 업데이트에 쓰는 묶음"을 64로 바꾼 뒤 MSE</span><span class="a" style="min-width:260px"><b>Batch Size</b> → <b class="mono">0.6424</b></span></div>
+  </div>
+</section>
+
+<section class="slide" data-title="분류형 vs 회귀형 시험">
+  <div class="kicker">Compare</div>
+  <h2>시험이 <em>회귀형</em>이면 이것만 바꾸면 된다</h2>
+  <table class="t">
+    <tr><th style="width:240px">구분</th><th>분류형 (1회)</th><th>회귀형 (2회)</th></tr>
+    <tr><td>종속변수</td><td>burnout_risk (1/0)</td><td>daily_energy_kwh (숫자)</td></tr>
+    <tr><td>Output 데이터 유형</td><td>category</td><td>numeric</td></tr>
+    <tr><td>ML 모델 이름</td><td>Logistic, RF, LightGBM…</td><td>K Neighbors <b>Regressor</b>, DT, RF…</td></tr>
+    <tr><td>비교 지표</td><td>Accuracy · F1 → <b>클수록</b></td><td>R² <b>클수록</b> / MAE·MSE <b>작을수록</b></td></tr>
+    <tr><td>딥러닝 활성함수</td><td>지문 지정 (예: softmax)</td><td>지문 지정 (예: relu)</td></tr>
+    <tr><td>시뮬레이션 답</td><td>보기 (위험 있음/없음)</td><td>숫자 (예: 344.1556)</td></tr>
+  </table>
+  <div class="callout tip mt"><span class="ci">💡</span><div>나머지 — 기초정보·시각화·결측치·저장·영향도 — 는 <b>완전히 똑같습니다.</b></div></div>
+</section>
+
+<section class="slide" data-title="시험 직전 체크리스트">
+  <div class="kicker">Checklist</div>
+  <h2>시험 직전 <em>체크리스트</em> <span class="hint-click">하나씩 클릭해서 체크</span></h2>
+  <ul class="check flipcheck">
+    <li>크롬 브라우저 · 시험 페이지 로그인 확인</li>
+    <li>웹캠 연결 · 얼굴이 화면에 잘 보이는지</li>
+    <li>화장실 미리 다녀오기</li>
+    <li>감독 안내(책상 위 물품 등) 따르기</li>
+    <li>분석 화면은 <b>데이터 범위 '전체'</b></li>
+    <li>가공 후 <b>가공 데이터 저장</b></li>
+    <li>학습은 <b>새로 저장한 파일</b>로</li>
+    <li>딥러닝 후 <b>모델 저장</b></li>
+    <li>답안 <b>자릿수·반올림</b> 확인</li>
+    <li>4분 넘으면 <b>표시하고 넘기기</b></li>
+  </ul>
+</section>
+
+<section class="slide" data-title="시험 10계명">
+  <div class="kicker">Last words</div>
+  <h2>들어가기 전, <em>마지막 한 장</em></h2>
+  <div class="grid2">
+    <div class="card top-teal"><ol class="nums">
+      <li>종속변수부터 찾는다 → 분류/회귀</li>
+      <li>숫자여도 이름표면 범주형</li>
+      <li>상관 = 히트맵, 중앙값·Q3·이상치 = 박스차트</li>
+      <li>구간 = 분포차트, IQR = Q3 − Q1</li>
+      <li>수치 평균/중앙값, 범주 최빈값</li>
+    </ol></div>
+    <div class="card top-amber"><ol class="nums" start="6">
+      <li>원본 삭제 → 가공 데이터 저장</li>
+      <li>변환 전 변수는 Input에서 제외</li>
+      <li>범주형 인코더 sparse</li>
+      <li>딥러닝 후 모델 저장</li>
+      <li>Epochs·Batch·Dropout 이름 매칭</li>
+    </ol></div>
+  </div>
+  <div class="card dark tc mt-l"><p style="font-size:26px;font-family:var(--display);margin:0">3일 동안 이미 다 해 본 것들입니다. <span style="color:#ffc27a">평소처럼만!</span></p></div>
+</section>
+
+<section class="slide cover" data-title="시험 응원">
+  <div class="eyebrow">AICE BASIC · 12월 17일(목) 11:30 – 12:30</div>
+  <h1>할 수 있습니다.<br><em>합격</em>하고 만나요!</h1>
+  <p class="sub">천천히 읽고, 정확히 클릭하고, 저장하고, 형식대로 적기.</p>
+  <div class="meta">
+    <span>📝 15문항 · 60분 · 80점</span>
+    <span>📷 웹캠 감독</span>
+    <span>💪 경북기계금속고 1학년 화이팅</span>
+  </div>
+  <div class="deco">GO</div>
+</section>
+
+<section class="slide" data-title="부록: 모의고사 정답표">
+  <div class="kicker">Appendix · 교재 p.150~151</div>
+  <h2>부록 — 실전 모의고사 <em>1~5회 정답표</em></h2>
+  <table class="t key">
+    <tr><th>회차</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th></tr>
+    <tr><td>1회 번아웃 <span class="tag cat">분류</span></td><td>②</td><td>④</td><td>13</td><td>39.90</td><td>③</td><td>2.6435</td><td style="font-size:12px">high_<br>protein</td><td>26.26</td><td>3.6872</td><td>③</td><td>13.8538</td><td>③</td><td>0.9630</td><td>④</td><td>①</td></tr>
+    <tr><td>2회 전력 <span class="tag num">회귀</span></td><td>①</td><td>①</td><td>1000</td><td>667.29</td><td>①</td><td>13.055</td><td>0.41</td><td>②</td><td>③</td><td>56.22</td><td>③</td><td>0.8036</td><td>②</td><td>344.1556</td><td>0.6424</td></tr>
+    <tr><td>3회 생활습관 <span class="tag cat">분류</span></td><td>②</td><td>③</td><td>5.64</td><td>3600</td><td>9.39</td><td>2456.39</td><td>43.92</td><td>276</td><td>②</td><td>0.488</td><td>③</td><td>0.768</td><td>①</td><td>②</td><td>0.9347</td></tr>
+    <tr><td>4회 스마트팜 <span class="tag num">회귀</span></td><td>①</td><td>③</td><td style="font-size:12px">time_<br>block</td><td>10</td><td>①</td><td>176</td><td>②</td><td>①</td><td>③</td><td>47.80</td><td>③</td><td>0.5867</td><td>④</td><td>86.9637</td><td>0.5943</td></tr>
+    <tr><td>5회 이상거래 <span class="tag cat">분류</span></td><td>②</td><td>5000</td><td>Card</td><td>88.70</td><td>730.84</td><td>②</td><td>5.06</td><td>③</td><td>③</td><td>580.69</td><td>③</td><td>0.9309</td><td>②</td><td>①</td><td>0.9319</td></tr>
+  </table>
+  <p class="small mt">시험이 끝난 뒤에도 3~5회로 혼자 복습할 수 있습니다. 모델 관련 값(11~15번)은 환경에 따라 소수점이 조금 다를 수 있어요.</p>
+</section>
+
+</div>
+<script src="deck.js"></script>
+<script>
+  /* 체크리스트 클릭 토글 (Day 3 전용) */
+  document.querySelectorAll('.check li').forEach(function (li) {
+    li.addEventListener('click', function () { li.classList.toggle('done'); });
+  });
+</script>
+</body>
+</html>

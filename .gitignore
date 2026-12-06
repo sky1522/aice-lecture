@@ -6,6 +6,12 @@ CLAUDE_PROMPT_refactor.md
 
 # 교재 원본 PDF (저작권 — 배포 금지)
 books/
+# 루트에 받아둔 원자료 (교재 스캔본 · 타 강사 PPT · 일정 캡처) — 배포 금지
+/*.pdf
+/*.pptx
+/KakaoTalk_*.png
+# 브라우저 검증 도구 산출물
+.playwright-mcp/
 
 # OS / 에디터
 .DS_Store
