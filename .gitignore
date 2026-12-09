@@ -19,3 +19,6 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+# 원자료 모음 (BASIC/GEN/Associate) — 절대 커밋 금지
+_materials/
