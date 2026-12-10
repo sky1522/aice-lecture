@@ -12,17 +12,17 @@
   .qmap .q b { display: block; font-size: 18px; line-height: 1.3; margin: 2px 0; }
   .qmap .q span { font-size: 14px; color: var(--ink-faint); }
   .qmap .judge { border-top: 5px solid var(--ink-faint); }
-  .qmap .basic { border-top: 5px solid var(--teal); }
+  .qmap .basic { border-top: 5px solid var(--blue); }
   .qmap .viz { border-top: 5px solid #5a8fd6; }
   .qmap .prep { border-top: 5px solid var(--amber); }
-  .qmap .model { border-top: 5px solid var(--coral); }
+  .qmap .model { border-top: 5px solid var(--red); }
   .legend { display: flex; gap: 16px; font-size: 15px; color: var(--ink-soft); flex-wrap: wrap; }
   .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
   table.sol td { vertical-align: middle; }
   table.sol td.a { width: 150px; text-align: center; }
   table.sol tr.flip td.a { visibility: visible; }
   table.sol tr.flip { cursor: pointer; }
-  table.sol tr.flip:hover td { background: var(--teal-light) !important; }
+  table.sol tr.flip:hover td { background: var(--blue-l) !important; }
   table.sol tr.flip td.a span { display: none; }
   table.sol tr.flip.shown td.a span { display: inline; animation: pop .25s ease; }
   table.sol tr.flip td.a::before { content: '👆'; font-size: 16px; color: var(--ink-faint); }
@@ -35,8 +35,8 @@
   .plan small { font-weight: 500; font-size: 13px; opacity: .9; }
   .check { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; font-size: 20px; }
   .check li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px 10px 48px; position: relative; cursor: pointer; user-select: none; }
-  .check li::before { content: ''; position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; border: 2.5px solid var(--teal); border-radius: 6px; }
-  .check li.done { background: var(--green-light); border-color: var(--green); }
+  .check li::before { content: ''; position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; border: 2.5px solid var(--blue); border-radius: 6px; }
+  .check li.done { background: var(--green-l); border-color: var(--green); }
   .check li.done::before { content: '✓'; color: #fff; background: var(--green); border-color: var(--green); font-weight: 700; font-size: 16px; display: grid; place-items: center; }
 </style>
 </head>
@@ -103,7 +103,7 @@
     <div class="q model"><span class="n">15</span><b>하이퍼파라미터 변경</b><span>재학습 후 지표</span></div>
   </div>
   <div class="legend mt">
-    <span><i style="background:var(--ink-faint)"></i>판단</span><span><i style="background:var(--teal)"></i>기초정보</span><span><i style="background:#5a8fd6"></i>시각화</span><span><i style="background:var(--amber)"></i>가공</span><span><i style="background:var(--coral)"></i>모델</span>
+    <span><i style="background:var(--ink-faint)"></i>판단</span><span><i style="background:var(--blue)"></i>기초정보</span><span><i style="background:#5a8fd6"></i>시각화</span><span><i style="background:var(--amber)"></i>가공</span><span><i style="background:var(--red)"></i>모델</span>
     <span style="margin-left:auto">※ 회차마다 순서가 조금씩 바뀝니다 (예: 1회는 8번이 가공)</span>
   </div>
 </section>
@@ -156,8 +156,8 @@
     <div style="flex:8;background:var(--ink-faint)">1~4<small>8분</small></div>
     <div style="flex:15;background:#5a8fd6">5~9 시각화<small>15분</small></div>
     <div style="flex:6;background:var(--amber)">10 가공<small>6분</small></div>
-    <div style="flex:24;background:var(--coral)">11~15 모델<small>24분</small></div>
-    <div style="flex:7;background:var(--teal-deep)">검토<small>7분</small></div>
+    <div style="flex:24;background:var(--red)">11~15 모델<small>24분</small></div>
+    <div style="flex:7;background:var(--blue-d)">검토<small>7분</small></div>
   </div>
   <div class="grid3 mt-l">
     <div class="card top-teal"><h3>⏱️ 4분 규칙</h3><p>한 문항 4분이 넘으면 표시하고 <b>넘어가기</b>. 마지막에 돌아오기</p></div>

@@ -10,16 +10,16 @@
   .cm th { font-size: 16px; color: var(--ink-soft); font-weight: 700; padding: 4px 8px; }
   .cm td { width: 150px; height: 86px; text-align: center; border-radius: 12px; font-family: var(--mono); font-weight: 600; font-size: 30px; }
   .cm td small { display: block; font-family: var(--sans); font-size: 14px; font-weight: 700; }
-  .cm .ok { background: var(--teal); color: #fff; }
-  .cm .no { background: var(--coral-light); color: var(--coral); }
+  .cm .ok { background: var(--blue); color: #fff; }
+  .cm .no { background: var(--red-l); color: var(--red); }
   .split { display: flex; height: 64px; border-radius: 12px; overflow: hidden; font-weight: 700; font-size: 20px; color: #fff; }
   .split > div { display: grid; place-items: center; }
   .fold { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 6px; font-size: 16px; align-items: center; }
   .fold .lab { font-family: var(--mono); color: var(--ink-faint); font-size: 14px; }
-  .fold .b { height: 34px; border-radius: 6px; background: var(--teal-light); }
+  .fold .b { height: 34px; border-radius: 6px; background: var(--blue-l); }
   .fold .v { background: var(--amber); }
   .encode { display: grid; grid-template-columns: 1fr 60px 1.4fr; gap: 12px; align-items: center; }
-  .encode .arr { font-size: 34px; color: var(--teal); text-align: center; }
+  .encode .arr { font-size: 34px; color: var(--blue); text-align: center; }
   .rec { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
   .rec .cell { background: var(--surface); border: 1.5px dashed var(--line); border-radius: 12px; padding: 10px 12px; font-size: 16px; color: var(--ink-faint); min-height: 74px; }
   .rec .cell b { display: block; color: var(--ink); font-size: 17px; }
@@ -273,7 +273,7 @@
   <h2>시험 함정 — <em>"변환하기 전 변수는 제외"</em></h2>
   <div class="card mb">
     <p style="color:var(--ink);margin:0">모의고사 모델 학습 문항의 고정 문구:</p>
-    <p class="mono" style="font-size:22px;color:var(--teal-deep);margin:8px 0 0">"결측치 처리에 사용된 '변환하기 전의 변수'는 제외 칼럼으로 지정"</p>
+    <p class="mono" style="font-size:22px;color:var(--blue-d);margin:8px 0 0">"결측치 처리에 사용된 '변환하기 전의 변수'는 제외 칼럼으로 지정"</p>
   </div>
   <div class="grid2">
     <div class="card top-coral"><h3>❌ 틀린 Input</h3><p><code>income</code> + <code>income_IM</code> 둘 다 넣음</p><p class="tiny">학습은 되지만 결과값이 달라 오답</p></div>
@@ -299,9 +299,9 @@
   <div class="kicker">Train · Valid · Test</div>
   <h2>데이터를 <em>세 덩어리</em>로 나누는 이유</h2>
   <div class="split">
-    <div style="flex:70;background:var(--teal)">훈련 Train 70%</div>
+    <div style="flex:70;background:var(--blue)">훈련 Train 70%</div>
     <div style="flex:10;background:var(--amber)">검증 10%</div>
-    <div style="flex:20;background:var(--teal-deep)">테스트 20%</div>
+    <div style="flex:20;background:var(--blue-d)">테스트 20%</div>
   </div>
   <div class="grid3 mt">
     <div class="card top-teal"><span class="ic">📚</span><h3>훈련 = 교과서</h3><p>모델이 패턴을 배우는 데이터</p></div>
@@ -333,22 +333,22 @@
   <div class="grid3">
     <div class="card tc">
       <svg class="dg" viewBox="0 0 260 170" style="width:100%">
-        <g fill="#0e7c86"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
-        <line x1="15" y1="100" x2="250" y2="85" stroke="#c8553d" stroke-width="4"/>
+        <g fill="#0a6cff"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
+        <line x1="15" y1="100" x2="250" y2="85" stroke="#f04646" stroke-width="4"/>
       </svg>
       <h3>과소적합</h3><p>너무 단순 — 패턴을 못 배움</p><p class="tiny">공부 부족</p>
     </div>
     <div class="card tc top-green">
       <svg class="dg" viewBox="0 0 260 170" style="width:100%">
-        <g fill="#0e7c86"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
-        <path d="M15 145 Q130 110 250 28" fill="none" stroke="#2f8f5b" stroke-width="4"/>
+        <g fill="#0a6cff"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
+        <path d="M15 145 Q130 110 250 28" fill="none" stroke="#18b26b" stroke-width="4"/>
       </svg>
       <h3>적정적합 ✅</h3><p>큰 흐름을 잘 잡음</p><p class="tiny">개념을 이해한 학생</p>
     </div>
     <div class="card tc">
       <svg class="dg" viewBox="0 0 260 170" style="width:100%">
-        <g fill="#0e7c86"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
-        <path d="M30 140 L60 118 L90 125 L120 92 L150 80 L180 72 L210 42 L235 35" fill="none" stroke="#d98324" stroke-width="4"/>
+        <g fill="#0a6cff"><circle cx="30" cy="140" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="90" cy="125" r="6"/><circle cx="120" cy="92" r="6"/><circle cx="150" cy="80" r="6"/><circle cx="180" cy="72" r="6"/><circle cx="210" cy="42" r="6"/><circle cx="235" cy="35" r="6"/></g>
+        <path d="M30 140 L60 118 L90 125 L120 92 L150 80 L180 72 L210 42 L235 35" fill="none" stroke="#f5a524" stroke-width="4"/>
       </svg>
       <h3>과대적합</h3><p>훈련 데이터를 통째로 외움</p><p class="tiny">문제집 답만 외운 학생 → 새 문제에 약함</p>
     </div>
@@ -623,7 +623,7 @@
       <tr><td>ptratio</td><td>학생-교사 비율</td></tr>
       <tr><td>b</td><td>인구 구성 지수</td></tr>
       <tr><td>lstat</td><td>저소득층 비율</td></tr>
-      <tr><td style="background:var(--amber-light)">medv</td><td style="background:var(--amber-light)"><b>주택 가격 ★ 종속변수</b></td></tr>
+      <tr><td style="background:var(--amber-l)">medv</td><td style="background:var(--amber-l)"><b>주택 가격 ★ 종속변수</b></td></tr>
     </table>
   </div>
 </section>

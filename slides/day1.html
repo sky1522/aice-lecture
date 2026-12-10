@@ -7,25 +7,25 @@
 <link rel="stylesheet" href="deck.css">
 <style>
   .timeline { display: flex; position: relative; margin-top: 40px; }
-  .timeline::before { content: ''; position: absolute; left: 4%; right: 4%; top: 22px; height: 4px; background: var(--teal-light); border-radius: 4px; }
+  .timeline::before { content: ''; position: absolute; left: 4%; right: 4%; top: 22px; height: 4px; background: var(--blue-l); border-radius: 4px; }
   .timeline > div { flex: 1; text-align: center; position: relative; padding: 0 8px; }
-  .timeline .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); border: 5px solid #fff; box-shadow: 0 0 0 3px var(--teal); margin: 12px auto 14px; position: relative; }
-  .timeline .y { font-family: var(--mono); font-weight: 600; font-size: 24px; color: var(--teal-deep); }
+  .timeline .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); border: 5px solid #fff; box-shadow: 0 0 0 3px var(--blue); margin: 12px auto 14px; position: relative; }
+  .timeline .y { font-family: var(--mono); font-weight: 600; font-size: 24px; color: var(--blue-d); }
   .timeline b { display: block; font-size: 20px; margin: 4px 0; }
   .timeline p { font-size: 16px; color: var(--ink-soft); line-height: 1.45; }
   .timeline > div.hot .dot { background: var(--amber); box-shadow: 0 0 0 3px var(--amber); }
   .eq { display: flex; align-items: center; gap: 14px; font-size: 22px; }
   .eq .bx { background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 10px 18px; font-weight: 700; }
-  .eq .bx.t { border-color: var(--teal); color: var(--teal-deep); }
-  .eq .bx.a { border-color: var(--amber); color: #9a5410; }
+  .eq .bx.t { border-color: var(--blue); color: var(--blue-d); }
+  .eq .bx.a { border-color: var(--amber); color: #a8650a; }
   .eq .op { font-family: var(--mono); color: var(--ink-faint); font-size: 26px; }
   .levels { display: flex; gap: 12px; align-items: flex-end; }
   .levels > div { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px; text-align: center; box-shadow: var(--shadow); }
   .levels > div b { display: block; font-size: 22px; margin-bottom: 4px; }
   .levels > div span { font-size: 16px; color: var(--ink-soft); line-height: 1.4; display: block; }
-  .levels > div.me { background: var(--teal); color: #fff; border: none; transform: translateY(-14px); }
-  .levels > div.me span { color: #e3f4f5; }
-  table.t td.yy { background: var(--amber-light) !important; font-weight: 700; color: #9a5410; }
+  .levels > div.me { background: var(--blue); color: #fff; border: none; transform: translateY(-14px); }
+  .levels > div.me span { color: #f3f8ff; }
+  table.t td.yy { background: var(--amber-l) !important; font-weight: 700; color: #a8650a; }
   table.t th.yy { background: var(--amber); }
 </style>
 </head>
@@ -240,11 +240,11 @@
   <h2>AI · 머신러닝 · 딥러닝의 <em>포함 관계</em></h2>
   <div class="grid-2-3 fill">
     <svg class="dg" viewBox="0 0 440 420" style="width:100%;height:100%">
-      <ellipse cx="220" cy="215" rx="210" ry="200" fill="#d8ecee"/>
-      <ellipse cx="220" cy="262" rx="150" ry="145" fill="#9fd0d5"/>
-      <ellipse cx="220" cy="310" rx="88" ry="90" fill="#0e7c86"/>
-      <text x="220" y="62" text-anchor="middle" font-size="30" font-weight="700" fill="#0a5860">AI</text>
-      <text x="220" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#0a5860">머신러닝</text>
+      <ellipse cx="220" cy="215" rx="210" ry="200" fill="#eaf3ff"/>
+      <ellipse cx="220" cy="262" rx="150" ry="145" fill="#86b6ff"/>
+      <ellipse cx="220" cy="310" rx="88" ry="90" fill="#0a6cff"/>
+      <text x="220" y="62" text-anchor="middle" font-size="30" font-weight="700" fill="#0a4fbf">AI</text>
+      <text x="220" y="160" text-anchor="middle" font-size="26" font-weight="700" fill="#0a4fbf">머신러닝</text>
       <text x="220" y="318" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">딥러닝</text>
     </svg>
     <div class="vcenter">
@@ -286,7 +286,7 @@
   <h2>딥러닝 = <em>층층이 쌓은</em> 인공신경망</h2>
   <div class="grid-3-2 fill">
     <svg class="dg" viewBox="0 0 640 380" style="width:100%;height:100%">
-      <g stroke="#9fd0d5" stroke-width="1.6">
+      <g stroke="#86b6ff" stroke-width="1.6">
         <!-- 입력 → 은닉1 -->
         <line x1="80" y1="100" x2="250" y2="70"/><line x1="80" y1="100" x2="250" y2="150"/><line x1="80" y1="100" x2="250" y2="230"/><line x1="80" y1="100" x2="250" y2="310"/>
         <line x1="80" y1="190" x2="250" y2="70"/><line x1="80" y1="190" x2="250" y2="150"/><line x1="80" y1="190" x2="250" y2="230"/><line x1="80" y1="190" x2="250" y2="310"/>
@@ -300,17 +300,17 @@
         <line x1="410" y1="70" x2="570" y2="145"/><line x1="410" y1="150" x2="570" y2="145"/><line x1="410" y1="230" x2="570" y2="145"/><line x1="410" y1="310" x2="570" y2="145"/>
         <line x1="410" y1="70" x2="570" y2="235"/><line x1="410" y1="150" x2="570" y2="235"/><line x1="410" y1="230" x2="570" y2="235"/><line x1="410" y1="310" x2="570" y2="235"/>
       </g>
-      <g fill="#fff" stroke="#0e7c86" stroke-width="3">
+      <g fill="#fff" stroke="#0a6cff" stroke-width="3">
         <circle cx="80" cy="100" r="20"/><circle cx="80" cy="190" r="20"/><circle cx="80" cy="280" r="20"/>
       </g>
-      <g fill="#0e7c86">
+      <g fill="#0a6cff">
         <circle cx="250" cy="70" r="18"/><circle cx="250" cy="150" r="18"/><circle cx="250" cy="230" r="18"/><circle cx="250" cy="310" r="18"/>
         <circle cx="410" cy="70" r="18"/><circle cx="410" cy="150" r="18"/><circle cx="410" cy="230" r="18"/><circle cx="410" cy="310" r="18"/>
       </g>
-      <g fill="#d98324"><circle cx="570" cy="145" r="22"/><circle cx="570" cy="235" r="22"/></g>
-      <text x="80" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#0a5860">입력층</text>
-      <text x="330" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#0a5860">은닉층 (여러 겹 = Deep)</text>
-      <text x="570" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#9a5410">출력층</text>
+      <g fill="#f5a524"><circle cx="570" cy="145" r="22"/><circle cx="570" cy="235" r="22"/></g>
+      <text x="80" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#0a4fbf">입력층</text>
+      <text x="330" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#0a4fbf">은닉층 (여러 겹 = Deep)</text>
+      <text x="570" y="360" text-anchor="middle" font-size="20" font-weight="700" fill="#a8650a">출력층</text>
       <text x="570" y="151" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">생존</text>
       <text x="570" y="241" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">사망</text>
     </svg>
@@ -483,7 +483,7 @@
   <div class="grid3 mt">
     <div class="card soft"><h3>➡️ 행 (row)</h3><p>관측치 1개 = 승객 1명</p></div>
     <div class="card soft"><h3>⬇️ 열 (column)</h3><p>변수 = 승객의 특징 하나</p></div>
-    <div class="card soft" style="background:var(--amber-light)"><h3>🎯 종속변수</h3><p>예측할 값 = <b>Survived</b><br><span class="tiny">Target · Output · Y</span></p></div>
+    <div class="card soft" style="background:var(--amber-l)"><h3>🎯 종속변수</h3><p>예측할 값 = <b>Survived</b><br><span class="tiny">Target · Output · Y</span></p></div>
   </div>
   <p class="small mt">나머지 열은 <b>독립변수</b>(Input · X) — 예측에 쓰는 재료입니다.</p>
 </section>
@@ -627,7 +627,7 @@
   <div class="grid3 mt-l">
     <div class="card soft"><h3>오늘 (Day 1)</h3><p>① 가져오기 ② 분석</p></div>
     <div class="card soft"><h3>내일 (Day 2)</h3><p>③ 가공 ④ 학습 ⑤ 활용</p></div>
-    <div class="card soft" style="background:var(--amber-light)"><h3>시험 (Day 3)</h3><p>①~⑤ 전부를 60분 안에</p></div>
+    <div class="card soft" style="background:var(--amber-l)"><h3>시험 (Day 3)</h3><p>①~⑤ 전부를 60분 안에</p></div>
   </div>
 </section>
 
@@ -636,7 +636,7 @@
   <h2>1912년 4월 15일, <em>타이타닉</em>호</h2>
   <div class="grid3">
     <div class="card stat"><div class="v">2,224</div><div class="l">탑승자</div></div>
-    <div class="card stat"><div class="v" style="color:var(--coral)">1,500+</div><div class="l">사망자</div></div>
+    <div class="card stat"><div class="v" style="color:var(--red)">1,500+</div><div class="l">사망자</div></div>
     <div class="card stat"><div class="v">891</div><div class="l">우리 데이터의 승객 수</div></div>
   </div>
   <p class="lead mt-l">"가라앉지 않는 배"가 첫 항해에서 빙산과 충돌했습니다. 구명보트가 모자랐고, <b>누가 살아남았는지에는 패턴</b>이 있었습니다.</p>
@@ -756,20 +756,20 @@
   <div class="kicker">Box plot</div>
   <h2>박스차트 <em>해부도</em></h2>
   <svg class="dg" viewBox="0 0 1130 300" style="width:100%">
-    <line x1="150" y1="130" x2="880" y2="130" stroke="#0a5860" stroke-width="3"/>
-    <line x1="150" y1="95" x2="150" y2="165" stroke="#0a5860" stroke-width="4"/>
-    <line x1="880" y1="95" x2="880" y2="165" stroke="#0a5860" stroke-width="4"/>
-    <rect x="370" y="70" width="300" height="120" fill="#d8ecee" stroke="#0e7c86" stroke-width="4" rx="6"/>
-    <line x1="500" y1="70" x2="500" y2="190" stroke="#d98324" stroke-width="6"/>
-    <circle cx="975" cy="130" r="11" fill="#c8553d"/><circle cx="1040" cy="130" r="11" fill="#c8553d"/>
-    <text x="150" y="215" text-anchor="middle" font-size="20" fill="#18272b" font-weight="700">아래 울타리</text>
-    <text x="370" y="225" text-anchor="middle" font-size="22" fill="#0a5860" font-weight="700">Q1 (25%)</text>
-    <text x="500" y="50" text-anchor="middle" font-size="22" fill="#9a5410" font-weight="700">중앙값 (50%)</text>
-    <text x="670" y="225" text-anchor="middle" font-size="22" fill="#0a5860" font-weight="700">Q3 (75%)</text>
-    <text x="880" y="215" text-anchor="middle" font-size="20" fill="#18272b" font-weight="700">위 울타리</text>
-    <text x="1008" y="100" text-anchor="middle" font-size="20" fill="#c8553d" font-weight="700">이상치</text>
-    <path d="M370 255 L370 268 L670 268 L670 255" fill="none" stroke="#0e7c86" stroke-width="3"/>
-    <text x="520" y="293" text-anchor="middle" font-size="22" fill="#0e7c86" font-weight="700">IQR = Q3 − Q1 (가운데 50%)</text>
+    <line x1="150" y1="130" x2="880" y2="130" stroke="#0a4fbf" stroke-width="3"/>
+    <line x1="150" y1="95" x2="150" y2="165" stroke="#0a4fbf" stroke-width="4"/>
+    <line x1="880" y1="95" x2="880" y2="165" stroke="#0a4fbf" stroke-width="4"/>
+    <rect x="370" y="70" width="300" height="120" fill="#eaf3ff" stroke="#0a6cff" stroke-width="4" rx="6"/>
+    <line x1="500" y1="70" x2="500" y2="190" stroke="#f5a524" stroke-width="6"/>
+    <circle cx="975" cy="130" r="11" fill="#f04646"/><circle cx="1040" cy="130" r="11" fill="#f04646"/>
+    <text x="150" y="215" text-anchor="middle" font-size="20" fill="#1d2129" font-weight="700">아래 울타리</text>
+    <text x="370" y="225" text-anchor="middle" font-size="22" fill="#0a4fbf" font-weight="700">Q1 (25%)</text>
+    <text x="500" y="50" text-anchor="middle" font-size="22" fill="#a8650a" font-weight="700">중앙값 (50%)</text>
+    <text x="670" y="225" text-anchor="middle" font-size="22" fill="#0a4fbf" font-weight="700">Q3 (75%)</text>
+    <text x="880" y="215" text-anchor="middle" font-size="20" fill="#1d2129" font-weight="700">위 울타리</text>
+    <text x="1008" y="100" text-anchor="middle" font-size="20" fill="#f04646" font-weight="700">이상치</text>
+    <path d="M370 255 L370 268 L670 268 L670 255" fill="none" stroke="#0a6cff" stroke-width="3"/>
+    <text x="520" y="293" text-anchor="middle" font-size="22" fill="#0a6cff" font-weight="700">IQR = Q3 − Q1 (가운데 50%)</text>
   </svg>
   <div class="grid2 mt">
     <div class="callout"><span class="ci">⬆️</span><div><span class="lbl">위 경계</span><b class="mono">Q3 + 1.5 × IQR</b> 보다 크면 이상치</div></div>
@@ -795,17 +795,17 @@
   <h2>히트맵 = <em>상관관계</em> 지도</h2>
   <div class="grid-2-3">
     <svg class="dg" viewBox="0 0 470 430" style="width:100%">
-      <g font-size="17" font-weight="700" fill="#4a5c61">
+      <g font-size="17" font-weight="700" fill="#5f6670">
         <text x="150" y="40" text-anchor="middle">Survived</text><text x="240" y="40" text-anchor="middle">Pclass</text>
         <text x="330" y="40" text-anchor="middle">Age</text><text x="420" y="40" text-anchor="middle">Fare</text>
         <text x="95" y="102" text-anchor="end">Survived</text><text x="95" y="192" text-anchor="end">Pclass</text>
         <text x="95" y="282" text-anchor="end">Age</text><text x="95" y="372" text-anchor="end">Fare</text>
       </g>
       <g stroke="#fff" stroke-width="3">
-        <rect x="105" y="55" width="90" height="90" fill="#0a5860"/><rect x="195" y="55" width="90" height="90" fill="#e3a08f"/><rect x="285" y="55" width="90" height="90" fill="#f1ece9"/><rect x="375" y="55" width="90" height="90" fill="#9fd0d5"/>
-        <rect x="105" y="145" width="90" height="90" fill="#e3a08f"/><rect x="195" y="145" width="90" height="90" fill="#0a5860"/><rect x="285" y="145" width="90" height="90" fill="#e8aa99"/><rect x="375" y="145" width="90" height="90" fill="#cf6f58"/>
-        <rect x="105" y="235" width="90" height="90" fill="#f1ece9"/><rect x="195" y="235" width="90" height="90" fill="#e8aa99"/><rect x="285" y="235" width="90" height="90" fill="#0a5860"/><rect x="375" y="235" width="90" height="90" fill="#d8ecee"/>
-        <rect x="105" y="325" width="90" height="90" fill="#9fd0d5"/><rect x="195" y="325" width="90" height="90" fill="#cf6f58"/><rect x="285" y="325" width="90" height="90" fill="#d8ecee"/><rect x="375" y="325" width="90" height="90" fill="#0a5860"/>
+        <rect x="105" y="55" width="90" height="90" fill="#0a4fbf"/><rect x="195" y="55" width="90" height="90" fill="#f7a8a8"/><rect x="285" y="55" width="90" height="90" fill="#f5f0f0"/><rect x="375" y="55" width="90" height="90" fill="#86b6ff"/>
+        <rect x="105" y="145" width="90" height="90" fill="#f7a8a8"/><rect x="195" y="145" width="90" height="90" fill="#0a4fbf"/><rect x="285" y="145" width="90" height="90" fill="#f9b4b4"/><rect x="375" y="145" width="90" height="90" fill="#f06464"/>
+        <rect x="105" y="235" width="90" height="90" fill="#f5f0f0"/><rect x="195" y="235" width="90" height="90" fill="#f9b4b4"/><rect x="285" y="235" width="90" height="90" fill="#0a4fbf"/><rect x="375" y="235" width="90" height="90" fill="#eaf3ff"/>
+        <rect x="105" y="325" width="90" height="90" fill="#86b6ff"/><rect x="195" y="325" width="90" height="90" fill="#f06464"/><rect x="285" y="325" width="90" height="90" fill="#eaf3ff"/><rect x="375" y="325" width="90" height="90" fill="#0a4fbf"/>
       </g>
       <g class="mono" font-size="19" text-anchor="middle" font-weight="600">
         <text x="150" y="107" fill="#fff">1</text><text x="240" y="107">−0.34</text><text x="330" y="107">−0.08</text><text x="420" y="107">0.26</text>
@@ -865,29 +865,29 @@
   <h2>데이터가 말해준 사실 — <em>"여성과 어린이 먼저"</em></h2>
   <div class="grid-3-2">
     <svg class="dg" viewBox="0 0 640 400" style="width:100%">
-      <line x1="60" y1="340" x2="620" y2="340" stroke="#7c8c91" stroke-width="2"/>
-      <g class="mono" font-size="13" fill="#7c8c91" text-anchor="end">
+      <line x1="60" y1="340" x2="620" y2="340" stroke="#8f959e" stroke-width="2"/>
+      <g class="mono" font-size="13" fill="#8f959e" text-anchor="end">
         <text x="52" y="344">0%</text><text x="52" y="214">50%</text><text x="52" y="84">100%</text>
       </g>
-      <line x1="60" y1="210" x2="620" y2="210" stroke="#d9e2e2" stroke-dasharray="4 4"/>
-      <line x1="60" y1="80" x2="620" y2="80" stroke="#d9e2e2" stroke-dasharray="4 4"/>
+      <line x1="60" y1="210" x2="620" y2="210" stroke="#e7e9ec" stroke-dasharray="4 4"/>
+      <line x1="60" y1="80" x2="620" y2="80" stroke="#e7e9ec" stroke-dasharray="4 4"/>
       <!-- 성별: female 74.2, male 18.9 -->
-      <rect x="85" y="147" width="70" height="193" fill="#0e7c86" rx="4"/>
-      <rect x="170" y="291" width="70" height="49" fill="#9fd0d5" rx="4"/>
+      <rect x="85" y="147" width="70" height="193" fill="#0a6cff" rx="4"/>
+      <rect x="170" y="291" width="70" height="49" fill="#86b6ff" rx="4"/>
       <!-- 등급: 63.0 47.3 24.2 -->
-      <rect x="320" y="176" width="70" height="164" fill="#d98324" rx="4"/>
-      <rect x="405" y="217" width="70" height="123" fill="#e9a960" rx="4"/>
-      <rect x="490" y="277" width="70" height="63" fill="#f3cf9f" rx="4"/>
-      <g class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#18272b">
+      <rect x="320" y="176" width="70" height="164" fill="#f5a524" rx="4"/>
+      <rect x="405" y="217" width="70" height="123" fill="#f7b941" rx="4"/>
+      <rect x="490" y="277" width="70" height="63" fill="#fbdca2" rx="4"/>
+      <g class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#1d2129">
         <text x="120" y="138">74%</text><text x="205" y="282">19%</text>
         <text x="355" y="167">63%</text><text x="440" y="208">47%</text><text x="525" y="268">24%</text>
       </g>
-      <g font-size="17" font-weight="700" text-anchor="middle" fill="#4a5c61">
+      <g font-size="17" font-weight="700" text-anchor="middle" fill="#5f6670">
         <text x="120" y="366">여성</text><text x="205" y="366">남성</text>
         <text x="355" y="366">1등석</text><text x="440" y="366">2등석</text><text x="525" y="366">3등석</text>
       </g>
-      <text x="162" y="392" text-anchor="middle" font-size="15" fill="#7c8c91">성별 생존율</text>
-      <text x="440" y="392" text-anchor="middle" font-size="15" fill="#7c8c91">객실 등급별 생존율</text>
+      <text x="162" y="392" text-anchor="middle" font-size="15" fill="#8f959e">성별 생존율</text>
+      <text x="440" y="392" text-anchor="middle" font-size="15" fill="#8f959e">객실 등급별 생존율</text>
     </svg>
     <div class="vcenter">
       <div class="card mb"><h3>👩 성별</h3><p>여성 생존율이 남성의 약 4배</p></div>
