@@ -26,6 +26,13 @@ function initBoxplotReader() {
     const g = groups[cur];
     const cx = padL + (W - padL - padR) / 2;
     const bw = 90;
+    const gap = 16; // 라벨 글자(11px)끼리 겹치지 않을 최소 간격
+    const medY = y(g.med);
+    const labels = [
+      { t: `Q3 ${g.q3}`, v: g.q3, ly: Math.min(y(g.q3), medY - gap), c: '#0a4fbf' },
+      { t: `중앙값 ${g.med}`, v: g.med, ly: medY, c: '#f04646' },
+      { t: `Q1 ${g.q1}`, v: g.q1, ly: Math.max(y(g.q1), medY + gap), c: '#0a4fbf' },
+    ];
     const svg = `
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:480px">
       <!-- y축 눈금 -->
@@ -44,10 +51,11 @@ function initBoxplotReader() {
       <line x1="${cx - bw / 2}" y1="${y(g.med)}" x2="${cx + bw / 2}" y2="${y(g.med)}" stroke="#f04646" stroke-width="3"/>
       <!-- 이상치 -->
       ${g.outliers.map(o => `<circle cx="${cx}" cy="${y(o)}" r="4" fill="#f5a524" stroke="#fff" stroke-width="1"/>`).join('')}
-      <!-- 라벨 -->
-      <text x="${cx + bw / 2 + 16}" y="${y(g.q3) + 4}" font-size="11" fill="#0a4fbf" font-family="inherit">Q3 ${g.q3}</text>
-      <text x="${cx + bw / 2 + 16}" y="${y(g.med) + 4}" font-size="11" fill="#f04646" font-family="inherit">중앙값 ${g.med}</text>
-      <text x="${cx + bw / 2 + 16}" y="${y(g.q1) + 4}" font-size="11" fill="#0a4fbf" font-family="inherit">Q1 ${g.q1}</text>
+      <!-- 라벨 (값이 가까우면 중앙값 기준으로 위·아래로 벌리고 짧은 선으로 연결) -->
+      ${labels.map(l => `
+        <line x1="${cx + bw / 2 + 3}" y1="${y(l.v)}" x2="${cx + bw / 2 + 12}" y2="${l.ly}" stroke="${l.c}" stroke-width="1" opacity=".6"/>
+        <text x="${cx + bw / 2 + 16}" y="${l.ly + 4}" font-size="11" fill="${l.c}" font-family="inherit">${l.t}</text>
+      `).join('')}
       <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="13" fill="#1d2129" font-weight="600">${cur}</text>
     </svg>`;
     root.querySelector('.bp-chart').innerHTML = svg;
