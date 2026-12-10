@@ -30,25 +30,25 @@ function initBoxplotReader() {
     <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:480px">
       <!-- y축 눈금 -->
       ${[0, 5, 10, 15, 20, 25, 30].map(v => `
-        <line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="#e8eeee" stroke-width="1"/>
-        <text x="${padL - 10}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#7c8c91" font-family="monospace">${v}</text>
+        <line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="#eceef1" stroke-width="1"/>
+        <text x="${padL - 10}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#8f959e" font-family="inherit">${v}</text>
       `).join('')}
       <!-- 수염 -->
-      <line x1="${cx}" y1="${y(g.max)}" x2="${cx}" y2="${y(g.q3)}" stroke="#0e7c86" stroke-width="2"/>
-      <line x1="${cx}" y1="${y(g.q1)}" x2="${cx}" y2="${y(g.min)}" stroke="#0e7c86" stroke-width="2"/>
-      <line x1="${cx - 22}" y1="${y(g.max)}" x2="${cx + 22}" y2="${y(g.max)}" stroke="#0e7c86" stroke-width="2"/>
-      <line x1="${cx - 22}" y1="${y(g.min)}" x2="${cx + 22}" y2="${y(g.min)}" stroke="#0e7c86" stroke-width="2"/>
+      <line x1="${cx}" y1="${y(g.max)}" x2="${cx}" y2="${y(g.q3)}" stroke="#0a6cff" stroke-width="2"/>
+      <line x1="${cx}" y1="${y(g.q1)}" x2="${cx}" y2="${y(g.min)}" stroke="#0a6cff" stroke-width="2"/>
+      <line x1="${cx - 22}" y1="${y(g.max)}" x2="${cx + 22}" y2="${y(g.max)}" stroke="#0a6cff" stroke-width="2"/>
+      <line x1="${cx - 22}" y1="${y(g.min)}" x2="${cx + 22}" y2="${y(g.min)}" stroke="#0a6cff" stroke-width="2"/>
       <!-- 박스 -->
-      <rect x="${cx - bw / 2}" y="${y(g.q3)}" width="${bw}" height="${y(g.q1) - y(g.q3)}" fill="#d8ecee" stroke="#0e7c86" stroke-width="2" rx="3"/>
+      <rect x="${cx - bw / 2}" y="${y(g.q3)}" width="${bw}" height="${y(g.q1) - y(g.q3)}" fill="#eaf3ff" stroke="#0a6cff" stroke-width="2" rx="3"/>
       <!-- 중앙값 -->
-      <line x1="${cx - bw / 2}" y1="${y(g.med)}" x2="${cx + bw / 2}" y2="${y(g.med)}" stroke="#c8553d" stroke-width="3"/>
+      <line x1="${cx - bw / 2}" y1="${y(g.med)}" x2="${cx + bw / 2}" y2="${y(g.med)}" stroke="#f04646" stroke-width="3"/>
       <!-- 이상치 -->
-      ${g.outliers.map(o => `<circle cx="${cx}" cy="${y(o)}" r="4" fill="#d98324" stroke="#fff" stroke-width="1"/>`).join('')}
+      ${g.outliers.map(o => `<circle cx="${cx}" cy="${y(o)}" r="4" fill="#f5a524" stroke="#fff" stroke-width="1"/>`).join('')}
       <!-- 라벨 -->
-      <text x="${cx + bw / 2 + 16}" y="${y(g.q3) + 4}" font-size="11" fill="#0a5860" font-family="monospace">Q3 ${g.q3}</text>
-      <text x="${cx + bw / 2 + 16}" y="${y(g.med) + 4}" font-size="11" fill="#c8553d" font-family="monospace">중앙값 ${g.med}</text>
-      <text x="${cx + bw / 2 + 16}" y="${y(g.q1) + 4}" font-size="11" fill="#0a5860" font-family="monospace">Q1 ${g.q1}</text>
-      <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="13" fill="#18272b" font-weight="600">${cur}</text>
+      <text x="${cx + bw / 2 + 16}" y="${y(g.q3) + 4}" font-size="11" fill="#0a4fbf" font-family="inherit">Q3 ${g.q3}</text>
+      <text x="${cx + bw / 2 + 16}" y="${y(g.med) + 4}" font-size="11" fill="#f04646" font-family="inherit">중앙값 ${g.med}</text>
+      <text x="${cx + bw / 2 + 16}" y="${y(g.q1) + 4}" font-size="11" fill="#0a4fbf" font-family="inherit">Q1 ${g.q1}</text>
+      <text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="13" fill="#1d2129" font-weight="600">${cur}</text>
     </svg>`;
     root.querySelector('.bp-chart').innerHTML = svg;
     root.querySelector('.bp-readout').innerHTML =

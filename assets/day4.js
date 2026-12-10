@@ -82,12 +82,12 @@ function initFitDemo() {
 
   function render() {
     const ln = lines[cur];
-    const dots = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#0e7c86" opacity=".7"/>`).join('');
+    const dots = pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="#0a6cff" opacity=".7"/>`).join('');
     root.querySelector('.fit-chart').innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:460px">
-        <rect x="0" y="0" width="${W}" height="${H}" fill="#f4f6f5" rx="8"/>
+        <rect x="0" y="0" width="${W}" height="${H}" fill="#f1f2f4" rx="8"/>
         ${dots}
-        <path d="${ln.d}" fill="none" stroke="${cur === 'over' ? '#c8553d' : cur === 'under' ? '#d98324' : '#0a5860'}" stroke-width="3" stroke-linecap="round"/>
+        <path d="${ln.d}" fill="none" stroke="${cur === 'over' ? '#f04646' : cur === 'under' ? '#f5a524' : '#0a4fbf'}" stroke-width="3" stroke-linecap="round"/>
       </svg>`;
     root.querySelector('.fit-desc').textContent = ln.desc;
     root.querySelector('.fit-stat').innerHTML =

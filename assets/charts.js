@@ -7,9 +7,9 @@
    ============================================================ */
 (function () {
   "use strict";
-  var C = { teal: "#0e7c86", td: "#0a5860", tl: "#d8ecee", amber: "#d98324",
-    coral: "#c8553d", line: "#d9e2e2", ink: "#18272b", soft: "#4a5c61",
-    faint: "#7c8c91", s2: "#eef3f3", warm: "#9a5a12" };
+  var C = { teal: "#0a6cff", td: "#0a4fbf", tl: "#eaf3ff", amber: "#f5a524",
+    coral: "#f04646", line: "#e7e9ec", ink: "#1d2129", soft: "#5f6670",
+    faint: "#8f959e", s2: "#f5f6f8", warm: "#a8650a" };
 
   function svg(w, h) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-hidden="true">'; }
   function line(x1, y1, x2, y2, st, sw, dash) {
@@ -23,7 +23,7 @@
   function txt(x, y, s, o) {
     o = o || {};
     return '<text x="' + x + '" y="' + y + '" fill="' + (o.f || C.soft) + '" font-size="' + (o.s || 10) +
-      '" font-family="' + (o.mono ? "'JetBrains Mono',monospace" : "inherit") + '" font-weight="' + (o.w || 400) +
+      '" font-family="' + "inherit" + '" font-weight="' + (o.w || 400) +
       '" text-anchor="' + (o.a || "start") + '"' + (o.rot ? ' transform="rotate(' + o.rot + ' ' + x + ' ' + y + ')"' : '') +
       '>' + s + '</text>';
   }
@@ -38,7 +38,7 @@
     var w = 310, h = 190, L = 40, T = 22, B = 152;
     var bins = [.30, .62, 1, .72, .46, .28, .17, .10], n = bins.length, bw = (298 - L) / n, s = svg(w, h);
     s += line(L, B, 298, B, C.line, 1.5);
-    for (var i = 0; i < n; i++) { var bh = bins[i] * (B - T), x = L + i * bw + 3; s += rect(x, B - bh, bw - 6, bh, "#9fcfd3", C.td, 1, 2); }
+    for (var i = 0; i < n; i++) { var bh = bins[i] * (B - T), x = L + i * bw + 3; s += rect(x, B - bh, bw - 6, bh, "#a3c8ff", C.td, 1, 2); }
     var medX = L + 2.2 * bw, meanX = L + 3.3 * bw;
     s += line(medX, T - 4, medX, B, C.teal, 2, "4 3") + txt(medX, T - 8, "중앙값", { a: "middle", f: C.td, w: 700, s: 10 });
     s += line(meanX, T - 4, meanX, B, C.amber, 2, "4 3") + txt(meanX + 2, T + 8, "평균", { f: C.warm, w: 700, s: 10 });
@@ -50,13 +50,13 @@
     var w = 310, h = 210, gx = 74, gy = 30, cs = 25, s = svg(w, h);
     var lab = ["나이", "소득", "지출", "부채", "신용"];
     var M = [[1, .32, .12, -.2, .18], [.32, 1, .66, -.82, .55], [.12, .66, 1, .24, -.12], [-.2, -.82, .24, 1, -.6], [.18, .55, -.12, -.6, 1]];
-    function hc(v) { if (v >= .6) return "#177f88"; if (v >= .3) return "#5fa8ae"; if (v >= .1) return "#bfe0e3"; if (v > -.1) return "#eef3f3"; if (v > -.3) return "#eec3b8"; if (v > -.6) return "#dd9a8c"; return "#c8553d"; }
+    function hc(v) { if (v >= .6) return "#0a6cff"; if (v >= .3) return "#5b9dff"; if (v >= .1) return "#c7ddff"; if (v > -.1) return "#f5f6f8"; if (v > -.3) return "#ffc9c9"; if (v > -.6) return "#f79a9a"; return "#f04646"; }
     for (var i = 0; i < 5; i++) {
       s += txt(gx - 6, gy + i * cs + cs / 2 + 3, lab[i], { a: "end", f: C.soft, s: 9.5 });
       s += txt(gx + i * cs + cs / 2, gy - 6, lab[i], { a: "middle", f: C.soft, s: 9 });
       for (var j = 0; j < 5; j++) {
         var v = M[i][j], x = gx + j * cs, y = gy + i * cs, dg = (i === j);
-        s += rect(x, y, cs - 1.5, cs - 1.5, dg ? "#e7efef" : hc(v), "#fff", 1, 2);
+        s += rect(x, y, cs - 1.5, cs - 1.5, dg ? "#eceef1" : hc(v), "#fff", 1, 2);
         s += txt(x + (cs - 1.5) / 2, y + (cs - 1.5) / 2 + 3, dg ? "1" : v.toFixed(2).replace("0.", ".").replace("-0.", "-."),
           { a: "middle", s: 7.5, f: (Math.abs(v) >= .6 && !dg) ? "#fff" : C.soft, mono: 1 });
       }
@@ -64,7 +64,7 @@
     s += rect(gx + 3 * cs, gy + 1 * cs, cs - 1.5, cs - 1.5, "none", C.amber, 2.4, 2);
     s += txt(gx + 5 * cs + 6, gy + 1 * cs + cs / 2 + 3, "← 가장 강한 음(−)", { f: C.warm, w: 700, s: 9.5 });
     var ly = gy + 5 * cs + 16, lx = gx;
-    s += "<defs><linearGradient id='cjhg'><stop offset='0' stop-color='#c8553d'/><stop offset='.5' stop-color='#eef3f3'/><stop offset='1' stop-color='#177f88'/></linearGradient></defs>";
+    s += "<defs><linearGradient id='cjhg'><stop offset='0' stop-color='#f04646'/><stop offset='.5' stop-color='#f5f6f8'/><stop offset='1' stop-color='#0a6cff'/></linearGradient></defs>";
     s += rect(lx, ly, 120, 9, "url(#cjhg)", "#fff", 0, 2);
     s += txt(lx, ly + 22, "−1", { s: 9, mono: 1 }) + txt(lx + 60, ly + 22, "0", { s: 9, mono: 1, a: "middle" }) + txt(lx + 120, ly + 22, "+1", { s: 9, mono: 1, a: "end" });
     return s + "</svg>";
@@ -94,7 +94,7 @@
     var mn = 6, q1 = 30, md = 45, q3 = 63, mx = 86, ot = 97;
     s += line(X(mn), cy, X(mx), cy, C.td, 1.6);
     s += line(X(mn), cy - 9, X(mn), cy + 9, C.td, 1.6) + line(X(mx), cy - 9, X(mx), cy + 9, C.td, 1.6);
-    s += rect(X(q1), cy - bh / 2, X(q3) - X(q1), bh, "#cfe6e8", C.td, 1.6, 3);
+    s += rect(X(q1), cy - bh / 2, X(q3) - X(q1), bh, "#dbe9ff", C.td, 1.6, 3);
     s += line(X(md), cy - bh / 2, X(md), cy + bh / 2, C.teal, 2.6);
     s += circ(X(ot), cy, 4.4, C.coral, "#fff");
     s += txt(X(q1), cy + bh / 2 + 15, "Q1", { a: "middle", s: 9.5, w: 700, f: C.td, mono: 1 });
@@ -118,7 +118,7 @@
       for (var r = 0; r < 2; r++) for (var c = 0; c < 2; c++) {
         var idx = r * 2 + c, x = ox + c * cs, y = oy + r * cs, base = "#fff";
         var lit = (hi === "col" && c === 0) || (hi === "row" && r === 0);
-        if (lit) base = hi === "col" ? "#fbedda" : "#e2f0f1";
+        if (lit) base = hi === "col" ? "#fff4e0" : "#eef5ff";
         out += rect(x, y, cs - 2, cs - 2, base, C.line, 1, 3);
         out += txt(x + (cs - 2) / 2, y + (cs - 2) / 2 + 4, cells[idx][0], { a: "middle", s: 12, w: 700, mono: 1, f: cells[idx][1] });
       }
@@ -240,7 +240,7 @@
       s += txt(x0 - 6, y0 + r * (ch + g) + ch / 2 + 3, (r + 1) + "회", { a: "end", s: 9, f: C.soft, mono: 1 });
       for (var c = 0; c < 5; c++) {
         var x = x0 + c * (cw + g), y = y0 + r * (ch + g), val = (c === r);
-        s += rect(x, y, cw, ch, val ? "#fbedda" : C.tl, val ? C.amber : "#bcdadd", val ? 1.6 : 1, 3);
+        s += rect(x, y, cw, ch, val ? "#fff4e0" : C.tl, val ? C.amber : "#c2daff", val ? 1.6 : 1, 3);
         s += txt(x + cw / 2, y + ch / 2 + 3, val ? "검증" : "학습", { a: "middle", s: 8.5, w: val ? 700 : 400, f: val ? C.warm : C.td });
       }
     }
