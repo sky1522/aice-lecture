@@ -1,62 +1,62 @@
-<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans KR', sans-serif">
+<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard','Malgun Gothic',sans-serif">
   <defs>
-    <style>.ttl{font-family:'Gowun Dodum',sans-serif;}.mono{font-family:'JetBrains Mono',monospace;}</style>
-    <marker id="arr4" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#7c8c91"/></marker>
-    <linearGradient id="finalg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7c86"/><stop offset="1" stop-color="#0a5860"/></linearGradient>
+    <style>.ttl{font-family:'Pretendard','Malgun Gothic',sans-serif;}.mono{font-family:'Pretendard','Malgun Gothic',sans-serif;}</style>
+    <marker id="arr4" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#8f959e"/></marker>
+    <linearGradient id="finalg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a6cff"/><stop offset="1" stop-color="#0a4fbf"/></linearGradient>
   </defs>
-  <rect width="760" height="340" fill="#f4f6f5" rx="16"/>
+  <rect width="760" height="340" fill="#f5f6f8" rx="16"/>
 
-  <text x="380" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#18272b" class="ttl">AIDU 전체 작업 흐름 — 7일의 큰 그림</text>
+  <text x="380" y="42" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2129" class="ttl">AIDU 전체 작업 흐름 — 7일의 큰 그림</text>
 
   <!-- 5단계 가로 흐름 -->
   <!-- 1 데이터 불러오기 -->
   <g>
-    <rect x="34" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+    <rect x="34" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0a6cff" stroke-width="2"/>
     <text x="96" y="124" text-anchor="middle" font-size="26">📁</text>
-    <text x="96" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a5860">데이터 불러오기</text>
-    <text x="96" y="169" text-anchor="middle" font-size="9.5" fill="#7c8c91" class="mono">Day 1</text>
+    <text x="96" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4fbf">데이터 불러오기</text>
+    <text x="96" y="169" text-anchor="middle" font-size="9.5" fill="#8f959e" class="mono">Day 1</text>
   </g>
-  <line x1="162" y1="136" x2="186" y2="136" stroke="#7c8c91" stroke-width="2" marker-end="url(#arr4)"/>
+  <line x1="162" y1="136" x2="186" y2="136" stroke="#8f959e" stroke-width="2" marker-end="url(#arr4)"/>
 
   <!-- 2 EDA -->
   <g>
-    <rect x="190" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+    <rect x="190" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0a6cff" stroke-width="2"/>
     <text x="252" y="124" text-anchor="middle" font-size="26">📊</text>
-    <text x="252" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a5860">탐색·시각화</text>
-    <text x="252" y="169" text-anchor="middle" font-size="9.5" fill="#7c8c91" class="mono">Day 1~2</text>
+    <text x="252" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4fbf">탐색·시각화</text>
+    <text x="252" y="169" text-anchor="middle" font-size="9.5" fill="#8f959e" class="mono">Day 1~2</text>
   </g>
-  <line x1="318" y1="136" x2="342" y2="136" stroke="#7c8c91" stroke-width="2" marker-end="url(#arr4)"/>
+  <line x1="318" y1="136" x2="342" y2="136" stroke="#8f959e" stroke-width="2" marker-end="url(#arr4)"/>
 
   <!-- 3 전처리 -->
   <g>
-    <rect x="346" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+    <rect x="346" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0a6cff" stroke-width="2"/>
     <text x="408" y="124" text-anchor="middle" font-size="26">🔧</text>
-    <text x="408" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a5860">데이터 전처리</text>
-    <text x="408" y="169" text-anchor="middle" font-size="9.5" fill="#7c8c91" class="mono">Day 2</text>
+    <text x="408" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4fbf">데이터 전처리</text>
+    <text x="408" y="169" text-anchor="middle" font-size="9.5" fill="#8f959e" class="mono">Day 2</text>
   </g>
-  <line x1="474" y1="136" x2="498" y2="136" stroke="#7c8c91" stroke-width="2" marker-end="url(#arr4)"/>
+  <line x1="474" y1="136" x2="498" y2="136" stroke="#8f959e" stroke-width="2" marker-end="url(#arr4)"/>
 
   <!-- 4 모델 학습 -->
   <g>
-    <rect x="502" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0e7c86" stroke-width="2"/>
+    <rect x="502" y="90" width="124" height="92" rx="12" fill="#fff" stroke="#0a6cff" stroke-width="2"/>
     <text x="564" y="124" text-anchor="middle" font-size="26">🤖</text>
-    <text x="564" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a5860">모델 학습</text>
-    <text x="564" y="169" text-anchor="middle" font-size="9.5" fill="#7c8c91" class="mono">Day 3~4</text>
+    <text x="564" y="150" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a4fbf">모델 학습</text>
+    <text x="564" y="169" text-anchor="middle" font-size="9.5" fill="#8f959e" class="mono">Day 3~4</text>
   </g>
-  <line x1="630" y1="136" x2="654" y2="136" stroke="#7c8c91" stroke-width="2" marker-end="url(#arr4)"/>
+  <line x1="630" y1="136" x2="654" y2="136" stroke="#8f959e" stroke-width="2" marker-end="url(#arr4)"/>
 
   <!-- 5 평가·예측 (코랄/그라데이션 강조) -->
   <g>
     <rect x="636" y="90" width="92" height="92" rx="12" fill="url(#finalg)"/>
     <text x="682" y="124" text-anchor="middle" font-size="24">🎯</text>
     <text x="682" y="150" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">평가·예측</text>
-    <text x="682" y="169" text-anchor="middle" font-size="9.5" fill="#d8ecee" class="mono">Day 3~4</text>
+    <text x="682" y="169" text-anchor="middle" font-size="9.5" fill="#e0edff" class="mono">Day 3~4</text>
   </g>
 
   <!-- 하단 캡션 -->
-  <rect x="40" y="216" width="680" height="96" rx="12" fill="#fbedda"/>
-  <circle cx="72" cy="264" r="16" fill="#d98324"/><text x="72" y="270" text-anchor="middle" font-size="16" fill="#fff">🗺️</text>
-  <text x="104" y="246" font-size="14" font-weight="700" fill="#18272b">모든 문제는 이 흐름 안에 있습니다</text>
-  <text x="104" y="270" font-size="12.5" fill="#4a5c61">AICE는 코딩 대신 이 단계들을 클릭으로 수행합니다. 어떤 문제든 "지금 어느 단계인가"를 알면</text>
-  <text x="104" y="289" font-size="12.5" fill="#4a5c61">무엇을 클릭할지 보입니다. 각 단계는 <tspan font-weight="700" fill="#b5651a">앞 단계 결과를 입력으로</tspan> 받는 연속된 흐름입니다.</text>
+  <rect x="40" y="216" width="680" height="96" rx="12" fill="#fff4e0"/>
+  <circle cx="72" cy="264" r="16" fill="#f5a524"/><text x="72" y="270" text-anchor="middle" font-size="16" fill="#fff">🗺️</text>
+  <text x="104" y="246" font-size="14" font-weight="700" fill="#1d2129">모든 문제는 이 흐름 안에 있습니다</text>
+  <text x="104" y="270" font-size="12.5" fill="#5f6670">AICE는 코딩 대신 이 단계들을 클릭으로 수행합니다. 어떤 문제든 "지금 어느 단계인가"를 알면</text>
+  <text x="104" y="289" font-size="12.5" fill="#5f6670">무엇을 클릭할지 보입니다. 각 단계는 <tspan font-weight="700" fill="#c98410">앞 단계 결과를 입력으로</tspan> 받는 연속된 흐름입니다.</text>
 </svg>

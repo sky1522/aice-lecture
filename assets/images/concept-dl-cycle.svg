@@ -1,43 +1,43 @@
-<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" font-family="'IBM Plex Sans KR', sans-serif">
+<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" font-family="'Pretendard','Malgun Gothic',sans-serif">
   <defs>
-    <style>.ttl{font-family:'Gowun Dodum',sans-serif;}.mono{font-family:'JetBrains Mono',monospace;}</style>
-    <marker id="arr3" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#0e7c86"/></marker>
+    <style>.ttl{font-family:'Pretendard','Malgun Gothic',sans-serif;}.mono{font-family:'Pretendard','Malgun Gothic',sans-serif;}</style>
+    <marker id="arr3" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="#0a6cff"/></marker>
   </defs>
-  <rect width="760" height="340" fill="#f4f6f5" rx="16"/>
+  <rect width="760" height="340" fill="#f5f6f8" rx="16"/>
 
-  <text x="380" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#18272b" class="ttl">딥러닝 학습 사이클</text>
+  <text x="380" y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#1d2129" class="ttl">딥러닝 학습 사이클</text>
 
   <!-- 4단계 원형 배치 -->
   <!-- 1 순전파 (좌상) -->
-  <rect x="120" y="70" width="180" height="64" rx="12" fill="#0e7c86"/>
+  <rect x="120" y="70" width="180" height="64" rx="12" fill="#0a6cff"/>
   <text x="210" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" class="ttl">① 순전파</text>
-  <text x="210" y="118" text-anchor="middle" font-size="10.5" fill="#d8ecee">입력 → 예측값 출력</text>
+  <text x="210" y="118" text-anchor="middle" font-size="10.5" fill="#e0edff">입력 → 예측값 출력</text>
 
   <!-- 2 손실 계산 (우상) -->
-  <rect x="460" y="70" width="180" height="64" rx="12" fill="#0e7c86"/>
+  <rect x="460" y="70" width="180" height="64" rx="12" fill="#0a6cff"/>
   <text x="550" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" class="ttl">② 손실 계산</text>
-  <text x="550" y="118" text-anchor="middle" font-size="10.5" fill="#d8ecee">예측 vs 정답 오차</text>
+  <text x="550" y="118" text-anchor="middle" font-size="10.5" fill="#e0edff">예측 vs 정답 오차</text>
 
   <!-- 3 역전파 (우하) -->
-  <rect x="460" y="200" width="180" height="64" rx="12" fill="#0a5860"/>
+  <rect x="460" y="200" width="180" height="64" rx="12" fill="#0a4fbf"/>
   <text x="550" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" class="ttl">③ 역전파</text>
-  <text x="550" y="248" text-anchor="middle" font-size="10.5" fill="#d8ecee">오차 기준 가중치 조정</text>
+  <text x="550" y="248" text-anchor="middle" font-size="10.5" fill="#e0edff">오차 기준 가중치 조정</text>
 
   <!-- 4 반복 (좌하) -->
-  <rect x="120" y="200" width="180" height="64" rx="12" fill="#fbedda" stroke="#d98324" stroke-width="2"/>
-  <text x="210" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#b5651a" class="ttl">④ 반복 (Epoch)</text>
-  <text x="210" y="248" text-anchor="middle" font-size="10.5" fill="#b5651a">손실 최소화까지</text>
+  <rect x="120" y="200" width="180" height="64" rx="12" fill="#fff4e0" stroke="#f5a524" stroke-width="2"/>
+  <text x="210" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#c98410" class="ttl">④ 반복 (Epoch)</text>
+  <text x="210" y="248" text-anchor="middle" font-size="10.5" fill="#c98410">손실 최소화까지</text>
 
   <!-- 화살표 (시계방향 순환) -->
-  <line x1="300" y1="102" x2="452" y2="102" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#arr3)"/>
-  <line x1="550" y1="134" x2="550" y2="192" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#arr3)"/>
-  <line x1="460" y1="232" x2="308" y2="232" stroke="#0e7c86" stroke-width="2.5" marker-end="url(#arr3)"/>
-  <line x1="210" y1="200" x2="210" y2="142" stroke="#d98324" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr3)"/>
+  <line x1="300" y1="102" x2="452" y2="102" stroke="#0a6cff" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <line x1="550" y1="134" x2="550" y2="192" stroke="#0a6cff" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <line x1="460" y1="232" x2="308" y2="232" stroke="#0a6cff" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <line x1="210" y1="200" x2="210" y2="142" stroke="#f5a524" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arr3)"/>
 
   <!-- 중앙 순환 표시 -->
   <text x="380" y="172" text-anchor="middle" font-size="22">🔁</text>
 
   <!-- 하단 캡션 -->
-  <rect x="40" y="288" width="680" height="40" rx="10" fill="#d8ecee"/>
-  <text x="380" y="313" text-anchor="middle" font-size="12.5" fill="#0a5860">수식은 몰라도 됩니다 — <tspan font-weight="700">순전파 → 손실 → 역전파 → 반복</tspan> 흐름만 이해하면 충분합니다.</text>
+  <rect x="40" y="288" width="680" height="40" rx="10" fill="#e0edff"/>
+  <text x="380" y="313" text-anchor="middle" font-size="12.5" fill="#0a4fbf">수식은 몰라도 됩니다 — <tspan font-weight="700">순전파 → 손실 → 역전파 → 반복</tspan> 흐름만 이해하면 충분합니다.</text>
 </svg>
