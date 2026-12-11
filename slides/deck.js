@@ -6,6 +6,7 @@
    - Home / End           : 처음 / 끝
    - T : 목차 패널   N : 강사 메모   F : 전체화면
    - URL 해시(#12)로 현재 장 유지 → 새로고침해도 같은 장
+   - 하단 진행 바: 클릭·드래그로 이동, 마우스를 올리면 장 번호·제목·내용 미리보기
    - .flip 클릭 → 정답 토글 / .opts li 클릭 → 정오 표시 / .timer → 카운트다운
    ============================================ */
 (function () {
@@ -58,7 +59,7 @@
   bar.innerHTML =
     '<a href="index.html" title="3일 일정으로">⌂ 일정</a>' +
     '<span class="ch"></span>' +
-    '<div class="prog"><i></i></div>' +
+    '<div class="prog"><div class="track"><i></i></div><div class="ticks"></div><b class="hov"></b><div class="tip"></div></div>' +
     '<span class="frag-dot"></span>' +
     '<button type="button" data-act="prev" title="이전 (←)">◀</button>' +
     '<span class="cnt"></span>' +
@@ -67,8 +68,55 @@
     '<button type="button" data-act="note" title="강사 메모 (N)">메모</button>' +
     '<button type="button" data-act="fs" title="전체화면 (F)">⛶</button>';
   document.body.appendChild(bar);
-  var elCh = bar.querySelector('.ch'), elProg = bar.querySelector('.prog i'),
+  var elCh = bar.querySelector('.ch'), elProg = bar.querySelector('.prog .track i'),
       elCnt = bar.querySelector('.cnt'), elFrag = bar.querySelector('.frag-dot');
+
+  /* ---- 진행 바: 클릭·드래그 이동 + 미리보기 툴팁 ---- */
+  var prog = bar.querySelector('.prog'), tip = prog.querySelector('.tip'), hov = prog.querySelector('.hov');
+  function snippet(s) {
+    var c = s.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll('aside.note, h1, h2, .kicker, .pnum, .big-n, .time, .flip .a, .timer, script'), function (x) { x.remove(); });
+    Array.prototype.forEach.call(c.querySelectorAll('td, th, li, p, div, h3, h4, tr, br'), function (x) { x.append(' '); });
+    var t = c.textContent.replace(/\s+/g, ' ').trim();
+    return t.length > 90 ? t.slice(0, 90) + '…' : t;
+  }
+  var tipInfo = slides.map(function (s, i) {
+    var chLabel = s.dataset.ch && s.dataset.ch !== deckTitle ? s.dataset.ch.replace(deckTitle + ' · ', '') : '시작';
+    return '<div class="t-top"><span class="t-n">' + (i + 1) + ' / ' + slides.length + '</span><span class="t-ch">' + esc(chLabel) + '</span></div>' +
+      '<div class="t-title">' + (s.classList.contains('chapter') && s.querySelector('h2') ? '▸ ' + esc(s.querySelector('h2').textContent.replace(/\s+/g, ' ').trim()) : titleOf(s)) + '</div>' +
+      (snippet(s) ? '<div class="t-body">' + esc(snippet(s)) + '</div>' : '');
+  });
+  // 차시(PART) 시작 지점 눈금
+  prog.querySelector('.ticks').innerHTML = slides.map(function (s, i) {
+    return i > 0 && s.dataset.chapter ? '<b style="left:' + (i / slides.length * 100) + '%"></b>' : '';
+  }).join('');
+  function idxAt(x) {
+    var r = prog.getBoundingClientRect();
+    return Math.max(0, Math.min(slides.length - 1, Math.floor((x - r.left) / r.width * slides.length)));
+  }
+  function showTip(x) {
+    var i = idxAt(x), r = prog.getBoundingClientRect(), w = r.width / slides.length;
+    hov.style.left = (i * w) + 'px'; hov.style.width = Math.max(w, 2) + 'px';
+    tip.innerHTML = tipInfo[i];
+    prog.classList.add('hovering');
+    var tw = tip.offsetWidth, cx = r.left + (i + 0.5) * w;
+    var left = Math.max(8, Math.min(window.innerWidth - tw - 8, cx - tw / 2));
+    tip.style.left = (left - r.left) + 'px';
+  }
+  var dragging = false;
+  prog.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    dragging = true; prog.setPointerCapture(e.pointerId);
+    go(idxAt(e.clientX), 'none'); showTip(e.clientX);
+  });
+  prog.addEventListener('pointermove', function (e) {
+    showTip(e.clientX);
+    if (dragging) { var i = idxAt(e.clientX); if (i !== cur) go(i, 'none'); }
+  });
+  prog.addEventListener('pointerup', function () { dragging = false; });
+  prog.addEventListener('pointercancel', function () { dragging = false; });
+  prog.addEventListener('pointerleave', function () { if (!dragging) prog.classList.remove('hovering'); });
+  prog.addEventListener('lostpointercapture', function () { dragging = false; });
 
   /* ---- 목차 패널 ---- */
   var toc = document.createElement('nav');
