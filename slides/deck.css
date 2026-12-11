@@ -207,6 +207,30 @@ ol.clicks li::before {
 }
 .practice.exam ol.clicks li::before { background: var(--amber); }
 
+/* ---------- AIDU 화면 장 (실전 모의고사 화면 + 빨간 번호 = 클릭 순서) ---------- */
+.slide.shot { padding: 40px 48px 34px; }
+.slide.shot .kicker { margin-bottom: 4px; }
+.slide.shot h2 { font-size: 32px; margin-bottom: 14px; }
+.shot-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; }
+.shot-img { min-height: 0; height: 100%; display: flex; align-items: flex-start; justify-content: center; }
+.shot-img img, .shot-side img {
+  display: block; max-width: 100%; max-height: 100%; object-fit: contain;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: var(--shadow);
+}
+.shot-side { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.shot-side .callout { font-size: 16px; line-height: 1.45; padding: 10px 14px; gap: 10px; }
+.shot-side .callout .ci { font-size: 20px; }
+.shot-cap { font-size: 13px; color: var(--ink-faint); margin-top: auto; }
+ol.steps { list-style: none; counter-reset: s; font-size: 18px; line-height: 1.42; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 38px; margin-bottom: 9px; }
+ol.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 0;
+  width: 27px; height: 27px; border-radius: 50%; background: var(--red); color: #fff;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px var(--red);
+  font-size: 14px; font-weight: 800; display: grid; place-items: center;
+}
+ol.steps code { font-size: .88em; padding: 0 5px; }
+
 /* ---------- 프래그먼트 (→ 키로 순서대로 등장) ---------- */
 .frag { opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
 .frag.on { opacity: 1; transform: none; }

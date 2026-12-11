@@ -245,6 +245,25 @@
   </div>
 </section>
 
+<section class="slide shot" data-title="AIDU 화면: 데이터 가공">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>데이터 가공</em> — 대체 → 적용 → 저장</h2>
+  <div class="shot-grid">
+    <div class="shot-img"><img src="img/aidu-4-proc.webp" alt="데이터 가공 화면. income 컬럼, 결측값 대체 strategy mean, 보기, 적용, 가공데이터 저장 버튼에 1~5번 표시"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li>가공할 <b>컬럼</b> 클릭 (예: income)</li>
+        <li>결측값 대체 strategy <code>mean</code> <span class="tiny">(범주형은 most_frequent)</span></li>
+        <li><span class="m">보기</span> → 아래에 바뀔 값 미리보기</li>
+        <li><span class="m">적용</span> → <code>income_IM</code> 컬럼 생성</li>
+        <li>가공을 모두 마친 뒤 <span class="m">가공데이터 저장</span> → <code>_processed</code> 파일</li>
+      </ol>
+      <div class="callout warn"><span class="ci">⚠️</span><div><b>적용</b>을 안 누르면 반영되지 않고, <b>저장</b>을 안 누르면 학습 화면에 파일이 없습니다.</div></div>
+      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="실습: 스케일링 + 저장">
   <div class="kicker">Hands-on</div>
   <h2>실습 ② — <em>스케일링</em> 후 저장</h2>
@@ -483,6 +502,27 @@
   </div>
 </section>
 
+<section class="slide shot" data-title="AIDU 화면: 머신러닝 학습">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>머신러닝 학습</em> — 설정하고 결과 읽기</h2>
+  <div class="shot-grid" style="grid-template-columns: 460px minmax(0, 1fr)">
+    <div class="shot-img"><img src="img/aidu-5-ml.webp" alt="머신러닝 학습 설정 화면. Output 컬럼, 제외 컬럼, 데이터 유형 Categorical, 교차 검증 유형과 fold 수, ML 모델 선택, 학습 시작 버튼에 1~6번 표시"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li><b>Output</b>: 정답 컬럼 하나를 ↓로 내리기</li>
+        <li><b>제외</b>: 원본(income 등)·ID 컬럼을 ↓로 빼기</li>
+        <li>데이터 유형 <code>Categorical</code> → 분류(Classification)</li>
+        <li>교차 검증 유형 · fold 수: 지문 그대로</li>
+        <li>ML 모델: 지문에 나온 모델만 선택</li>
+        <li><span class="m">학습 시작</span></li>
+      </ol>
+      <img src="img/aidu-6-mlres.webp" alt="머신러닝 학습 결과표. Accuracy 열, 가장 높은 모델 행, 모델 저장 버튼에 1~3번 표시">
+      <p class="small" style="margin:0">결과표: ① 지문의 <b>기준 지표 열</b> → ② 가장 높은 모델 → ③ <span class="m">모델 저장</span></p>
+      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="결과 읽기">
   <div class="kicker">Reading results</div>
   <h2>학습 결과 화면 <em>읽는 법</em></h2>
@@ -528,6 +568,25 @@
   </div>
 </section>
 
+<section class="slide shot" data-title="AIDU 화면: 딥러닝 학습">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>딥러닝 학습</em> — 지문 값을 그대로 옮기기</h2>
+  <div class="shot-grid" style="grid-template-columns: minmax(0, 1fr) 470px">
+    <div class="shot-img"><img src="img/aidu-7-dl.webp" alt="딥러닝 학습 설정 화면. Output 컬럼, 데이터 유형·디코더·활성함수, FC 레이어 수·크기·드롭아웃, Epochs·Batch Size, 학습 시작 버튼에 1~5번 표시"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li><b>Output 컬럼</b>을 클릭 → 출력 설정이 열림</li>
+        <li><code>Category</code> · 디코더 <code>classifier</code> · 활성함수 <code>softmax</code></li>
+        <li>FC 레이어 수 · 크기 · 드롭아웃</li>
+        <li>Epochs · Batch Size</li>
+        <li><span class="m">학습 시작</span> → 끝나면 <span class="m">모델 저장</span></li>
+      </ol>
+      <img src="img/aidu-7b-encoder.webp" alt="딥러닝 Input 컬럼에서 city_type을 클릭하고 인코더 선택을 sparse로 바꾼 화면" style="max-height:220px; align-self:flex-start">
+      <p class="small" style="margin:0">범주형 Input(city_type 등) ① 클릭 → ② 인코더 <code>sparse</code></p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="딥러닝 설정 용어">
   <div class="kicker">DL settings</div>
   <h2>딥러닝 설정 화면의 <em>용어</em></h2>
@@ -566,6 +625,43 @@
     </div>
   </div>
   <div class="callout warn mt"><span class="ci">⚠️</span><div>스케일링한 컬럼은 <b>변환된 값</b>으로 입력해야 합니다 (35세 → 0.3652). 시험은 대부분 스케일링을 안 하므로 <b>지문 값을 그대로</b> 입력하면 됩니다.</div></div>
+</section>
+
+<section class="slide shot" data-title="AIDU 화면: 변수 영향도">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>변수 영향도</em> — 상위 5개 찾기</h2>
+  <div class="shot-grid">
+    <div class="shot-img"><img src="img/aidu-8-importance.webp" alt="AI 모델 활용 화면. 모델 선택, 변수 영향도 확인, 출력 변수 burnout_risk_1, 분석하기, 영향도 결과표 첫 행에 1~5번 표시"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li><span class="m">AI 모델 활용</span> → 방금 <b>저장한 모델</b> 선택</li>
+        <li>활용 선택 <span class="m">변수 영향도 확인</span></li>
+        <li><b>출력 변수</b>: 지문이 묻는 클래스 (<code>burnout_risk_1</code> = 위험)</li>
+        <li><span class="m">분석하기</span></li>
+        <li>영향도 결과표 <b>위에서 5개</b> 확인</li>
+      </ol>
+      <div class="callout exam"><span class="ci">📝</span><div>"상위 5개에 <b>해당하지 않는</b> 변수는?" — 보기 중 표 위 5줄에 없는 것.</div></div>
+      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide shot" data-title="AIDU 화면: 시뮬레이션">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>시뮬레이션</em> — 가상의 한 명 예측하기</h2>
+  <div class="shot-grid">
+    <div class="shot-img"><img src="img/aidu-9-simulation.webp" alt="시뮬레이션 화면. 시뮬레이션 버튼, 입력값 목록, 시뮬레이션 실행 버튼, 결과표의 burnout_risk_predictions 행에 1~4번 표시"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li>활용 선택 <span class="m">시뮬레이션</span></li>
+        <li>지문의 값을 <b>하나씩 그대로</b> 입력 (범주형은 목록에서 고르기)</li>
+        <li><span class="m">시뮬레이션</span> 실행</li>
+        <li><code>…_predictions</code> 값이 예측 결과 (1 = 위험)</li>
+      </ol>
+      <div class="callout warn"><span class="ci">⚠️</span><div>입력칸이 길어 <b>스크롤</b>해야 나머지 컬럼이 보입니다. 빠뜨리지 않기!</div></div>
+      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+    </div>
+  </div>
 </section>
 
 <!-- ===================== 5차시 ===================== -->

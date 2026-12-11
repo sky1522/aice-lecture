@@ -685,6 +685,24 @@
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"데이터의 행 개수는?", "입력 변수는 몇 개?" — 2·3번 문항 단골. <b>입력 변수 = 전체 컬럼 − 종속변수</b>.</div></div>
 </section>
 
+<section class="slide shot" data-title="AIDU 화면: 데이터 가져오기">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>데이터 가져오기</em> — 빨간 번호 순서대로</h2>
+  <div class="shot-grid">
+    <div class="shot-img"><img src="img/aidu-1-import.webp" alt="데이터 가져오기 화면. 파일 선택, 인코딩 UTF-8, 구분자 Comma, 데이터 가져오기 버튼에 1~4번 표시"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li><span class="m">파일 선택</span> → 문제의 CSV 고르기</li>
+        <li>인코딩 <code>UTF-8</code> <span class="tiny">(한글이 깨지면 CP949)</span></li>
+        <li>구분자 <code>Comma ","</code> 그대로</li>
+        <li><span class="m">데이터 가져오기</span> → 오른쪽 <b>데이터셋 목록</b>에 파일이 생기면 끝</li>
+      </ol>
+      <div class="callout"><span class="ci">💡</span><div>여기서 한 번 가져온 파일을 이후 <b>모든 메뉴</b>에서 골라 씁니다.</div></div>
+      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== 6차시 ===================== -->
 <section class="slide chapter" data-chapter="6차시 · EDA ①" data-title="6차시 시작">
   <div class="pnum">PERIOD 6</div>
@@ -739,6 +757,24 @@
   <div class="callout warn mt"><span class="ci">⚠️</span><div><span class="lbl">함정</span>데이터 범위를 일부만 잡으면 통계값이 달라집니다. 시험에서는 <b>항상 전체</b>로.</div></div>
 </section>
 
+<section class="slide shot" data-title="AIDU 화면: 기초정보분석">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>기초정보분석</em> — 빨간 번호 순서대로</h2>
+  <div class="shot-grid">
+    <div class="shot-img"><img src="img/aidu-2-basic.webp" alt="기초정보분석 화면. 컬럼 선택, 데이터 범위 3000, 분석하기 버튼, 결과표의 mean 값에 1~4번 표시"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li><b>컬럼 선택</b>: 문제에 나온 컬럼 체크</li>
+        <li><b>데이터 범위</b>: 슬라이더를 끝까지 → 전체 행 수(3,000)</li>
+        <li><span class="m">분석하기</span></li>
+        <li>결과표에서 값 읽기 — mean · median · missing …</li>
+      </ol>
+      <div class="callout warn"><span class="ci">⚠️</span><div>데이터 범위가 <b>일부(예: 1,000행)</b>로 잡혀 있으면 평균·결측 개수가 달라집니다. <b>항상 끝까지</b>.</div></div>
+      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="시각화 4종 고르기">
   <div class="kicker">Which chart?</div>
   <h2>지문 키워드 → <em>차트</em> 바로 고르기</h2>
@@ -788,6 +824,24 @@
     <div class="flip"><span class="qn">4</span><span class="q">70세 승객은 이상치일까?</span><span class="a" style="min-width:300px"><b class="c-coral">예 — 65보다 큼</b></span></div>
   </div>
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"Q3 값의 차를 구하시오", "IQR 기준 이상치로 판단되는 기준값" — 화면은 Q1·Q3만 보여주니 <b>계산은 내 몫</b>.</div></div>
+</section>
+
+<section class="slide shot" data-title="AIDU 화면: 박스차트">
+  <div class="kicker">AIDU 화면</div>
+  <h2><em>박스차트</em> — X · Y · Hue 고르기</h2>
+  <div class="shot-grid">
+    <div class="shot-img"><img src="img/aidu-3-box.webp" alt="시각화분석 화면. 시각화 유형 박스차트, Y 컬럼, X 컬럼, Hue 컬럼, 분석하기 버튼에 1~5번 표시. 오른쪽 차트에 urban 상자의 q1·median·q3 툴팁"></div>
+    <div class="shot-side">
+      <ol class="steps">
+        <li><span class="m">시각화분석</span> → 유형 <code>박스차트</code></li>
+        <li><b>Y</b>: 값을 볼 <b>수치형</b> 컬럼</li>
+        <li><b>X</b>: 그룹을 나눌 <b>범주형</b> 컬럼</li>
+        <li><b>Hue</b>: 지문에 "색으로 구분"이 있을 때만 (없으면 비움)</li>
+        <li><span class="m">분석하기</span> → 상자에 마우스 → q1 · median · q3</li>
+      </ol>
+      <div class="callout exam"><span class="ci">📝</span><div>IQR = q3 − q1은 <b>직접 계산</b>. 툴팁의 upper fence는 '경계 안의 가장 큰 값'이라 계산값과 다를 수 있어요.</div></div>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-title="히트맵 읽기">
