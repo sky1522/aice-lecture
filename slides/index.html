@@ -26,7 +26,7 @@
   </section>
 
   <div class="hub-days">
-    <a class="hub-day" href="day1.html">
+    <div class="hub-day">
       <span class="d">DAY 1 · 7차시</span>
       <h3>이론 훑고, 바로 해설로</h3>
       <div class="when">12월 15일(화)</div>
@@ -40,9 +40,12 @@
         <li>모의고사 A-2회(회귀) 따라 하기 해설</li>
       </ol>
       <p class="tiny" style="margin-top:10px">슬라이드: Day 1 PART 1~6 + Day 2 PART 1~4 (Day 1 PART 7은 보충)</p>
-      <span class="go">슬라이드 열기 →</span>
-    </a>
-    <a class="hub-day" href="day2.html">
+      <div class="go-row">
+        <a class="go" href="day1.html" target="_blank" rel="noopener">슬라이드 열기 ↗</a>
+        <button type="button" class="dl" data-deck="day1.html">슬라이드 다운로드 ⬇</button>
+      </div>
+    </div>
+    <div class="hub-day">
       <span class="d">DAY 2 · 6차시</span>
       <h3>해설 반복 → 스스로 풀기</h3>
       <div class="when">12월 16일(수)</div>
@@ -55,9 +58,12 @@
         <li>60분 실전 1회 (타이머 끝까지)</li>
       </ol>
       <p class="tiny" style="margin-top:10px">슬라이드: 질문이 나올 때 개념·화면 장만 골라 띄우기 (PART 5·6은 보충)</p>
-      <span class="go">슬라이드 열기 →</span>
-    </a>
-    <a class="hub-day exam" href="day3.html">
+      <div class="go-row">
+        <a class="go" href="day2.html" target="_blank" rel="noopener">슬라이드 열기 ↗</a>
+        <button type="button" class="dl" data-deck="day2.html">슬라이드 다운로드 ⬇</button>
+      </div>
+    </div>
+    <div class="hub-day exam">
       <span class="d">DAY 3 · 3차시 + 시험</span>
       <h3>오늘, 합격합니다</h3>
       <div class="when">12월 17일(목) · 시험 11:30</div>
@@ -67,8 +73,11 @@
         <li>직전 점검: 함정 TOP 8 · 체크리스트</li>
       </ol>
       <p class="tiny" style="margin-top:10px">부록: 실전 모의고사 A 1~5회 정답표 (사이트 기준)</p>
-      <span class="go">슬라이드 열기 →</span>
-    </a>
+      <div class="go-row">
+        <a class="go" href="day3.html" target="_blank" rel="noopener">슬라이드 열기 ↗</a>
+        <button type="button" class="dl" data-deck="day3.html">슬라이드 다운로드 ⬇</button>
+      </div>
+    </div>
   </div>
 
   <div class="hub-card" style="margin-bottom:18px">
@@ -107,5 +116,49 @@
     </div>
   </div>
 </div>
+<script>
+/* 슬라이드 다운로드: deck.css · deck.js · 이미지를 HTML 한 파일에 넣어 저장 (오프라인에서도 열림, 글꼴만 인터넷 필요) */
+(function () {
+  function toDataURL(blob) {
+    return new Promise(function (ok, no) {
+      var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = no; r.readAsDataURL(blob);
+    });
+  }
+  async function getText(u) { var r = await fetch(u); if (!r.ok) throw new Error(u); return r.text(); }
+  async function bundle(deck) {
+    var html = await getText(deck), css = await getText('deck.css'), js = await getText('deck.js');
+    js = js.split('href="index.html"').join('href="' + new URL('index.html', location.href).href + '"'); /* ⌂ 일정 → 온라인 허브 */
+    html = html.replace('<link rel="stylesheet" href="deck.css">', function () { return '<style>\n' + css + '\n</style>'; });
+    html = html.replace('<script src="deck.js"></' + 'script>', function () { return '<script>\n' + js.replace(/<\/script/gi, '<\\/script') + '\n</' + 'script>'; });
+    var imgs = Array.from(new Set(html.match(/img\/[\w.-]+\.(?:webp|png|jpe?g|svg)/g) || []));
+    for (var k = 0; k < imgs.length; k++) {
+      var r = await fetch(imgs[k]); if (!r.ok) throw new Error(imgs[k]);
+      var uri = await toDataURL(await r.blob());
+      html = html.split('"' + imgs[k] + '"').join('"' + uri + '"');
+    }
+    return html;
+  }
+  function save(blob, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  document.querySelectorAll('.hub-day .dl').forEach(function (btn) {
+    var label = btn.textContent;
+    btn.addEventListener('click', async function () {
+      var deck = btn.dataset.deck;
+      btn.disabled = true; btn.textContent = '파일 만드는 중…';
+      try {
+        save(new Blob([await bundle(deck)], { type: 'text/html' }), 'AICE-BASIC-' + deck);
+        btn.textContent = '다운로드 완료 ✓';
+      } catch (e) {
+        alert('다운로드 파일을 만들지 못했습니다. 인터넷 주소(sky1522.github.io)로 연 허브에서 다시 눌러 주세요.');
+        btn.textContent = label;
+      }
+      setTimeout(function () { btn.textContent = label; btn.disabled = false; }, 2500);
+    });
+  });
+})();
+</script>
 </body>
 </html>

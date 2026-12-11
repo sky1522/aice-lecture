@@ -398,7 +398,13 @@ body.hub-body { background: var(--bg); color: var(--ink); font-family: var(--san
 .hub-day ol { padding-left: 22px; font-size: 14.5px; color: var(--ink-soft); flex: 1; }
 .hub-day ol li { margin-bottom: 3px; }
 .hub-day ol li::marker { font-family: var(--mono); color: var(--blue); font-size: 12px; }
-.hub-day .go { margin-top: 14px; font-weight: 700; color: var(--blue); font-size: 15px; }
+.hub-day .go-row { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+.hub-day .go, .hub-day .dl { font: inherit; font-weight: 700; font-size: 14px; border-radius: 6px; padding: 8px 10px; flex: 1 1 auto; text-align: center; white-space: nowrap; cursor: pointer; text-decoration: none; border: 1px solid var(--blue); transition: background .15s, color .15s; }
+.hub-day .go { background: var(--blue); color: #fff; }
+.hub-day .go:hover { background: var(--blue-d); border-color: var(--blue-d); }
+.hub-day .dl { background: #fff; color: var(--blue); }
+.hub-day .dl:hover { background: var(--blue-l); }
+.hub-day .dl:disabled { cursor: wait; opacity: .7; }
 .hub-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .hub-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px 24px; box-shadow: var(--shadow); }
 .hub-card h3 { font-size: 17px; margin-bottom: 10px; }
