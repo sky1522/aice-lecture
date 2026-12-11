@@ -6,7 +6,7 @@
    - Home / End           : 처음 / 끝
    - T : 목차 패널   N : 강사 메모   F : 전체화면
    - URL 해시(#12)로 현재 장 유지 → 새로고침해도 같은 장
-   - 하단 진행 바: 클릭·드래그로 이동, 마우스를 올리면 장 번호·제목·내용 미리보기
+   - 하단 장 축: 장마다 한 칸(PART별 색). 클릭·드래그로 이동, 마우스를 올리면 장 번호·제목·축소 미리보기
    - .flip 클릭 → 정답 토글 / .opts li 클릭 → 정오 표시 / .timer → 카운트다운
    ============================================ */
 (function () {
@@ -53,70 +53,120 @@
     return esc(h ? h.textContent.replace(/\s+/g, ' ').trim() : '(제목 없음)');
   }
 
-  /* ---- 하단 바 ---- */
+  /* ---- 하단 바: 위 줄 = 장 축(장마다 한 칸, PART별 색), 아래 줄 = 조작 버튼 ---- */
+  var PART_COLORS = ['#0a6cff', '#18b26b', '#f5a524', '#a855f7', '#f04646', '#14b8c4', '#ec4899', '#84cc16'];
+  var partIdx = -1;
+  var segInfo = slides.map(function (s) {
+    if (s.dataset.chapter) partIdx++;
+    return { part: partIdx, start: !!s.dataset.chapter, color: partIdx < 0 ? '#8f959e' : PART_COLORS[partIdx % PART_COLORS.length] };
+  });
+
   var bar = document.createElement('div');
   bar.className = 'deck-bar';
   bar.innerHTML =
+    '<div class="scrub"><div class="segs">' +
+      slides.map(function (s, i) {
+        return '<span data-i="' + i + '"' + (segInfo[i].start && i > 0 ? ' class="pstart"' : '') + ' style="--c:' + segInfo[i].color + '"></span>';
+      }).join('') +
+    '</div><div class="tip"></div></div>' +
+    '<div class="row">' +
     '<a href="index.html" title="3일 일정으로">⌂ 일정</a>' +
-    '<span class="ch"></span>' +
-    '<div class="prog"><div class="track"><i></i></div><div class="ticks"></div><b class="hov"></b><div class="tip"></div></div>' +
+    '<span class="ch"><i class="dot"></i><span></span></span>' +
+    '<span class="grow"></span>' +
     '<span class="frag-dot"></span>' +
     '<button type="button" data-act="prev" title="이전 (←)">◀</button>' +
     '<span class="cnt"></span>' +
     '<button type="button" data-act="next" title="다음 (→)">▶</button>' +
     '<button type="button" data-act="toc" title="목차 (T)">☰ 목차</button>' +
     '<button type="button" data-act="note" title="강사 메모 (N)">메모</button>' +
-    '<button type="button" data-act="fs" title="전체화면 (F)">⛶</button>';
+    '<button type="button" data-act="fs" title="전체화면 (F)">⛶</button>' +
+    '</div>';
   document.body.appendChild(bar);
-  var elCh = bar.querySelector('.ch'), elProg = bar.querySelector('.prog .track i'),
+  var elCh = bar.querySelector('.ch > span'), elChDot = bar.querySelector('.ch .dot'),
       elCnt = bar.querySelector('.cnt'), elFrag = bar.querySelector('.frag-dot');
+  var scrub = bar.querySelector('.scrub'), segs = Array.prototype.slice.call(scrub.querySelectorAll('.segs span')),
+      tip = scrub.querySelector('.tip');
 
-  /* ---- 진행 바: 클릭·드래그 이동 + 미리보기 툴팁 ---- */
-  var prog = bar.querySelector('.prog'), tip = prog.querySelector('.tip'), hov = prog.querySelector('.hov');
-  function snippet(s) {
-    var c = s.cloneNode(true);
-    Array.prototype.forEach.call(c.querySelectorAll('aside.note, h1, h2, .kicker, .pnum, .big-n, .time, .flip .a, .timer, script'), function (x) { x.remove(); });
-    Array.prototype.forEach.call(c.querySelectorAll('td, th, li, p, div, h3, h4, tr, br'), function (x) { x.append(' '); });
-    var t = c.textContent.replace(/\s+/g, ' ').trim();
-    return t.length > 90 ? t.slice(0, 90) + '…' : t;
+  function paintSegs() {
+    segs.forEach(function (sp, i) {
+      sp.classList.toggle('done', i < cur);
+      sp.classList.toggle('cur', i === cur);
+    });
   }
-  var tipInfo = slides.map(function (s, i) {
-    var chLabel = s.dataset.ch && s.dataset.ch !== deckTitle ? s.dataset.ch.replace(deckTitle + ' · ', '') : '시작';
-    return '<div class="t-top"><span class="t-n">' + (i + 1) + ' / ' + slides.length + '</span><span class="t-ch">' + esc(chLabel) + '</span></div>' +
-      '<div class="t-title">' + (s.classList.contains('chapter') && s.querySelector('h2') ? '▸ ' + esc(s.querySelector('h2').textContent.replace(/\s+/g, ' ').trim()) : titleOf(s)) + '</div>' +
-      (snippet(s) ? '<div class="t-body">' + esc(snippet(s)) + '</div>' : '');
-  });
-  // 차시(PART) 시작 지점 눈금
-  prog.querySelector('.ticks').innerHTML = slides.map(function (s, i) {
-    return i > 0 && s.dataset.chapter ? '<b style="left:' + (i / slides.length * 100) + '%"></b>' : '';
-  }).join('');
+
+  /* 툴팁: 장 번호 · PART · 제목 + 실제 장을 축소한 미리보기 */
+  var thumbs = {};
+  function thumbOf(i) {
+    if (thumbs[i]) return thumbs[i];
+    var box = document.createElement('div');
+    box.className = 'thumb';
+    var inner = document.createElement('div');
+    inner.className = 'thumb-in';
+    var c = slides[i].cloneNode(true);
+    c.classList.add('active');
+    c.removeAttribute('id');
+    Array.prototype.forEach.call(c.querySelectorAll('aside.note, script'), function (x) { x.remove(); });
+    Array.prototype.forEach.call(c.querySelectorAll('.frag'), function (x) { x.classList.add('on'); });
+    Array.prototype.forEach.call(c.querySelectorAll('.flip.shown'), function (x) { x.classList.remove('shown'); }); // 정답은 숨긴 채로
+    Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+    inner.appendChild(c);
+    box.appendChild(inner);
+    return (thumbs[i] = box);
+  }
+  function partLabel(i) {
+    var s = slides[i];
+    return s.dataset.ch && s.dataset.ch !== deckTitle ? s.dataset.ch.replace(deckTitle + ' · ', '') : '시작';
+  }
+  function tipTitle(i) {
+    var s = slides[i], h = s.querySelector('h2');
+    if (s.classList.contains('chapter') && h) return esc(h.textContent.replace(/\s+/g, ' ').trim());
+    return titleOf(s);
+  }
+  var tipShown = -1;
   function idxAt(x) {
-    var r = prog.getBoundingClientRect();
-    return Math.max(0, Math.min(slides.length - 1, Math.floor((x - r.left) / r.width * slides.length)));
+    var best = 0, bd = Infinity;
+    for (var i = 0; i < segs.length; i++) {
+      var r = segs[i].getBoundingClientRect();
+      if (x >= r.left && x <= r.right) return i;
+      var d = Math.min(Math.abs(x - r.left), Math.abs(x - r.right));
+      if (d < bd) { bd = d; best = i; }
+    }
+    return best;
   }
   function showTip(x) {
-    var i = idxAt(x), r = prog.getBoundingClientRect(), w = r.width / slides.length;
-    hov.style.left = (i * w) + 'px'; hov.style.width = Math.max(w, 2) + 'px';
-    tip.innerHTML = tipInfo[i];
-    prog.classList.add('hovering');
-    var tw = tip.offsetWidth, cx = r.left + (i + 0.5) * w;
-    var left = Math.max(8, Math.min(window.innerWidth - tw - 8, cx - tw / 2));
-    tip.style.left = (left - r.left) + 'px';
+    var i = idxAt(x);
+    segs.forEach(function (sp, k) { sp.classList.toggle('hov', k === i); });
+    if (tipShown !== i) {
+      tip.innerHTML =
+        '<div class="t-top"><span class="t-n" style="background:' + segInfo[i].color + '">' + (i + 1) + ' / ' + slides.length + '</span>' +
+        '<span class="t-ch">' + esc(partLabel(i)) + '</span></div>' +
+        '<div class="t-title">' + tipTitle(i) + '</div>';
+      tip.appendChild(thumbOf(i));
+      tipShown = i;
+    }
+    scrub.classList.add('hovering');
+    var r = segs[i].getBoundingClientRect(), sr = scrub.getBoundingClientRect(), tw = tip.offsetWidth;
+    var left = Math.max(8, Math.min(window.innerWidth - tw - 8, (r.left + r.right) / 2 - tw / 2));
+    tip.style.left = (left - sr.left) + 'px';
+  }
+  function hideTip() {
+    scrub.classList.remove('hovering');
+    segs.forEach(function (sp) { sp.classList.remove('hov'); });
   }
   var dragging = false;
-  prog.addEventListener('pointerdown', function (e) {
+  scrub.addEventListener('pointerdown', function (e) {
     if (e.button !== 0) return;
-    dragging = true; prog.setPointerCapture(e.pointerId);
+    dragging = true; scrub.setPointerCapture(e.pointerId);
     go(idxAt(e.clientX), 'none'); showTip(e.clientX);
   });
-  prog.addEventListener('pointermove', function (e) {
+  scrub.addEventListener('pointermove', function (e) {
     showTip(e.clientX);
     if (dragging) { var i = idxAt(e.clientX); if (i !== cur) go(i, 'none'); }
   });
-  prog.addEventListener('pointerup', function () { dragging = false; });
-  prog.addEventListener('pointercancel', function () { dragging = false; });
-  prog.addEventListener('pointerleave', function () { if (!dragging) prog.classList.remove('hovering'); });
-  prog.addEventListener('lostpointercapture', function () { dragging = false; });
+  scrub.addEventListener('pointerup', function () { dragging = false; });
+  scrub.addEventListener('pointercancel', function () { dragging = false; hideTip(); });
+  scrub.addEventListener('lostpointercapture', function () { dragging = false; });
+  scrub.addEventListener('pointerleave', function () { if (!dragging) hideTip(); });
 
   /* ---- 목차 패널 ---- */
   var toc = document.createElement('nav');
@@ -153,7 +203,8 @@
   function update() {
     var s = slides[cur];
     elCh.textContent = s.dataset.ch || deckTitle;
-    elProg.style.width = ((cur + 1) / slides.length * 100) + '%';
+    elChDot.style.background = segInfo[cur].color;
+    paintSegs();
     elCnt.textContent = (cur + 1) + ' / ' + slides.length;
     var hidden = frags(s).filter(function (f) { return !f.classList.contains('on'); }).length;
     elFrag.textContent = hidden ? '●'.repeat(Math.min(hidden, 6)) : '';

@@ -29,7 +29,7 @@
   --sans: "Pretendard", "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --mono: var(--sans);   /* 숫자·코드도 Pretendard (모의고사 화면과 동일) */
   --display: var(--sans);
-  --bar-h: 46px;
+  --bar-h: 70px;
   --letterbox: #1d2129;
 }
 
@@ -337,34 +337,51 @@ ol.steps code { font-size: .88em; padding: 0 5px; }
 .note-panel.open { display: block; }
 .note-panel h4 { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; color: #86b6ff; margin-bottom: 6px; }
 
-/* ---------- 하단 바 ---------- */
+/* ---------- 하단 바 (위: 장 축 · 아래: 조작) ---------- */
 .deck-bar {
   position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar-h); z-index: 50;
-  display: flex; align-items: center; gap: 14px; padding: 0 14px;
+  display: flex; flex-direction: column;
   background: #1d2129; color: #d5d9e0; font-size: 13.5px;
 }
+.deck-bar .row { flex: 1; display: flex; align-items: center; gap: 12px; padding: 0 14px; min-height: 0; }
 .deck-bar a, .deck-bar button {
   color: #d5d9e0; background: transparent; border: 1px solid #3a404b; border-radius: 6px;
   padding: 5px 10px; font-size: 13px; cursor: pointer; text-decoration: none; font-family: var(--sans);
 }
 .deck-bar a:hover, .deck-bar button:hover { background: #2a2f38; }
-.deck-bar .ch { flex: 0 0 auto; width: min(22vw, 270px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* 폭 고정: 진행 바 위치가 장마다 흔들리지 않게 */
-.deck-bar .prog { flex: 1; position: relative; height: 26px; display: flex; align-items: center; min-width: 60px; cursor: pointer; touch-action: none; }
-.deck-bar .prog .track { width: 100%; height: 5px; background: #333945; border-radius: 4px; overflow: hidden; transition: height .15s; }
-.deck-bar .prog:hover .track, .deck-bar .prog.hovering .track { height: 9px; }
-.deck-bar .prog i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .25s; }
-.deck-bar .prog .ticks b { position: absolute; top: 50%; width: 2px; height: 13px; margin-left: -1px; transform: translateY(-50%); background: #6b7280; border-radius: 1px; pointer-events: none; }
-.deck-bar .prog .hov { position: absolute; top: 50%; height: 15px; transform: translateY(-50%); background: rgba(255,255,255,.35); border-radius: 2px; pointer-events: none; display: none; }
-.deck-bar .prog .tip { position: absolute; bottom: calc(100% + 10px); left: 0; width: 300px; padding: 10px 13px 11px; pointer-events: none; display: none;
-  background: #fff; color: var(--ink); border-radius: 8px; box-shadow: 0 6px 24px rgba(0,0,0,.35); font-size: 13px; line-height: 1.45; text-align: left; }
-.deck-bar .prog.hovering .tip, .deck-bar .prog.hovering .hov { display: block; }
-.deck-bar .prog .t-top { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
-.deck-bar .prog .t-n { font-weight: 800; color: #fff; background: var(--blue); border-radius: 4px; padding: 1px 7px; font-size: 12px; white-space: nowrap; }
-.deck-bar .prog .t-ch { color: var(--ink-faint); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.deck-bar .prog .t-title { font-weight: 800; font-size: 14.5px; margin-bottom: 3px; }
-.deck-bar .prog .t-body { color: var(--ink-soft); font-size: 12.5px; }
+.deck-bar .ch { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; overflow: hidden; }
+.deck-bar .ch > span { overflow: hidden; text-overflow: ellipsis; }
+.deck-bar .ch .dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #8f959e; }
+.deck-bar .grow { flex: 1; }
 .deck-bar .cnt { font-family: var(--mono); min-width: 64px; text-align: center; }
-.deck-bar .frag-dot { font-size: 11px; color: var(--amber); flex: 0 0 52px; white-space: nowrap; overflow: hidden; }
+.deck-bar .frag-dot { font-size: 11px; color: var(--amber); white-space: nowrap; }
+
+/* 장 축: 장마다 한 칸, PART마다 색이 다름. 지난 장 = 진하게, 남은 장 = 옅게, 현재 장 = 흰 테두리 */
+.deck-bar .scrub { position: relative; flex: none; height: 24px; padding: 0 14px; cursor: pointer; touch-action: none; user-select: none; }
+.deck-bar .segs { display: flex; align-items: center; gap: 2px; height: 100%; }
+.deck-bar .segs span {
+  flex: 1 1 0; min-width: 2px; height: 8px; border-radius: 2px;
+  background: var(--c); opacity: .4; transition: opacity .15s, height .12s;
+}
+.deck-bar .segs span.pstart { margin-left: 6px; }
+.deck-bar .segs span.done { opacity: .9; }
+.deck-bar .scrub:hover .segs span, .deck-bar .scrub.hovering .segs span { height: 11px; }
+.deck-bar .segs span.cur { opacity: 1; height: 16px !important; box-shadow: 0 0 0 2px #fff; }
+.deck-bar .segs span.hov { opacity: 1; height: 16px !important; }
+.deck-bar .scrub .tip {
+  position: absolute; bottom: calc(100% + 8px); left: 0; width: 288px; padding: 10px 12px 12px;
+  display: none; pointer-events: none; z-index: 2;
+  background: #fff; color: var(--ink); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.45);
+  font-size: 13px; line-height: 1.4; text-align: left;
+}
+.deck-bar .scrub.hovering .tip { display: block; }
+.deck-bar .tip .t-top { display: flex; gap: 8px; align-items: center; margin-bottom: 5px; }
+.deck-bar .tip .t-n { flex: none; font-weight: 800; color: #fff; border-radius: 4px; padding: 1px 8px; font-size: 12.5px; }
+.deck-bar .tip .t-ch { color: var(--ink-faint); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.deck-bar .tip .t-title { font-weight: 800; font-size: 14.5px; margin-bottom: 8px; }
+.deck-bar .tip .thumb { width: 264px; height: 148.5px; overflow: hidden; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); position: relative; }
+.deck-bar .tip .thumb-in { width: 1280px; height: 720px; transform: scale(.20625); transform-origin: 0 0; position: absolute; left: 0; top: 0; }
+.deck-bar .tip .thumb-in .slide { animation: none; }
 
 /* ---------- 목차 패널 (T 키) ---------- */
 .toc-panel {
