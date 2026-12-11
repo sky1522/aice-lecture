@@ -31,28 +31,29 @@
 <section class="slide cover" data-title="표지">
   <div class="eyebrow">AICE BASIC · 3일 완성 · DAY 2</div>
   <h1>데이터를 <em>다듬고</em>,<br>AI를 <em>학습</em>시킨다</h1>
-  <p class="sub">전처리 · 머신러닝/딥러닝 학습 · 평가지표 · 전력 사용량 예측</p>
+  <p class="sub">빠른 해설 반복 → 자율 풀이 · 이 덱은 전처리 · 학습 · 평가지표 개념 장 모음</p>
   <div class="meta">
     <span>📅 12월 16일(수) · 1~6차시</span>
     <span>📖 교재 5~6강 (p.77~119)</span>
-    <span>💻 1회 번아웃 → 2회 전력 사용량</span>
+    <span>💻 빠른 해설 3~5회 · B-1회 → 자율 풀이</span>
   </div>
   <div class="deco">D2</div>
-  <aside class="note">어제 로그인 실패했던 학생 먼저 확인. 오늘은 실습 비중이 가장 큰 날 — 차시 끝마다 "가공 데이터 저장"을 했는지 확인할 것.</aside>
+  <aside class="note">어제 접속이 안 됐던 학생 먼저 확인. 오늘은 사이트 해설·자율 풀이가 중심 — 이 덱은 질문이 나올 때 해당 장만 띄우기(T 키 목차). 해설 때마다 "가공 데이터 저장"을 했는지 확인할 것.</aside>
 </section>
 
 <section class="slide" data-title="오늘의 시간표">
   <div class="kicker">Today</div>
-  <h2>오늘은 <em>6차시</em> — 실습이 가장 많은 날</h2>
+  <h2>오늘은 <em>해설 반복</em> → <em>스스로 풀기</em></h2>
   <table class="t">
-    <tr><th style="width:110px">차시</th><th>주제</th><th>핵심 키워드</th></tr>
-    <tr><td>1</td><td>복습 + 데이터 전처리 개념</td><td>결측치 · 이상치 · 스케일링 · 인코딩</td></tr>
-    <tr><td>2</td><td>1회 데이터 전처리 실습</td><td>_IM · 원본 삭제 · 가공 데이터 저장</td></tr>
-    <tr><td>3</td><td>모델 학습 이론</td><td>데이터 분할, 과적합, 하이퍼파라미터, 평가지표</td></tr>
-    <tr><td>4</td><td>1회 데이터 모델 학습 실습</td><td>머신러닝 비교 · 혼동행렬 · 딥러닝 · 시뮬레이션</td></tr>
-    <tr><td>5</td><td>전력 사용량 예측 ① 탐색·가공</td><td>회귀 문제, 기초통계·시각화, 결측치 3개 처리</td></tr>
-    <tr><td>6</td><td>전력 사용량 예측 ② 딥러닝·고도화</td><td>MSE, 변수 영향도, 하이퍼파라미터 조정</td></tr>
+    <tr><th style="width:110px">차시</th><th>주제</th><th>방식</th></tr>
+    <tr><td>1</td><td>빠른 해설: 실전 모의고사 3회 · 4회</td><td>회차당 20~30분 · 달라진 것만</td></tr>
+    <tr><td>2</td><td>빠른 해설: 5회 · B-1회</td><td>회차당 20~30분 · 달라진 것만</td></tr>
+    <tr><td>3</td><td>자율 풀이</td><td>끝나면 제출 → 다음 회차</td></tr>
+    <tr><td>4</td><td>자율 풀이 + 오답 확인</td><td>틀린 문항은 해설 모드로</td></tr>
+    <tr><td>5</td><td>자율 풀이 계속</td><td>자기 속도로</td></tr>
+    <tr><td>6</td><td>60분 실전 1회</td><td>타이머 끝까지</td></tr>
   </table>
+  <div class="callout mt"><span class="ci">🗂️</span><div><span class="lbl">이 덱은</span>헷갈릴 때 띄우는 장 모음 — <b>PART 1·3</b> 전처리·학습·평가지표 개념 · <b>PART 2·4</b> AIDU 화면 · <b>PART 5·6</b> 2회 데이터 보충 연습</div></div>
 </section>
 
 <section class="slide" data-title="어제 복습 퀴즈">
@@ -69,9 +70,8 @@
 </section>
 
 <!-- ===================== 1차시 ===================== -->
-<section class="slide chapter" data-chapter="1차시 · 전처리 개념" data-title="1차시 시작">
-  <div class="time">12/16 · 08:50~</div>
-  <div class="pnum">PERIOD 1</div>
+<section class="slide chapter" data-chapter="PART 1 · 전처리 개념" data-title="PART 1 시작">
+  <div class="pnum">PART 1</div>
   <h2>데이터 전처리, 왜 필요할까?</h2>
   <ul class="goals">
     <li>전처리 4가지(결측치·이상치·스케일링·인코딩)를 안다</li>
@@ -79,7 +79,7 @@
     <li>AIDU 가공 규칙(사본 생성 → 원본 삭제 → 저장)을 익힌다</li>
   </ul>
   <div class="big-n">01</div>
-  <aside class="note">교재 5강(p.77~96). "수치형=평균/중앙값, 범주형=최빈값" 규칙은 시험 문항 8~10번에 매번 나옴. 마지막 장(AIDU 가공 규칙)은 2차시 실습 직전에 다시 짚기.</aside>
+  <aside class="note">1일차 3차시(이론 ③)에 쓰는 PART. 교재 5강(p.77~96). "수치형=평균/중앙값, 범주형=최빈값" 규칙은 시험 문항 8~10번에 매번 나옴. 마지막 장(AIDU 가공 규칙)은 1회 해설의 가공 문항 직전에 다시 짚기.</aside>
 </section>
 
 <section class="slide" data-title="전처리 4가지">
@@ -199,8 +199,8 @@
 </section>
 
 <!-- ===================== 2차시 ===================== -->
-<section class="slide chapter" data-chapter="2차시 · 1회 데이터 전처리" data-title="2차시 시작">
-  <div class="pnum">PERIOD 2</div>
+<section class="slide chapter" data-chapter="PART 2 · 1회 데이터 전처리" data-title="PART 2 시작">
+  <div class="pnum">PART 2</div>
   <h2>1회 데이터 전처리 실습</h2>
   <ul class="goals">
     <li>income·stress_level·diet_type 결측치를 채운다</li>
@@ -208,12 +208,12 @@
     <li>가공 데이터를 저장하고 결과를 점검한다</li>
   </ul>
   <div class="big-n">02</div>
-  <aside class="note">"가공 데이터 저장은 모든 가공이 끝난 뒤 마지막에 한 번" (채유정 강사 PPT 방식). 중간 저장 시 파일이 여러 개 생겨 헷갈림. 끝나면 짝꿍끼리 결측 0 확인.</aside>
+  <aside class="note">해설 중 가공 단계에서 질문이 나올 때 띄우는 PART. 가공 데이터 저장은 모든 가공이 끝난 뒤 마지막에 한 번 — 중간 저장 시 파일이 여러 개 생겨 헷갈림. 끝나면 짝꿍끼리 결측 0 확인.</aside>
 </section>
 
 <section class="slide" data-title="전처리 계획표">
   <div class="kicker">Plan</div>
-  <h2>오늘의 <em>가공 계획표</em></h2>
+  <h2>1회 <em>가공 계획표</em></h2>
   <table class="t">
     <tr><th>컬럼</th><th>문제</th><th>처리</th><th>결과 컬럼</th></tr>
     <tr><td>income</td><td>결측 120개 <span class="tag num">수치</span></td><td>평균(<code>mean</code>)으로 채움</td><td><code>income_IM</code></td></tr>
@@ -300,8 +300,8 @@
 </section>
 
 <!-- ===================== 3차시 ===================== -->
-<section class="slide chapter" data-chapter="3차시 · 모델 학습 이론" data-title="3차시 시작">
-  <div class="pnum">PERIOD 3</div>
+<section class="slide chapter" data-chapter="PART 3 · 모델 학습 이론" data-title="PART 3 시작">
+  <div class="pnum">PART 3</div>
   <h2>모델은 어떻게 배우고, 어떻게 평가할까?</h2>
   <ul class="goals">
     <li>학습·검증·테스트 데이터와 교차검증을 안다</li>
@@ -309,7 +309,7 @@
     <li>분류·회귀 평가지표를 읽는다</li>
   </ul>
   <div class="big-n">03</div>
-  <aside class="note">교재 6강(p.97~119). 이론 차시지만 혼동행렬 계산·MAE 계산은 직접 손으로. 하이퍼파라미터 표는 Day 3 '15번 문항 번역기'의 기초.</aside>
+  <aside class="note">1일차 3차시(이론 ③)에 쓰는 PART. 교재 6강(p.97~119). 이론 차시지만 혼동행렬 계산·MAE 계산은 직접 손으로. 하이퍼파라미터 표는 Day 3 '15번 문항 번역기'의 기초.</aside>
 </section>
 
 <section class="slide" data-title="데이터 분할">
@@ -467,8 +467,8 @@
 </section>
 
 <!-- ===================== 4차시 ===================== -->
-<section class="slide chapter" data-chapter="4차시 · 1회 데이터 모델 학습" data-title="4차시 시작">
-  <div class="pnum">PERIOD 4</div>
+<section class="slide chapter" data-chapter="PART 4 · 1회 데이터 모델 학습" data-title="PART 4 시작">
+  <div class="pnum">PART 4</div>
   <h2>번아웃 위험, AI에게 맡겨 보기</h2>
   <ul class="goals">
     <li>머신러닝 여러 모델을 학습하고 비교한다</li>
@@ -476,7 +476,7 @@
     <li>변수 영향도와 시뮬레이션으로 결과를 해석한다</li>
   </ul>
   <div class="big-n">04</div>
-  <aside class="note">Output burnout_risk를 category로 바꾸지 않으면 회귀로 학습됨 — 가장 많이 나오는 실수. 딥러닝 학습 후 [모델 저장] 꼭.</aside>
+  <aside class="note">해설 중 학습·활용 단계 질문용 AIDU 화면 PART. Output burnout_risk를 category로 바꾸지 않으면 회귀로 학습됨 — 가장 많이 나오는 실수. 딥러닝 학습 후 [모델 저장] 꼭.</aside>
 </section>
 
 <section class="slide" data-title="실습: 머신러닝 학습 설정">
@@ -663,8 +663,8 @@
 </section>
 
 <!-- ===================== 5차시 ===================== -->
-<section class="slide chapter" data-chapter="5차시 · 전력 사용량 ①" data-title="5차시 시작">
-  <div class="pnum">PERIOD 5</div>
+<section class="slide chapter" data-chapter="PART 5 · 전력 사용량 ①" data-title="PART 5 시작">
+  <div class="pnum">PART 5</div>
   <h2>전력 사용량 예측 ① 탐색과 가공</h2>
   <ul class="goals">
     <li>회귀 문제의 종속변수를 찾는다</li>
@@ -672,7 +672,7 @@
     <li>결측치 3개를 채우고 저장한다</li>
   </ul>
   <div class="big-n">05</div>
-  <aside class="note">실전 모의고사 2회 데이터(energy_usage.csv)로, 2회 본 문항과는 다른 연습 문제를 시험 형식(문제 1~11)으로 진행. 학생이 먼저 풀고 → 화면으로 함께 확인. 값이 사람마다 다르면 '데이터 범위 전체'부터 의심.</aside>
+  <aside class="note">보충 PART — 2회는 1일차 오후에 해설했으므로 시간이 남거나 회귀형 연습이 더 필요할 때만. 실전 모의고사 2회 데이터(energy_usage.csv)로, 2회 본 문항과는 다른 연습 문제를 시험 형식(문제 1~11)으로 진행. 학생이 먼저 풀고 → 화면으로 함께 확인. 값이 사람마다 다르면 '데이터 범위 전체'부터 의심.</aside>
 </section>
 
 <section class="slide" data-title="과제: 전력 사용량 예측">
@@ -774,8 +774,8 @@
 </section>
 
 <!-- ===================== 6차시 ===================== -->
-<section class="slide chapter" data-chapter="6차시 · 전력 사용량 ②" data-title="6차시 시작">
-  <div class="pnum">PERIOD 6</div>
+<section class="slide chapter" data-chapter="PART 6 · 전력 사용량 ②" data-title="PART 6 시작">
+  <div class="pnum">PART 6</div>
   <h2>전력 사용량 예측 ② 딥러닝과 고도화</h2>
   <ul class="goals">
     <li>지문의 설정대로 딥러닝을 학습한다</li>
@@ -783,7 +783,7 @@
     <li>하이퍼파라미터를 바꿔 성능을 개선한다</li>
   </ul>
   <div class="big-n">06</div>
-  <aside class="note">문제 14(고도화)는 정답이 없는 탐구 활동. 학생별 최고 MSE를 칠판 랭킹으로 → 동기 부여. 마지막 10분은 Day 2 정리 + 내일 시험 안내.</aside>
+  <aside class="note">보충 PART. 문제 14(고도화)는 정답이 없는 탐구 활동 — 학생별 최고 MSE를 칠판 랭킹으로. 하루 마무리 때는 DAY 2 핵심 정리 · 내일 예고 장만 띄우기.</aside>
 </section>
 
 <section class="slide" data-title="문제 12: 딥러닝 MSE">
@@ -829,7 +829,7 @@
 
 <section class="slide" data-title="분류 vs 회귀 실습 비교">
   <div class="kicker">Compare</div>
-  <h2>오늘 두 실습, <em>무엇이 달랐나?</em></h2>
+  <h2>1회 vs 2회, <em>무엇이 달랐나?</em></h2>
   <table class="t">
     <tr><th style="width:220px">구분</th><th>😮‍💨 1회 번아웃</th><th>⚡ 2회 전력 사용량</th></tr>
     <tr><td>문제 유형</td><td><span class="tag cat">분류</span></td><td><span class="tag num">회귀</span></td></tr>
@@ -864,10 +864,10 @@
 <section class="slide cover" data-title="내일 예고">
   <div class="eyebrow">NEXT · DAY 3 · 12/17(목) · 시험 날</div>
   <h1>내일은 <em>실전</em>,<br>11:30에 시험을 봅니다</h1>
-  <p class="sub">15문항 공략 지도 → 실전 모의고사 → 함정 체크리스트 → AICE BASIC 시험</p>
+  <p class="sub">안 푼 회차 자율 풀이 → 틀린 문항 복습 → 함정 TOP 8 · 체크리스트 → AICE BASIC 시험</p>
   <div class="meta">
     <span>⏰ 08:50 시작 · 시험 11:30~12:30</span>
-    <span>🔑 AIDU 계정 · 신분 확인</span>
+    <span>🔑 시험 로그인 정보 · 신분 확인</span>
     <span>📷 웹캠 감독 시험</span>
   </div>
   <div class="deco">D3</div>
