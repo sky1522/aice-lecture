@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DAY 2 · 데이터 가공과 모델 학습 | AICE BASIC 3일 완성</title>
-<link rel="stylesheet" href="deck.css?v=20261212d">
+<link rel="stylesheet" href="deck.css?v=20261212e">
 <style>
   .cm { border-collapse: separate; border-spacing: 6px; font-size: 22px; }
   .cm th { font-size: 16px; color: var(--ink-soft); font-weight: 700; padding: 4px 8px; }
@@ -35,7 +35,7 @@
   <div class="meta">
     <span>📅 12월 16일(수) · 1~6차시</span>
     <span>📖 교재 5~6강 (p.77~119)</span>
-    <span>💻 빠른 해설 3~5회 · B-1회 → 자율 풀이</span>
+    <span>💻 2회 해설 → 빠른 해설 3~5회 · B-1회 → 자율 풀이</span>
   </div>
   <div class="deco">D2</div>
   <aside class="note">어제 접속이 안 됐던 학생 먼저 확인. 오늘은 사이트 해설·자율 풀이가 중심 — 이 덱은 질문이 나올 때 해당 장만 띄우기(T 키 목차). 해설 때마다 "가공 데이터 저장"을 했는지 확인할 것.</aside>
@@ -46,12 +46,12 @@
   <h2>오늘은 <em>해설 반복</em> → <em>스스로 풀기</em></h2>
   <table class="t">
     <tr><th style="width:110px">차시</th><th>주제</th><th>방식</th></tr>
-    <tr><td>1</td><td>빠른 해설: 실전 모의고사 3회 · 4회</td><td>회차당 20~30분 · 달라진 것만</td></tr>
-    <tr><td>2</td><td>빠른 해설: 5회 · B-1회</td><td>회차당 20~30분 · 달라진 것만</td></tr>
-    <tr><td>3</td><td>자율 풀이</td><td>끝나면 제출 → 다음 회차</td></tr>
-    <tr><td>4</td><td>자율 풀이 + 오답 확인</td><td>틀린 문항은 해설 모드로</td></tr>
-    <tr><td>5</td><td>자율 풀이 계속</td><td>자기 속도로</td></tr>
-    <tr><td>6</td><td>60분 실전 1회</td><td>타이머 끝까지</td></tr>
+    <tr><td>1</td><td>실전 모의고사 2회(회귀) 따라 하기 해설</td><td>사이트 해설 모드 · 분류와 달라진 점</td></tr>
+    <tr><td>2</td><td>빠른 해설: 3회 · 4회</td><td>회차당 20~30분 · 달라진 것만</td></tr>
+    <tr><td>3</td><td>빠른 해설: 5회 · B-1회</td><td>회차당 20~30분 · 달라진 것만</td></tr>
+    <tr><td>4</td><td>자율 풀이</td><td>끝나면 제출 → 다음 회차</td></tr>
+    <tr><td>5</td><td>60분 실전 1회</td><td>타이머 끝까지</td></tr>
+    <tr><td>6</td><td>자율 풀이 + 오답 확인</td><td>틀린 문항은 해설 모드로</td></tr>
   </table>
   <div class="callout mt"><span class="ci">🗂️</span><div><span class="lbl">이 덱은</span>헷갈릴 때 띄우는 장 모음 — <b>PART 1·3</b> 전처리·학습·평가지표 개념 · <b>PART 2·4</b> AIDU 화면 · <b>PART 5·6</b> 2회 데이터 보충 연습</div></div>
 </section>
@@ -672,7 +672,7 @@
     <li>결측치 3개를 채우고 저장한다</li>
   </ul>
   <div class="big-n">05</div>
-  <aside class="note">보충 PART — 2회는 1일차 오후에 해설했으므로 시간이 남거나 회귀형 연습이 더 필요할 때만. 실전 모의고사 2회 데이터(energy_usage.csv)로, 2회 본 문항과는 다른 연습 문제를 시험 형식(문제 1~11)으로 진행. 학생이 먼저 풀고 → 화면으로 함께 확인. 값이 사람마다 다르면 '데이터 범위 전체'부터 의심.</aside>
+  <aside class="note">보충 PART — 2회는 오늘 1차시에 사이트 해설 모드로 다뤘으므로 시간이 남거나 회귀형 연습이 더 필요할 때만. 실전 모의고사 2회 데이터(energy_usage.csv)로, 2회 본 문항과는 다른 연습 문제를 시험 형식(문제 1~11)으로 진행. 학생이 먼저 풀고 → 화면으로 함께 확인. 값이 사람마다 다르면 '데이터 범위 전체'부터 의심.</aside>
 </section>
 
 <section class="slide" data-title="과제: 전력 사용량 예측">
@@ -863,10 +863,10 @@
 
 <section class="slide cover" data-title="내일 예고">
   <div class="eyebrow">NEXT · DAY 3 · 12/17(목) · 시험 날</div>
-  <h1>내일은 <em>실전</em>,<br>11:30에 시험을 봅니다</h1>
-  <p class="sub">안 푼 회차 자율 풀이 → 틀린 문항 복습 → 함정 TOP 8 · 체크리스트 → AICE BASIC 시험</p>
+  <h1>내일은 <em>실전</em>,<br>6교시에 시험을 봅니다</h1>
+  <p class="sub">15문항 지도 → 자율 풀이 · 60분 실전 → 함정 TOP 8 · 체크리스트 → AICE BASIC 시험</p>
   <div class="meta">
-    <span>⏰ 08:50 시작 · 시험 11:30~12:30</span>
+    <span>⏰ 08:50 시작 · 시험 14:30~15:30</span>
     <span>🔑 시험 로그인 정보 · 신분 확인</span>
     <span>📷 웹캠 감독 시험</span>
   </div>
@@ -874,6 +874,6 @@
 </section>
 
 </div>
-<script src="deck.js?v=20261212d"></script>
+<script src="deck.js?v=20261212e"></script>
 </body>
 </html>
