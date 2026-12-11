@@ -35,7 +35,7 @@
   <div class="meta">
     <span>📅 12월 16일(수) · 1~6차시</span>
     <span>📖 교재 5~6강 (p.77~119)</span>
-    <span>💻 타이타닉 → 보스턴 주택가격</span>
+    <span>💻 1회 번아웃 데이터 → 보스턴 주택가격</span>
   </div>
   <div class="deco">D2</div>
   <aside class="note">어제 로그인 실패했던 학생 먼저 확인. 오늘은 실습 비중이 가장 큰 날 — 차시 끝마다 "가공 데이터 저장"을 했는지 확인할 것.</aside>
@@ -47,9 +47,9 @@
   <table class="t">
     <tr><th style="width:110px">차시</th><th>주제</th><th>핵심 키워드</th></tr>
     <tr><td>1</td><td>복습 + 데이터 전처리 개념</td><td>결측치 · 이상치 · 스케일링 · 인코딩</td></tr>
-    <tr><td>2</td><td>타이타닉 전처리 실습</td><td>_IM · _SS · 가공 데이터 저장</td></tr>
+    <tr><td>2</td><td>1회 데이터 전처리 실습</td><td>_IM · 원본 삭제 · 가공 데이터 저장</td></tr>
     <tr><td>3</td><td>모델 학습 이론</td><td>데이터 분할, 과적합, 하이퍼파라미터, 평가지표</td></tr>
-    <tr><td>4</td><td>타이타닉 모델 학습 실습</td><td>머신러닝 비교 · 혼동행렬 · 딥러닝 · 시뮬레이션</td></tr>
+    <tr><td>4</td><td>1회 데이터 모델 학습 실습</td><td>머신러닝 비교 · 혼동행렬 · 딥러닝 · 시뮬레이션</td></tr>
     <tr><td>5</td><td>주택가격 예측 ① 탐색·가공</td><td>회귀 문제, 기초통계, 결측치 중앙값</td></tr>
     <tr><td>6</td><td>주택가격 예측 ② 딥러닝·고도화</td><td>MSE, 변수 영향도, 하이퍼파라미터 조정</td></tr>
   </table>
@@ -60,11 +60,11 @@
   <h2>어제 배운 것, <em>기억나나요?</em> <span class="hint-click">클릭하면 정답</span></h2>
   <div class="qlist">
     <div class="flip"><span class="qn">1</span><span class="q">"집값을 예측한다"는 분류? 회귀?</span><span class="a"><span class="tag num">회귀</span></span></div>
-    <div class="flip"><span class="qn">2</span><span class="q">생존 여부 <code>Survived (0/1)</code>의 변수 유형은?</span><span class="a"><span class="tag cat">범주형</span></span></div>
+    <div class="flip"><span class="qn">2</span><span class="q">번아웃 위험 <code>burnout_risk (0/1)</code>의 변수 유형은?</span><span class="a"><span class="tag cat">범주형</span></span></div>
     <div class="flip"><span class="qn">3</span><span class="q">이상치가 있을 때 더 믿을 만한 대표값은?</span><span class="a"><b class="c-teal">중앙값</b></span></div>
     <div class="flip"><span class="qn">4</span><span class="q">IQR을 구하는 공식은?</span><span class="a"><b class="mono c-teal">Q3 − Q1</b></span></div>
     <div class="flip"><span class="qn">5</span><span class="q">"가장 큰 양의 상관관계"를 찾는 차트는?</span><span class="a"><b class="c-teal">히트맵</b></span></div>
-    <div class="flip"><span class="qn">6</span><span class="q">타이타닉에서 결측치가 있던 컬럼 3개는?</span><span class="a" style="min-width:250px"><b>Age · Cabin · Embarked</b></span></div>
+    <div class="flip"><span class="qn">6</span><span class="q">1회 데이터에서 결측치가 있던 컬럼 3개는?</span><span class="a" style="min-width:300px"><b>income · stress_level · diet_type</b></span></div>
   </div>
 </section>
 
@@ -101,8 +101,8 @@
   <table class="t">
     <tr><th style="width:230px">상황</th><th>처리 방법</th><th>AIDU 선택지</th></tr>
     <tr><td><span class="tag num">수치형</span></td><td>평균 또는 중앙값으로 채우기 (이상치 많으면 중앙값)</td><td><code>mean</code> · <code>median</code></td></tr>
-    <tr><td><span class="tag cat">범주형</span></td><td>가장 많이 나온 값(최빈값)으로 채우기</td><td><code>most_freq</code></td></tr>
-    <tr><td>빈칸이 너무 많음</td><td>컬럼 자체를 삭제 (예: Cabin 687/891 비어 있음)</td><td>컬럼 삭제</td></tr>
+    <tr><td><span class="tag cat">범주형</span></td><td>가장 많이 나온 값(최빈값)으로 채우기</td><td><code>most_frequent</code></td></tr>
+    <tr><td>빈칸이 너무 많음</td><td>컬럼 자체를 삭제 (예: 10명 중 8명이 비어 있는 컬럼)</td><td>컬럼 삭제</td></tr>
   </table>
   <div class="grid2 mt">
     <div class="card soft"><h3>🤔 왜 그냥 두면 안 될까?</h3><p>대부분의 모델은 빈칸을 계산하지 못하고, 학습이 한쪽으로 치우칠 수 있어요.</p></div>
@@ -138,18 +138,18 @@
   <div class="kicker">Scaling</div>
   <h2>스케일링 — <em>숫자 크기</em>를 공평하게</h2>
   <div class="card soft mb">
-    <p style="color:var(--ink);margin:0">타이타닉 <b>Age</b>는 0~80, <b>Fare</b>는 0~512, <b>SibSp</b>는 0~8 → 범위가 제각각이면 큰 숫자가 더 중요해 보이는 착시!</p>
+    <p style="color:var(--ink);margin:0">1회 데이터 <b>age</b>는 22~60, <b>income</b>은 22,499~107,645, <b>stress_level</b>은 0~10 → 범위가 제각각이면 큰 숫자가 더 중요해 보이는 착시!</p>
   </div>
   <div class="grid2">
     <div class="card top-teal">
       <h3>Min-Max Scaler</h3>
       <p>모든 값을 <b>0 ~ 1</b> 사이로</p>
-      <p class="mono" style="color:var(--ink)">0, 40, 80 → 0, 0.5, 1</p>
+      <p class="mono" style="color:var(--ink)">22, 41, 60세 → 0, 0.5, 1</p>
     </div>
     <div class="card top-amber">
       <h3>Standard Scaler ★</h3>
       <p><b>평균 0, 표준편차 1</b>로 바꿈</p>
-      <p class="mono" style="color:var(--ink)">35세 → 0.3652 &nbsp; $300 → 5.3920</p>
+      <p class="mono" style="color:var(--ink)">35세 → −0.56 &nbsp; 60세 → 1.66</p>
     </div>
   </div>
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>모의고사 지문엔 대부분 "<b>별도의 스케일링 처리 불필요</b>"라고 적혀 있어요. 지시가 없으면 하지 않습니다.</div></div>
@@ -161,20 +161,20 @@
   <div class="grid2">
     <div class="card">
       <h3>🏷️ 레이블 인코딩</h3>
-      <p>범주마다 번호표: S=0, C=1, Q=2</p>
-      <p class="tiny">단점: 번호의 크기에 의미가 생겨버림 (Q가 S보다 2배?)</p>
+      <p>범주마다 번호표: urban=0, suburban=1, rural=2</p>
+      <p class="tiny">단점: 번호의 크기에 의미가 생겨버림 (rural이 suburban의 2배?)</p>
     </div>
     <div class="card top-teal">
       <h3>☑️ 원-핫 인코딩 ★</h3>
       <p>범주마다 칸을 만들어 해당 칸만 1</p>
-      <p class="mono" style="color:var(--ink)">S → [1,0,0] · C → [0,1,0] · Q → [0,0,1]</p>
+      <p class="mono" style="color:var(--ink)">urban → [1,0,0] · suburban → [0,1,0] · rural → [0,0,1]</p>
     </div>
   </div>
   <div class="card soft mt">
     <div class="encode">
-      <table class="t compact center"><tr><th>Embarked</th></tr><tr><td>S</td></tr><tr><td>C</td></tr><tr><td>Q</td></tr></table>
+      <table class="t compact center"><tr><th>city_type</th></tr><tr><td>urban</td></tr><tr><td>suburban</td></tr><tr><td>rural</td></tr></table>
       <div class="arr">➜</div>
-      <table class="t compact center"><tr><th>_S</th><th>_C</th><th>_Q</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table>
+      <table class="t compact center"><tr><th>_urban</th><th>_suburban</th><th>_rural</th></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td></tr></table>
     </div>
   </div>
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">AIDU 용어</span>딥러닝 설정의 <b>데이터 인코더 = <code>sparse</code></b>가 원-핫 인코딩입니다. 지문 "범주형 변수는 sparse로" 단골!</div></div>
@@ -184,27 +184,27 @@
   <div class="kicker">AIDU rule</div>
   <h2>AIDU 가공의 <em>철칙</em> — 사본 → 삭제 → 저장</h2>
   <div class="flow">
-    <div><span class="n">1</span><b>컬럼 선택</b><span class="s">처리할 컬럼<br>(예: Age)</span></div>
-    <div><span class="n">2</span><b>방법 선택</b><span class="s">mean / median<br>most_freq / Scaler</span></div>
-    <div><span class="n">3</span><b>보기 → 적용</b><span class="s">새 사본 컬럼 생성<br><code>Age_IM</code></span></div>
-    <div><span class="n">4</span><b>원본 삭제</b><span class="s">기존 Age는<br>휴지통으로</span></div>
+    <div><span class="n">1</span><b>컬럼 선택</b><span class="s">처리할 컬럼<br>(예: income)</span></div>
+    <div><span class="n">2</span><b>방법 선택</b><span class="s">mean / median<br>most_frequent</span></div>
+    <div><span class="n">3</span><b>보기 → 적용</b><span class="s">새 사본 컬럼 생성<br><code>income_IM</code></span></div>
+    <div><span class="n">4</span><b>원본 삭제</b><span class="s">기존 income은<br>삭제</span></div>
     <div class="on"><span class="n">5</span><b>가공 데이터 저장</b><span class="s">새 파일로 저장<br><code>_processed</code></span></div>
   </div>
   <table class="t compact mt-l">
     <tr><th>꼬리표</th><th>뜻</th><th>예</th></tr>
-    <tr><td><code>_IM</code></td><td>결측치를 채운 사본 (Imputation)</td><td>Age → <b>Age_IM</b></td></tr>
-    <tr><td><code>_SS</code></td><td>Standard Scaler를 적용한 사본</td><td>Fare → <b>Fare_SS</b></td></tr>
+    <tr><td><code>_IM</code></td><td>결측치를 채운 사본 (Imputation)</td><td>income → <b>income_IM</b></td></tr>
+    <tr><td><code>_SS</code></td><td>Standard Scaler를 적용한 사본</td><td>age → <b>age_SS</b></td></tr>
   </table>
   <div class="callout warn mt"><span class="ci">⚠️</span><div><span class="lbl">가장 흔한 실수</span><b>가공 데이터 저장</b>을 안 누르면 다음 문제(모델 학습)가 줄줄이 틀립니다.</div></div>
 </section>
 
 <!-- ===================== 2차시 ===================== -->
-<section class="slide chapter" data-chapter="2차시 · 타이타닉 전처리" data-title="2차시 시작">
+<section class="slide chapter" data-chapter="2차시 · 1회 데이터 전처리" data-title="2차시 시작">
   <div class="pnum">PERIOD 2</div>
-  <h2>타이타닉 전처리 실습</h2>
+  <h2>1회 데이터 전처리 실습</h2>
   <ul class="goals">
-    <li>Age·Embarked 결측치를 채운다</li>
-    <li>Cabin을 삭제하고 Age·Fare를 스케일링한다</li>
+    <li>income·stress_level·diet_type 결측치를 채운다</li>
+    <li>사본(_IM)을 만든 뒤 원본 컬럼을 삭제한다</li>
     <li>가공 데이터를 저장하고 결과를 점검한다</li>
   </ul>
   <div class="big-n">02</div>
@@ -216,13 +216,12 @@
   <h2>오늘의 <em>가공 계획표</em></h2>
   <table class="t">
     <tr><th>컬럼</th><th>문제</th><th>처리</th><th>결과 컬럼</th></tr>
-    <tr><td>Age</td><td>결측 177개 <span class="tag num">수치</span></td><td>평균(<code>mean</code>)으로 채움</td><td><code>Age_IM</code></td></tr>
-    <tr><td>Cabin</td><td>결측 687개 (77%)</td><td>컬럼 <b>삭제</b></td><td>—</td></tr>
-    <tr><td>Embarked</td><td>결측 2개 <span class="tag cat">범주</span></td><td>최빈값(<code>most_freq</code>)으로 채움</td><td><code>Embarked_IM</code></td></tr>
-    <tr><td>Age_IM</td><td>범위 0~80</td><td>Standard Scaler</td><td><code>Age_IM_SS</code></td></tr>
-    <tr><td>Fare</td><td>범위 0~512</td><td>Standard Scaler</td><td><code>Fare_SS</code></td></tr>
+    <tr><td>income</td><td>결측 120개 <span class="tag num">수치</span></td><td>평균(<code>mean</code>)으로 채움</td><td><code>income_IM</code></td></tr>
+    <tr><td>stress_level</td><td>결측 150개 <span class="tag num">수치</span></td><td>평균(<code>mean</code>)으로 채움</td><td><code>stress_level_IM</code></td></tr>
+    <tr><td>diet_type</td><td>결측 180개 <span class="tag cat">범주</span></td><td>최빈값(<code>most_frequent</code>)으로 채움</td><td><code>diet_type_IM</code></td></tr>
+    <tr><td>나머지 11개</td><td>결측 없음</td><td>그대로 둠 <span class="tiny">(스케일링 지시 없음)</span></td><td>—</td></tr>
   </table>
-  <div class="callout mt"><span class="ci">🧭</span><div>원본 컬럼(Age, Embarked, Age_IM, Fare)은 사본을 만든 뒤 <b>바로 삭제</b>. 저장은 <b>맨 마지막에 한 번</b>.</div></div>
+  <div class="callout mt"><span class="ci">🧭</span><div>원본 컬럼(income, stress_level, diet_type)은 사본을 만든 뒤 <b>바로 삭제</b>. 저장은 <b>맨 마지막에 한 번</b>.</div></div>
 </section>
 
 <section class="slide" data-title="실습: 결측치 처리">
@@ -231,16 +230,16 @@
   <div class="grid2">
     <div class="practice">
       <ol class="clicks">
-        <li><span class="m">데이터 가공</span> → 컬럼 <b>Age</b> 선택</li>
-        <li>결측치 처리 → <code>mean</code> → <span class="m">보기</span> → <span class="m">적용</span></li>
-        <li><code>Age_IM</code> 생성 확인 → 원본 <b>Age 삭제</b></li>
-        <li><b>Cabin</b> 컬럼 삭제</li>
-        <li><b>Embarked</b> → <code>most_freq</code> → 보기 → 적용 → 원본 삭제</li>
+        <li><span class="m">데이터 가공</span> → 컬럼 <b>income</b> 선택</li>
+        <li>결측값 대체 strategy <code>mean</code> → <span class="m">보기</span> → <span class="m">적용</span></li>
+        <li><code>income_IM</code> 생성 확인 → 원본 <b>income 삭제</b></li>
+        <li><b>stress_level</b>도 같은 방법 (<code>mean</code>) → 원본 삭제</li>
+        <li><b>diet_type</b> → <code>most_frequent</code> → 보기 → 적용 → 원본 삭제</li>
       </ol>
     </div>
     <div class="vcenter">
-      <div class="card top-amber mb"><h3>✅ 체크</h3><p><code>Age_IM</code>, <code>Embarked_IM</code>의 Missing이 <b>0</b>인가요?</p></div>
-      <div class="card soft"><h3>💾 아직 저장 X</h3><p>스케일링까지 끝낸 뒤 한 번에 저장합니다.</p></div>
+      <div class="card top-amber mb"><h3>✅ 체크</h3><p><code>_IM</code> 컬럼 3개의 Missing이 <b>0</b>인가요?</p></div>
+      <div class="card soft"><h3>💾 아직 저장 X</h3><p>원본 3개를 모두 지운 뒤 한 번에 저장합니다.</p></div>
     </div>
   </div>
 </section>
@@ -259,29 +258,28 @@
         <li>가공을 모두 마친 뒤 <span class="m">가공데이터 저장</span> → <code>_processed</code> 파일</li>
       </ol>
       <div class="callout warn"><span class="ci">⚠️</span><div><b>적용</b>을 안 누르면 반영되지 않고, <b>저장</b>을 안 누르면 학습 화면에 파일이 없습니다.</div></div>
-      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+      <p class="shot-cap">실전 모의고사 1회 화면 — 지금 보는 번아웃 데이터 그대로</p>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="실습: 스케일링 + 저장">
+<section class="slide" data-title="실습: 점검 + 저장">
   <div class="kicker">Hands-on</div>
-  <h2>실습 ② — <em>스케일링</em> 후 저장</h2>
+  <h2>실습 ② — <em>점검</em> 후 저장</h2>
   <div class="grid2">
     <div class="practice">
       <ol class="clicks">
-        <li>컬럼 <b>Age_IM</b> 선택 → <code>Standard Scaler</code></li>
-        <li>보기 → 적용 → <code>Age_IM_SS</code> 확인 → Age_IM 삭제</li>
-        <li>컬럼 <b>Fare</b> → <code>Standard Scaler</code> → <code>Fare_SS</code> → Fare 삭제</li>
-        <li><span class="m">가공 데이터 저장</span> 클릭</li>
-        <li><code>…_processed</code> 파일이 생겼는지 확인</li>
+        <li>컬럼 목록에 원본 <b>income · stress_level · diet_type</b>이 남아 있지 않은지 확인</li>
+        <li><code>_IM</code> 컬럼 3개가 있는지 확인</li>
+        <li><span class="m">가공데이터 저장</span> 클릭</li>
+        <li><code>work_life_wellbeing_processed.csv</code> 파일이 생겼는지 확인</li>
       </ol>
     </div>
     <div class="vcenter">
-      <div class="card mb"><h3>📏 왜 Age와 Fare만?</h3><p>SibSp·Parch(0~8)와 달리 범위가 매우 커서 범위를 비슷하게 맞춰 줍니다.</p></div>
+      <div class="card mb"><h3>📏 스케일링은?</h3><p>1회 지문엔 스케일링 지시가 없습니다. <b>지시가 없으면 하지 않습니다.</b></p></div>
       <div class="qlist">
-        <div class="flip"><span class="q">최종 컬럼에 Cabin이 있나요?</span><span class="a"><b class="c-coral">없음</b></span></div>
-        <div class="flip"><span class="q">Age 관련 컬럼 이름은?</span><span class="a"><b class="mono">Age_IM_SS</b></span></div>
+        <div class="flip"><span class="q">저장한 파일의 전체 컬럼 수는?</span><span class="a"><b class="mono c-teal">14</b></span></div>
+        <div class="flip"><span class="q">stress_level 관련 컬럼 이름은?</span><span class="a"><b class="mono">stress_level_IM</b></span></div>
       </div>
     </div>
   </div>
@@ -411,17 +409,17 @@
   <div class="grid2">
     <div class="vcenter">
       <table class="cm">
-        <tr><th></th><th>예측: 사망 0</th><th>예측: 생존 1</th></tr>
-        <tr><th>실제: 사망 0</th><td class="ok">145<small>맞힘</small></td><td class="no">25<small>틀림</small></td></tr>
-        <tr><th>실제: 생존 1</th><td class="no">27<small>틀림</small></td><td class="ok">71<small>맞힘</small></td></tr>
+        <tr><th></th><th>예측: 정상 0</th><th>예측: 위험 1</th></tr>
+        <tr><th>실제: 정상 0</th><td class="ok">410<small>맞힘</small></td><td class="no">33<small>틀림</small></td></tr>
+        <tr><th>실제: 위험 1</th><td class="no">45<small>틀림</small></td><td class="ok">112<small>맞힘</small></td></tr>
       </table>
-      <p class="tiny mt">타이타닉 머신러닝 결과 예시 (테스트 268명)</p>
+      <p class="tiny mt">번아웃 예측 결과 예시 (계산 연습용 숫자 · 테스트 600명)</p>
     </div>
     <div class="vcenter">
       <div class="card mb"><p style="color:var(--ink);margin:0"><b>대각선</b> = 맞힌 개수 · <b>대각선 밖</b> = 틀린 개수</p></div>
       <div class="qlist">
-        <div class="flip"><span class="q">맞힌 사람 수는?</span><span class="a"><b class="mono c-teal">145+71 = 216</b></span></div>
-        <div class="flip"><span class="q">정확도(Accuracy)는?</span><span class="a"><b class="mono c-teal">216/268 ≈ 0.806</b></span></div>
+        <div class="flip"><span class="q">맞힌 사람 수는?</span><span class="a"><b class="mono c-teal">410+112 = 522</b></span></div>
+        <div class="flip"><span class="q">정확도(Accuracy)는?</span><span class="a"><b class="mono c-teal">522/600 = 0.870</b></span></div>
       </div>
       <p class="hint-click mt">클릭하면 정답</p>
     </div>
@@ -430,13 +428,13 @@
 
 <section class="slide" data-title="분류 평가지표 4가지">
   <div class="kicker">Classification metrics</div>
-  <h2>분류 지표 4가지 — <em>생존(1)</em> 기준으로</h2>
+  <h2>분류 지표 4가지 — <em>위험(1)</em> 기준으로</h2>
   <table class="t">
     <tr><th style="width:220px">지표</th><th>질문</th><th>계산 (앞 장 예시)</th></tr>
-    <tr><td>Accuracy 정확도</td><td>전체 중 맞힌 비율은?</td><td class="mono">216/268 = 0.806</td></tr>
-    <tr><td>Precision 정밀도</td><td>"생존"이라 예측한 것 중 진짜 생존은?</td><td class="mono">71/(71+25) = 0.740</td></tr>
-    <tr><td>Recall 재현율</td><td>실제 생존자 중 몇 명을 찾아냈나?</td><td class="mono">71/(71+27) = 0.724</td></tr>
-    <tr><td>F1 Score</td><td>정밀도와 재현율의 조화평균</td><td class="mono">0.732</td></tr>
+    <tr><td>Accuracy 정확도</td><td>전체 중 맞힌 비율은?</td><td class="mono">522/600 = 0.870</td></tr>
+    <tr><td>Precision 정밀도</td><td>"위험"이라 예측한 것 중 진짜 위험은?</td><td class="mono">112/(112+33) = 0.772</td></tr>
+    <tr><td>Recall 재현율</td><td>실제 위험군 중 몇 명을 찾아냈나?</td><td class="mono">112/(112+45) = 0.713</td></tr>
+    <tr><td>F1 Score</td><td>정밀도와 재현율의 조화평균</td><td class="mono">0.742</td></tr>
   </table>
   <div class="grid2 mt">
     <div class="card soft"><h3>📧 스팸 필터 → 정밀도</h3><p>정상 메일을 스팸으로 잘못 버리면 큰일</p></div>
@@ -469,16 +467,16 @@
 </section>
 
 <!-- ===================== 4차시 ===================== -->
-<section class="slide chapter" data-chapter="4차시 · 타이타닉 모델 학습" data-title="4차시 시작">
+<section class="slide chapter" data-chapter="4차시 · 1회 데이터 모델 학습" data-title="4차시 시작">
   <div class="pnum">PERIOD 4</div>
-  <h2>타이타닉, AI에게 맡겨 보기</h2>
+  <h2>번아웃 위험, AI에게 맡겨 보기</h2>
   <ul class="goals">
     <li>머신러닝 여러 모델을 학습하고 비교한다</li>
     <li>딥러닝 설정(인코더·Epochs)을 직접 한다</li>
     <li>변수 영향도와 시뮬레이션으로 결과를 해석한다</li>
   </ul>
   <div class="big-n">04</div>
-  <aside class="note">Output Survived를 category로 바꾸지 않으면 회귀로 학습됨 — 가장 많이 나오는 실수. 딥러닝 학습 후 [모델 저장] 꼭.</aside>
+  <aside class="note">Output burnout_risk를 category로 바꾸지 않으면 회귀로 학습됨 — 가장 많이 나오는 실수. 딥러닝 학습 후 [모델 저장] 꼭.</aside>
 </section>
 
 <section class="slide" data-title="실습: 머신러닝 학습 설정">
@@ -489,15 +487,15 @@
       <ol class="clicks">
         <li><span class="m">AI 모델 학습</span> → <span class="m">머신러닝 학습</span></li>
         <li>작업 데이터: <b>_processed</b> 파일 (전처리 끝난 것!)</li>
-        <li>Output: <b>Survived</b> → 데이터 유형 <code>category</code></li>
-        <li>제외: PassengerId · Name · Ticket</li>
-        <li>범주형: Pclass · Sex · Embarked_IM<br>수치형: SibSp · Parch · Age_IM_SS · Fare_SS</li>
+        <li>Output: <b>burnout_risk</b> → 데이터 유형 <code>category</code></li>
+        <li>Input: 나머지 13개 (<code>_IM</code> 3개 포함)</li>
+        <li>범주형: city_type · diet_type_IM · education_level<br>수치형: 그 밖의 10개</li>
         <li>모델 여러 개 선택 → <span class="m">학습 시작</span></li>
       </ol>
     </div>
     <div class="vcenter">
       <div class="callout warn mb"><span class="ci">⚠️</span><div>Output을 <code>category</code>로 바꿔야 <b>분류(Classifier)</b>로 학습됩니다. 숫자 0/1이라 그냥 두면 회귀로 착각!</div></div>
-      <div class="callout"><span class="ci">🎫</span><div>Pclass도 숫자로 인식되지만 실제론 <b>범주형</b>으로 바꿔 주기</div></div>
+      <div class="callout"><span class="ci">🗑️</span><div>원본 <code>income</code>·<code>stress_level</code>·<code>diet_type</code>이 남아 있으면 <b>제외</b>로 빼기</div></div>
     </div>
   </div>
 </section>
@@ -518,7 +516,7 @@
       </ol>
       <img src="img/aidu-6-mlres.webp" alt="머신러닝 학습 결과표. Accuracy 열, 가장 높은 모델 행, 모델 저장 버튼에 1~3번 표시">
       <p class="small" style="margin:0">결과표: ① 지문의 <b>기준 지표 열</b> → ② 가장 높은 모델 → ③ <span class="m">모델 저장</span></p>
-      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+      <p class="shot-cap">실전 모의고사 1회 화면 — 지금 보는 번아웃 데이터 그대로</p>
     </div>
   </div>
 </section>
@@ -543,7 +541,7 @@
   <div class="practice exam mt">
     <ol class="clicks">
       <li>내 결과에서 <b>Accuracy가 가장 높은 모델</b>은? 짝꿍과 비교해 보기</li>
-      <li>그 모델의 혼동행렬에서 <b>맞힌 생존자 수</b>를 읽어 보기</li>
+      <li>그 모델의 혼동행렬에서 <b>맞힌 위험군 수</b>를 읽어 보기</li>
     </ol>
   </div>
 </section>
@@ -556,8 +554,8 @@
       <ol class="clicks">
         <li><span class="m">AI 모델 학습</span> → <span class="m">딥러닝 학습</span></li>
         <li>작업 데이터 · Output · 제외 컬럼은 머신러닝과 동일</li>
-        <li>범주형(Pclass · Sex · Embarked_IM) → 데이터 인코더 <code>sparse</code></li>
-        <li>학습 Parameter: <b>Epochs 100</b></li>
+        <li>범주형(city_type · diet_type_IM · education_level) → 데이터 인코더 <code>sparse</code></li>
+        <li>FC 레이어·Epochs·Batch Size: <b>지문 값 그대로</b></li>
         <li><span class="m">학습 시작</span> → 끝나면 오른쪽 위 <span class="m">모델 저장</span></li>
       </ol>
     </div>
@@ -614,17 +612,17 @@
     <div class="card top-teal">
       <h3>📊 변수 영향도</h3>
       <p>예측에 영향을 많이 준 <b>상위 5개 변수</b>를 보여줌</p>
-      <p>타이타닉: 생존(1) 예측엔 <b>Sex</b>가 가장 강력</p>
+      <p>1회: 번아웃 위험(1) 예측에 영향이 큰 순서대로 표시</p>
       <p class="tiny">시험: "영향을 많이 준 변수 5개에 해당하지 <b>않는</b> 것은?"</p>
     </div>
     <div class="card top-amber">
       <h3>🔮 시뮬레이션</h3>
       <p>가상의 한 사람 값을 넣고 예측 결과 확인</p>
-      <p>예: 여성, 1등석, 35세 → <b>생존?</b></p>
+      <p>예: 스트레스 2점, 수면 8시간, 주 40시간 근무 → <b>위험?</b></p>
       <p class="tiny">시험: "다음 조건의 직원/건물을 예측하시오"</p>
     </div>
   </div>
-  <div class="callout warn mt"><span class="ci">⚠️</span><div>스케일링한 컬럼은 <b>변환된 값</b>으로 입력해야 합니다 (35세 → 0.3652). 시험은 대부분 스케일링을 안 하므로 <b>지문 값을 그대로</b> 입력하면 됩니다.</div></div>
+  <div class="callout warn mt"><span class="ci">⚠️</span><div>스케일링한 컬럼은 <b>변환된 값</b>으로 입력해야 합니다 (35세 → −0.56). 시험은 대부분 스케일링을 안 하므로 <b>지문 값을 그대로</b> 입력하면 됩니다.</div></div>
 </section>
 
 <section class="slide shot" data-title="AIDU 화면: 변수 영향도">
@@ -641,7 +639,7 @@
         <li>영향도 결과표 <b>위에서 5개</b> 확인</li>
       </ol>
       <div class="callout exam"><span class="ci">📝</span><div>"상위 5개에 <b>해당하지 않는</b> 변수는?" — 보기 중 표 위 5줄에 없는 것.</div></div>
-      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+      <p class="shot-cap">실전 모의고사 1회 화면 — 지금 보는 번아웃 데이터 그대로</p>
     </div>
   </div>
 </section>
@@ -659,7 +657,7 @@
         <li><code>…_predictions</code> 값이 예측 결과 (1 = 위험)</li>
       </ol>
       <div class="callout warn"><span class="ci">⚠️</span><div>입력칸이 길어 <b>스크롤</b>해야 나머지 컬럼이 보입니다. 빠뜨리지 않기!</div></div>
-      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+      <p class="shot-cap">실전 모의고사 1회 화면 — 지금 보는 번아웃 데이터 그대로</p>
     </div>
   </div>
 </section>
@@ -836,12 +834,12 @@
   <div class="kicker">Compare</div>
   <h2>오늘 두 실습, <em>무엇이 달랐나?</em></h2>
   <table class="t">
-    <tr><th style="width:220px">구분</th><th>🚢 타이타닉</th><th>🏠 주택가격</th></tr>
+    <tr><th style="width:220px">구분</th><th>😮‍💨 1회 번아웃</th><th>🏠 주택가격</th></tr>
     <tr><td>문제 유형</td><td><span class="tag cat">분류</span></td><td><span class="tag num">회귀</span></td></tr>
-    <tr><td>종속변수</td><td>Survived (0/1)</td><td>medv (가격)</td></tr>
+    <tr><td>종속변수</td><td>burnout_risk (0/1)</td><td>medv (가격)</td></tr>
     <tr><td>Output 데이터 유형</td><td>category (범주형)</td><td>numeric (수치형)</td></tr>
     <tr><td>평가 지표</td><td>Accuracy · Precision · Recall · F1 ↑</td><td>MAE · MSE · RMSE ↓ / R² ↑</td></tr>
-    <tr><td>결측치 처리</td><td>Age 평균, Embarked 최빈값</td><td>rm 중앙값</td></tr>
+    <tr><td>결측치 처리</td><td>income·stress_level 평균, diet_type 최빈값</td><td>rm 중앙값</td></tr>
     <tr><td>공통</td><td colspan="2">범주형 인코더 sparse · 원본 삭제 · 가공 데이터 저장 · 모델 저장</td></tr>
   </table>
 </section>

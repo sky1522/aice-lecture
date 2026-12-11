@@ -36,7 +36,7 @@
 <section class="slide cover" data-title="표지">
   <div class="eyebrow">AICE BASIC · 3일 완성 · DAY 1</div>
   <h1>AI는 <em>데이터</em>로 배운다</h1>
-  <p class="sub">AI 개념 잡기부터 AIDU 첫 실행, 타이타닉 데이터 탐색까지</p>
+  <p class="sub">AI 개념 잡기부터 AIDU 첫 실행, 실전 모의고사 1회 데이터 탐색까지</p>
   <div class="meta">
     <span>📅 12월 15일(화) · 1~7차시</span>
     <span>🏫 경북기계금속고 1학년</span>
@@ -53,7 +53,7 @@
     <div class="card top-teal">
       <div class="kicker">DAY 1 · 12/15(화)</div>
       <h3>7차시 — 개념 + 첫 실습</h3>
-      <p>AI·머신러닝 개념<br>분류 vs 회귀<br>데이터·변수 유형<br>AIDU 접속 · 타이타닉 EDA</p>
+      <p>AI·머신러닝 개념<br>분류 vs 회귀<br>데이터·변수 유형<br>AIDU 접속 · 1회 데이터 EDA</p>
     </div>
     <div class="card top-teal">
       <div class="kicker">DAY 2 · 12/16(수)</div>
@@ -78,9 +78,9 @@
     <tr><td>2</td><td>머신러닝과 딥러닝</td><td>학습 방법 3가지, 인공신경망</td></tr>
     <tr><td>3</td><td>분류 vs 회귀 + AI 프로세스</td><td>★ 시험 1번 문항</td></tr>
     <tr><td>4</td><td>데이터 이해</td><td>변수 유형 4가지, 기술통계</td></tr>
-    <tr><td>5</td><td>AIDU 시작하기</td><td>접속, 메뉴 지도, 타이타닉 데이터</td></tr>
+    <tr><td>5</td><td>AIDU 시작하기</td><td>접속, 메뉴 지도, 1회 번아웃 데이터</td></tr>
     <tr><td>6</td><td>EDA ① 숫자와 그림으로 보기</td><td>기초정보분석, 박스차트·히트맵</td></tr>
-    <tr><td>7</td><td>EDA ② 생존 패턴 찾기 + 정리</td><td>분포차트, 마무리 퀴즈</td></tr>
+    <tr><td>7</td><td>EDA ② 번아웃 패턴 찾기 + 정리</td><td>분포차트, 마무리 퀴즈</td></tr>
   </table>
 </section>
 
@@ -474,25 +474,26 @@
   <div class="kicker">Rows &amp; Columns</div>
   <h2>데이터는 <em>표</em>입니다</h2>
   <table class="t center" style="font-size:21px">
-    <tr><th>PassengerId</th><th>Pclass</th><th>Sex</th><th>Age</th><th>Fare</th><th class="yy">Survived</th></tr>
-    <tr><td>1</td><td>3</td><td>male</td><td>22</td><td>7.25</td><td class="yy">0</td></tr>
-    <tr><td>2</td><td>1</td><td>female</td><td>38</td><td>71.28</td><td class="yy">1</td></tr>
-    <tr><td>3</td><td>3</td><td>female</td><td>26</td><td>7.93</td><td class="yy">1</td></tr>
-    <tr><td>4</td><td>1</td><td>female</td><td>35</td><td>53.10</td><td class="yy">1</td></tr>
+    <tr><th>age</th><th>income</th><th>stress_level</th><th>city_type</th><th>diet_type</th><th class="yy">burnout_risk</th></tr>
+    <tr><td>35</td><td>72608</td><td>8.0</td><td>urban</td><td>vegetarian</td><td class="yy">1</td></tr>
+    <tr><td>47</td><td>66925</td><td>2.0</td><td>urban</td><td>high_protein</td><td class="yy">0</td></tr>
+    <tr><td>50</td><td>56831</td><td>0.0</td><td>urban</td><td>vegetarian</td><td class="yy">0</td></tr>
+    <tr><td>32</td><td>75788</td><td style="background:#fdeaea">&nbsp;</td><td>urban</td><td>balanced</td><td class="yy">0</td></tr>
   </table>
   <div class="grid3 mt">
-    <div class="card soft"><h3>➡️ 행 (row)</h3><p>관측치 1개 = 승객 1명</p></div>
-    <div class="card soft"><h3>⬇️ 열 (column)</h3><p>변수 = 승객의 특징 하나</p></div>
-    <div class="card soft" style="background:var(--amber-l)"><h3>🎯 종속변수</h3><p>예측할 값 = <b>Survived</b><br><span class="tiny">Target · Output · Y</span></p></div>
+    <div class="card soft"><h3>➡️ 행 (row)</h3><p>관측치 1개 = 직원 1명</p></div>
+    <div class="card soft"><h3>⬇️ 열 (column)</h3><p>변수 = 직원의 특징 하나</p></div>
+    <div class="card soft" style="background:var(--amber-l)"><h3>🎯 종속변수</h3><p>예측할 값 = <b>burnout_risk</b><br><span class="tiny">Target · Output · Y</span></p></div>
   </div>
-  <p class="small mt">나머지 열은 <b>독립변수</b>(Input · X) — 예측에 쓰는 재료입니다.</p>
+  <p class="small mt">나머지 열은 <b>독립변수</b>(Input · X) — 예측에 쓰는 재료입니다. 4번째 직원의 빈칸 = <b>결측치</b>.</p>
+  <p class="tiny">실전 모의고사 1회 데이터(<code>work_life_wellbeing.csv</code>)의 앞 4행 · 컬럼 일부</p>
 </section>
 
 <section class="slide" data-title="변수 유형 4가지">
   <div class="kicker">Variable types</div>
   <h2>변수는 <em>4가지 유형</em>으로 나뉩니다</h2>
   <div class="grid4">
-    <div class="card top-amber"><span class="tag cat">범주형</span><h3 class="mt">Categorical</h3><p>정해진 그룹 중 하나</p><p class="tiny">성별, 지역, 등급, 항구</p><p><b>→ 인코딩</b></p></div>
+    <div class="card top-amber"><span class="tag cat">범주형</span><h3 class="mt">Categorical</h3><p>정해진 그룹 중 하나</p><p class="tiny">지역, 학력, 식습관, 등급</p><p><b>→ 인코딩</b></p></div>
     <div class="card top-teal"><span class="tag num">수치형</span><h3 class="mt">Numeric</h3><p>더하고 평균 낼 수 있는 숫자</p><p class="tiny">나이, 금액, 시간, 온도</p><p><b>→ 스케일링</b></p></div>
     <div class="card"><span class="tag txt">문자형</span><h3 class="mt">Text</h3><p>자유롭게 쓴 글</p><p class="tiny">리뷰, 이메일, 이름</p><p><b>→ 보통 제외</b></p></div>
     <div class="card top-green"><span class="tag bool">불리언</span><h3 class="mt">Boolean</h3><p>참 / 거짓 두 값</p><p class="tiny">VIP 여부, 구매 여부</p><p><b>→ 0 / 1</b></p></div>
@@ -504,13 +505,13 @@
   <div class="kicker">Trap quiz</div>
   <h2>숫자처럼 보여도…? <span class="hint-click">클릭하면 정답</span></h2>
   <div class="qlist">
-    <div class="flip"><span class="qn">1</span><span class="q">나이 <code>Age</code> — 22, 38, 26 …</span><span class="a"><span class="tag num">수치형</span></span></div>
-    <div class="flip"><span class="qn">2</span><span class="q">객실 등급 <code>Pclass</code> — 1, 2, 3</span><span class="a"><span class="tag cat">범주형</span></span></div>
-    <div class="flip"><span class="qn">3</span><span class="q">생존 여부 <code>Survived</code> — 0, 1</span><span class="a"><span class="tag cat">범주형</span></span></div>
-    <div class="flip"><span class="qn">4</span><span class="q">운임 <code>Fare</code> — 7.25, 71.28 …</span><span class="a"><span class="tag num">수치형</span></span></div>
-    <div class="flip"><span class="qn">5</span><span class="q">강 인접 여부 <code>chas</code> — 0, 1</span><span class="a"><span class="tag cat">범주형</span></span></div>
+    <div class="flip"><span class="qn">1</span><span class="q">나이 <code>age</code> — 35, 47, 50 …</span><span class="a"><span class="tag num">수치형</span></span></div>
+    <div class="flip"><span class="qn">2</span><span class="q">번아웃 위험 <code>burnout_risk</code> — 0, 1</span><span class="a"><span class="tag cat">범주형</span></span></div>
+    <div class="flip"><span class="qn">3</span><span class="q">연 소득 <code>income</code> — 72608, 66925 …</span><span class="a"><span class="tag num">수치형</span></span></div>
+    <div class="flip"><span class="qn">4</span><span class="q">거주 지역 <code>city_type</code> — urban, suburban, rural</span><span class="a"><span class="tag cat">범주형</span></span></div>
+    <div class="flip"><span class="qn">5</span><span class="q">부서 번호 — 101, 102, 103 <span class="tiny">(가상 예시)</span></span><span class="a"><span class="tag cat">범주형</span></span></div>
     <div class="flip"><span class="qn">6</span><span class="q">스트레스 수준 <code>stress_level</code> — 0~10 점수</span><span class="a"><span class="tag num">수치형</span></span></div>
-    <div class="flip"><span class="qn">7</span><span class="q">탑승 항구 <code>Embarked</code> — S, C, Q</span><span class="a"><span class="tag cat">범주형</span></span></div>
+    <div class="flip"><span class="qn">7</span><span class="q">최종 학력 <code>education_level</code> — high_school, bachelor …</span><span class="a"><span class="tag cat">범주형</span></span></div>
   </div>
   <p class="tiny mt">📝 6번은 모의고사 1회 문항 2의 정답 포인트 — "범주형이 <b>아닌</b> 것은? → stress_level"</p>
 </section>
@@ -520,18 +521,18 @@
   <h2>숫자 8개로 변수를 <em>요약</em>하기</h2>
   <div class="grid-3-2">
     <table class="t compact">
-      <tr><th>지표</th><th>뜻</th><th>타이타닉 Age</th></tr>
-      <tr><td>count</td><td>값이 있는 개수</td><td class="mono">714</td></tr>
-      <tr><td>mean</td><td>평균</td><td class="mono">29.70</td></tr>
-      <tr><td>std</td><td>표준편차 (퍼진 정도)</td><td class="mono">14.53</td></tr>
-      <tr><td>min</td><td>최솟값</td><td class="mono">0.42</td></tr>
-      <tr><td>25% (Q1)</td><td>제1사분위수</td><td class="mono">20.13</td></tr>
-      <tr><td>50% (median)</td><td>중앙값</td><td class="mono">28.00</td></tr>
-      <tr><td>75% (Q3)</td><td>제3사분위수</td><td class="mono">38.00</td></tr>
-      <tr><td>max</td><td>최댓값</td><td class="mono">80.00</td></tr>
+      <tr><th>지표</th><th>뜻</th><th>1회 <code>income</code></th></tr>
+      <tr><td>count</td><td>값이 있는 개수</td><td class="mono">2,880</td></tr>
+      <tr><td>mean</td><td>평균</td><td class="mono">66,072.45</td></tr>
+      <tr><td>std</td><td>표준편차 (퍼진 정도)</td><td class="mono">11,575.15</td></tr>
+      <tr><td>min</td><td>최솟값</td><td class="mono">22,499</td></tr>
+      <tr><td>25% (Q1)</td><td>제1사분위수</td><td class="mono">58,399</td></tr>
+      <tr><td>50% (median)</td><td>중앙값</td><td class="mono">65,754.5</td></tr>
+      <tr><td>75% (Q3)</td><td>제3사분위수</td><td class="mono">73,547.5</td></tr>
+      <tr><td>max</td><td>최댓값</td><td class="mono">107,645</td></tr>
     </table>
     <div class="vcenter">
-      <div class="card soft mb"><h3>🤔 count가 714?</h3><p>승객은 891명인데 나이는 714개 → <b>177명 나이가 비어 있음</b> = 결측치</p></div>
+      <div class="card soft mb"><h3>🤔 count가 2,880?</h3><p>직원은 3,000명인데 소득은 2,880개 → <b>120명 소득이 비어 있음</b> = 결측치</p></div>
       <div class="callout exam"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"평균값을 구하시오", "최댓값을 작성하시오" → 기초정보분석 표에서 <b>그대로 읽기</b></div></div>
     </div>
   </div>
@@ -559,14 +560,14 @@
   <div class="kicker">Categorical statistics</div>
   <h2>범주형은 <em>4개 지표</em>로 요약</h2>
   <table class="t">
-    <tr><th>지표</th><th>뜻</th><th>Sex</th><th>Embarked</th></tr>
-    <tr><td>count</td><td>값이 있는 개수</td><td class="mono">891</td><td class="mono">889</td></tr>
-    <tr><td>unique</td><td>종류 수</td><td class="mono">2</td><td class="mono">3 (S·C·Q)</td></tr>
-    <tr><td>top</td><td>가장 많은 값 = <b>최빈값</b></td><td class="mono">male</td><td class="mono">S</td></tr>
-    <tr><td>freq</td><td>최빈값의 개수</td><td class="mono">577</td><td class="mono">644</td></tr>
+    <tr><th>지표</th><th>뜻</th><th>city_type</th><th>education_level</th></tr>
+    <tr><td>count</td><td>값이 있는 개수</td><td class="mono">3,000</td><td class="mono">3,000</td></tr>
+    <tr><td>unique</td><td>종류 수</td><td class="mono">3 (urban·suburban·rural)</td><td class="mono">4</td></tr>
+    <tr><td>top</td><td>가장 많은 값 = <b>최빈값</b></td><td class="mono">urban</td><td class="mono">bachelor</td></tr>
+    <tr><td>freq</td><td>최빈값의 개수</td><td class="mono">1,358</td><td class="mono">1,318</td></tr>
   </table>
-  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"최빈값 <b>비율(%)</b>" = freq ÷ count × 100. 예) male 비율 = 577 ÷ 891 × 100 ≈ <b>64.76%</b></div></div>
-  <div class="callout mt"><span class="ci">🔎</span><div>Embarked count가 889 → <b>2개가 비어 있음</b>. 범주형 결측치는 최빈값(S)으로 채웁니다 (Day 2).</div></div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"최빈값 <b>비율(%)</b>" = freq ÷ count × 100. 예) urban 비율 = 1,358 ÷ 3,000 × 100 ≈ <b>45.27%</b></div></div>
+  <div class="callout mt"><span class="ci">🔎</span><div>범주형 <code>diet_type</code>은 <b>180개가 비어 있음</b>. 범주형 결측치는 최빈값으로 채웁니다 (전처리 시간).</div></div>
 </section>
 
 <!-- ===================== 5차시 ===================== -->
@@ -576,7 +577,7 @@
   <ul class="goals">
     <li>AIDU에 접속·로그인한다</li>
     <li>AIDU 메뉴 지도를 머릿속에 그린다</li>
-    <li>타이타닉 데이터를 불러와 살펴본다</li>
+    <li>실전 모의고사 1회 데이터를 불러와 살펴본다</li>
   </ul>
   <div class="big-n">05</div>
   <aside class="note">점심 이후 차시일 가능성 — 바로 손을 움직이게. 계정 문제(로그인 실패, 설치)는 지원 강사와 분담. 전원 데이터 샘플 화면까지 오는 것이 이 차시의 성공 기준.</aside>
@@ -631,58 +632,58 @@
   </div>
 </section>
 
-<section class="slide" data-title="타이타닉 이야기">
-  <div class="kicker">Dataset · Titanic</div>
-  <h2>1912년 4월 15일, <em>타이타닉</em>호</h2>
+<section class="slide" data-title="번아웃 데이터 이야기">
+  <div class="kicker">Dataset · 실전 모의고사 1회</div>
+  <h2>직원의 <em>번아웃</em>, 미리 알아챌 수 있을까?</h2>
   <div class="grid3">
-    <div class="card stat"><div class="v">2,224</div><div class="l">탑승자</div></div>
-    <div class="card stat"><div class="v" style="color:var(--red)">1,500+</div><div class="l">사망자</div></div>
-    <div class="card stat"><div class="v">891</div><div class="l">우리 데이터의 승객 수</div></div>
+    <div class="card stat"><div class="v">3,000</div><div class="l">직원 수 (행)</div></div>
+    <div class="card stat"><div class="v">14</div><div class="l">컬럼 수 (열)</div></div>
+    <div class="card stat"><div class="v" style="color:var(--red)">26.2%</div><div class="l">번아웃 위험군 (786명)</div></div>
   </div>
-  <p class="lead mt-l">"가라앉지 않는 배"가 첫 항해에서 빙산과 충돌했습니다. 구명보트가 모자랐고, <b>누가 살아남았는지에는 패턴</b>이 있었습니다.</p>
-  <div class="callout exam mt"><span class="ci">🎯</span><div><span class="lbl">우리의 과제</span>승객 정보(성별·나이·객실 등급…)로 <b>생존 여부(Survived: 1 생존 / 0 사망)</b>를 예측 → <b>분류</b> 문제</div></div>
+  <p class="lead mt-l">한 회사 인사팀이 직원들의 근무시간·수면·스트레스·식습관 같은 생활 데이터를 모았습니다. <b>어떤 직원이 번아웃 위험에 빠지는지에는 패턴</b>이 있을까요?</p>
+  <div class="callout exam mt"><span class="ci">🎯</span><div><span class="lbl">우리의 과제</span>직원 정보로 <b>번아웃 위험 여부(burnout_risk: 1 위험 / 0 정상)</b>를 예측 → 오늘 오후 <b>실전 모의고사 1회</b>에서 그대로 풉니다</div></div>
 </section>
 
-<section class="slide" data-title="타이타닉 컬럼 사전">
+<section class="slide" data-title="번아웃 컬럼 사전">
   <div class="kicker">Columns</div>
-  <h2>타이타닉 <em>컬럼 사전</em></h2>
+  <h2>1회 번아웃 데이터 <em>컬럼 사전</em></h2>
   <table class="t compact">
     <tr><th>컬럼</th><th>뜻</th><th>유형</th><th>메모</th></tr>
-    <tr><td>PassengerId</td><td>승객 번호</td><td><span class="tag gray">ID</span></td><td>분석에서 제외</td></tr>
-    <tr><td>Survived</td><td>생존 1 / 사망 0</td><td><span class="tag cat">범주</span></td><td><b class="c-amber">★ 종속변수</b></td></tr>
-    <tr><td>Pclass</td><td>객실 등급 1·2·3</td><td><span class="tag cat">범주</span></td><td>숫자지만 범주!</td></tr>
-    <tr><td>Name / Ticket</td><td>이름 / 티켓 번호</td><td><span class="tag txt">문자</span></td><td>분석에서 제외</td></tr>
-    <tr><td>Sex</td><td>성별</td><td><span class="tag cat">범주</span></td><td>생존에 큰 영향</td></tr>
-    <tr><td>Age</td><td>나이</td><td><span class="tag num">수치</span></td><td>결측 177개</td></tr>
-    <tr><td>SibSp / Parch</td><td>함께 탄 형제·배우자 / 부모·자녀 수</td><td><span class="tag num">수치</span></td><td>가족 규모</td></tr>
-    <tr><td>Fare</td><td>요금</td><td><span class="tag num">수치</span></td><td>범위가 큼 (0~512)</td></tr>
-    <tr><td>Cabin</td><td>선실 번호</td><td><span class="tag txt">문자</span></td><td>결측 687개 (대부분 빔)</td></tr>
-    <tr><td>Embarked</td><td>탑승 항구 S·C·Q</td><td><span class="tag cat">범주</span></td><td>결측 2개</td></tr>
+    <tr><td>burnout_risk</td><td>번아웃 위험 1 / 정상 0</td><td><span class="tag cat">범주</span></td><td><b class="c-amber">★ 종속변수</b></td></tr>
+    <tr><td>age</td><td>나이</td><td><span class="tag num">수치</span></td><td>22~60세</td></tr>
+    <tr><td>income</td><td>연 소득(달러)</td><td><span class="tag num">수치</span></td><td>결측 120개</td></tr>
+    <tr><td>work_hours_per_week<br>exercise_hours_per_week</td><td>주당 근무시간 / 운동시간</td><td><span class="tag num">수치</span></td><td></td></tr>
+    <tr><td>sleep_hours_per_night<br>daily_screen_time</td><td>하루 수면시간 / 화면 사용시간</td><td><span class="tag num">수치</span></td><td></td></tr>
+    <tr><td>stress_level</td><td>스트레스 점수 0~10</td><td><span class="tag num">수치</span></td><td>결측 150개 · 점수지만 수치!</td></tr>
+    <tr><td>city_type</td><td>거주 지역 urban·suburban·rural</td><td><span class="tag cat">범주</span></td><td></td></tr>
+    <tr><td>diet_type</td><td>식습관 유형</td><td><span class="tag cat">범주</span></td><td>결측 180개</td></tr>
+    <tr><td>education_level</td><td>최종 학력</td><td><span class="tag cat">범주</span></td><td></td></tr>
+    <tr><td>health_score · productivity_score · wellbeing_index</td><td>건강 / 생산성 / 웰빙 점수</td><td><span class="tag num">수치</span></td><td>0~10 점수</td></tr>
   </table>
 </section>
 
 <section class="slide" data-title="실습: 데이터 가져오기">
   <div class="kicker">Hands-on</div>
-  <h2>실습 ① — <em>타이타닉 데이터</em> 열기</h2>
+  <h2>실습 ① — <em>1회 데이터</em> 열기</h2>
   <div class="grid-3-2">
     <div class="practice">
       <ol class="clicks">
-        <li><span class="m">데이터 가져오기</span>에서 <b>타이타닉 CSV</b> 선택 <span class="tiny">(경로는 강사 안내)</span></li>
+        <li>실전 모의고사 <b>1회</b>를 <b>해설 모드</b>로 열기</li>
+        <li><span class="m">데이터 가져오기</span>에서 <code>work_life_wellbeing.csv</code> 선택</li>
         <li><span class="m">데이터 분석</span> → <span class="m">데이터 샘플 보기</span></li>
-        <li>화면 위쪽의 <b>행·열 개수</b> 확인</li>
-        <li>컬럼 이름을 앞 장의 사전과 맞춰 보기</li>
+        <li>화면 위쪽의 <b>행·열 개수</b> 확인, 컬럼 이름을 앞 장의 사전과 맞춰 보기</li>
       </ol>
     </div>
     <div class="vcenter">
       <div class="qlist">
-        <div class="flip"><span class="q">행(승객) 수는?</span><span class="a"><b class="mono c-teal">891</b></span></div>
-        <div class="flip"><span class="q">열(컬럼) 수는?</span><span class="a"><b class="mono c-teal">12</b></span></div>
-        <div class="flip"><span class="q">입력 변수 수는? (종속변수 제외)</span><span class="a"><b class="mono c-teal">11</b></span></div>
+        <div class="flip"><span class="q">행(직원) 수는?</span><span class="a"><b class="mono c-teal">3,000</b></span></div>
+        <div class="flip"><span class="q">열(컬럼) 수는?</span><span class="a"><b class="mono c-teal">14</b></span></div>
+        <div class="flip"><span class="q">종속변수(정답) 컬럼은?</span><span class="a"><b class="mono c-teal">burnout_risk</b></span></div>
       </div>
       <p class="hint-click mt">클릭하면 정답</p>
     </div>
   </div>
-  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"데이터의 행 개수는?", "입력 변수는 몇 개?" — 2·3번 문항 단골. <b>입력 변수 = 전체 컬럼 − 종속변수</b>.</div></div>
+  <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"데이터의 행 개수는?", "입력 변수는 몇 개?" — 2·3번 문항 단골. <b>입력 변수 = 전체 컬럼 − 종속변수</b>. 1회 3번에서 직접 계산해 봅니다.</div></div>
 </section>
 
 <section class="slide shot" data-title="AIDU 화면: 데이터 가져오기">
@@ -698,7 +699,7 @@
         <li><span class="m">데이터 가져오기</span> → 오른쪽 <b>데이터셋 목록</b>에 파일이 생기면 끝</li>
       </ol>
       <div class="callout"><span class="ci">💡</span><div>여기서 한 번 가져온 파일을 이후 <b>모든 메뉴</b>에서 골라 씁니다.</div></div>
-      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+      <p class="shot-cap">실전 모의고사 1회 화면 — 지금 보는 번아웃 데이터 그대로</p>
     </div>
   </div>
 </section>
@@ -746,10 +747,10 @@
     </div>
     <div>
       <div class="qlist">
-        <div class="flip"><span class="q">결측치가 있는 컬럼 3개는?</span><span class="a" style="min-width:230px"><b>Age · Cabin · Embarked</b></span></div>
-        <div class="flip"><span class="q">Age의 중앙값은?</span><span class="a"><b class="mono c-teal">28</b></span></div>
-        <div class="flip"><span class="q">Fare의 최댓값은?</span><span class="a"><b class="mono c-teal">512.3292</b></span></div>
-        <div class="flip"><span class="q">Sex의 최빈값은?</span><span class="a"><b class="mono c-teal">male</b></span></div>
+        <div class="flip"><span class="q">결측 컬럼 3개는?</span><span class="a" style="min-width:300px"><b>income · stress_level · diet_type</b></span></div>
+        <div class="flip"><span class="q">age의 중앙값은?</span><span class="a"><b class="mono c-teal">42</b></span></div>
+        <div class="flip"><span class="q">daily_screen_time의 최댓값은?</span><span class="a"><b class="mono c-teal">12.6</b></span></div>
+        <div class="flip"><span class="q">education_level의 최빈값은?</span><span class="a"><b class="mono c-teal">bachelor</b></span></div>
       </div>
       <p class="hint-click mt">직접 찾은 뒤 클릭해서 확인</p>
     </div>
@@ -770,7 +771,7 @@
         <li>결과표에서 값 읽기 — mean · median · missing …</li>
       </ol>
       <div class="callout warn"><span class="ci">⚠️</span><div>데이터 범위가 <b>일부(예: 1,000행)</b>로 잡혀 있으면 평균·결측 개수가 달라집니다. <b>항상 끝까지</b>.</div></div>
-      <p class="shot-cap">화면 예시: 실전 모의고사 1회 (직장인 번아웃 데이터)</p>
+      <p class="shot-cap">실전 모의고사 1회 화면 — 지금 보는 번아웃 데이터 그대로</p>
     </div>
   </div>
 </section>
@@ -815,13 +816,13 @@
 
 <section class="slide" data-title="박스차트 계산 연습">
   <div class="kicker">Practice</div>
-  <h2>타이타닉 Age로 <em>직접 계산</em>해 보기</h2>
-  <div class="card soft tc" style="padding:16px"><p style="font-size:28px;color:var(--ink);margin:0">Q1 = <b class="mono">20</b> · Q3 = <b class="mono">38</b> <span class="small">(앞에서 본 Age 사분위수를 단순화)</span></p></div>
+  <h2>주당 운동시간으로 <em>직접 계산</em>해 보기</h2>
+  <div class="card soft tc" style="padding:16px"><p style="font-size:28px;color:var(--ink);margin:0">Q1 = <b class="mono">1.4</b> · Q3 = <b class="mono">4.5</b> <span class="small">(1회 <code>exercise_hours_per_week</code> 전체)</span></p></div>
   <div class="qlist mt">
-    <div class="flip"><span class="qn">1</span><span class="q">IQR은?</span><span class="a" style="min-width:300px"><b class="mono c-teal">38 − 20 = 18</b></span></div>
-    <div class="flip"><span class="qn">2</span><span class="q">위 경계(이 값보다 크면 이상치)는?</span><span class="a" style="min-width:300px"><b class="mono c-teal">38 + 1.5×18 = 65</b></span></div>
-    <div class="flip"><span class="qn">3</span><span class="q">아래 경계는?</span><span class="a" style="min-width:300px"><b class="mono c-teal">20 − 27 = −7</b></span></div>
-    <div class="flip"><span class="qn">4</span><span class="q">70세 승객은 이상치일까?</span><span class="a" style="min-width:300px"><b class="c-coral">예 — 65보다 큼</b></span></div>
+    <div class="flip"><span class="qn">1</span><span class="q">IQR은?</span><span class="a" style="min-width:320px"><b class="mono c-teal">4.5 − 1.4 = 3.1</b></span></div>
+    <div class="flip"><span class="qn">2</span><span class="q">위 경계(이 값보다 크면 이상치)는?</span><span class="a" style="min-width:320px"><b class="mono c-teal">4.5 + 1.5×3.1 = 9.15</b></span></div>
+    <div class="flip"><span class="qn">3</span><span class="q">아래 경계는?</span><span class="a" style="min-width:320px"><b class="mono c-teal">1.4 − 4.65 = −3.25</b></span></div>
+    <div class="flip"><span class="qn">4</span><span class="q">주 12시간 운동하는 직원은 이상치일까?</span><span class="a" style="min-width:320px"><b class="c-coral">예 — 9.15보다 큼</b></span></div>
   </div>
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"Q3 값의 차를 구하시오", "IQR 기준 이상치로 판단되는 기준값" — 화면은 Q1·Q3만 보여주니 <b>계산은 내 몫</b>.</div></div>
 </section>
@@ -848,32 +849,33 @@
   <div class="kicker">Heatmap</div>
   <h2>히트맵 = <em>상관관계</em> 지도</h2>
   <div class="grid-2-3">
-    <svg class="dg" viewBox="0 0 470 430" style="width:100%">
-      <g font-size="17" font-weight="700" fill="#5f6670">
-        <text x="150" y="40" text-anchor="middle">Survived</text><text x="240" y="40" text-anchor="middle">Pclass</text>
-        <text x="330" y="40" text-anchor="middle">Age</text><text x="420" y="40" text-anchor="middle">Fare</text>
-        <text x="95" y="102" text-anchor="end">Survived</text><text x="95" y="192" text-anchor="end">Pclass</text>
-        <text x="95" y="282" text-anchor="end">Age</text><text x="95" y="372" text-anchor="end">Fare</text>
+    <svg class="dg" viewBox="0 0 520 450" style="width:100%">
+      <g font-size="16" font-weight="700" fill="#5f6670">
+        <text x="190" y="40" text-anchor="middle">burnout</text><text x="280" y="40" text-anchor="middle">work_hours</text>
+        <text x="370" y="40" text-anchor="middle">sleep</text><text x="460" y="40" text-anchor="middle">wellbeing</text>
+        <text x="138" y="102" text-anchor="end">burnout</text><text x="138" y="192" text-anchor="end">work_hours</text>
+        <text x="138" y="282" text-anchor="end">sleep</text><text x="138" y="372" text-anchor="end">wellbeing</text>
       </g>
       <g stroke="#fff" stroke-width="3">
-        <rect x="105" y="55" width="90" height="90" fill="#0a4fbf"/><rect x="195" y="55" width="90" height="90" fill="#f7a8a8"/><rect x="285" y="55" width="90" height="90" fill="#f5f0f0"/><rect x="375" y="55" width="90" height="90" fill="#86b6ff"/>
-        <rect x="105" y="145" width="90" height="90" fill="#f7a8a8"/><rect x="195" y="145" width="90" height="90" fill="#0a4fbf"/><rect x="285" y="145" width="90" height="90" fill="#f9b4b4"/><rect x="375" y="145" width="90" height="90" fill="#f06464"/>
-        <rect x="105" y="235" width="90" height="90" fill="#f5f0f0"/><rect x="195" y="235" width="90" height="90" fill="#f9b4b4"/><rect x="285" y="235" width="90" height="90" fill="#0a4fbf"/><rect x="375" y="235" width="90" height="90" fill="#eaf3ff"/>
-        <rect x="105" y="325" width="90" height="90" fill="#86b6ff"/><rect x="195" y="325" width="90" height="90" fill="#f06464"/><rect x="285" y="325" width="90" height="90" fill="#eaf3ff"/><rect x="375" y="325" width="90" height="90" fill="#0a4fbf"/>
+        <rect x="145" y="55" width="90" height="90" fill="#0a4fbf"/><rect x="235" y="55" width="90" height="90" fill="#86b6ff"/><rect x="325" y="55" width="90" height="90" fill="#f58a8a"/><rect x="415" y="55" width="90" height="90" fill="#f06464"/>
+        <rect x="145" y="145" width="90" height="90" fill="#86b6ff"/><rect x="235" y="145" width="90" height="90" fill="#0a4fbf"/><rect x="325" y="145" width="90" height="90" fill="#fbcaca"/><rect x="415" y="145" width="90" height="90" fill="#f9b4b4"/>
+        <rect x="145" y="235" width="90" height="90" fill="#f58a8a"/><rect x="235" y="235" width="90" height="90" fill="#fbcaca"/><rect x="325" y="235" width="90" height="90" fill="#0a4fbf"/><rect x="415" y="235" width="90" height="90" fill="#3d85ff"/>
+        <rect x="145" y="325" width="90" height="90" fill="#f06464"/><rect x="235" y="325" width="90" height="90" fill="#f9b4b4"/><rect x="325" y="325" width="90" height="90" fill="#3d85ff"/><rect x="415" y="325" width="90" height="90" fill="#0a4fbf"/>
       </g>
       <g class="mono" font-size="19" text-anchor="middle" font-weight="600">
-        <text x="150" y="107" fill="#fff">1</text><text x="240" y="107">−0.34</text><text x="330" y="107">−0.08</text><text x="420" y="107">0.26</text>
-        <text x="150" y="197">−0.34</text><text x="240" y="197" fill="#fff">1</text><text x="330" y="197">−0.37</text><text x="420" y="197" fill="#fff">−0.55</text>
-        <text x="150" y="287">−0.08</text><text x="240" y="287">−0.37</text><text x="330" y="287" fill="#fff">1</text><text x="420" y="287">0.10</text>
-        <text x="150" y="377">0.26</text><text x="240" y="377" fill="#fff">−0.55</text><text x="330" y="377">0.10</text><text x="420" y="377" fill="#fff">1</text>
+        <text x="190" y="107" fill="#fff">1</text><text x="280" y="107">0.34</text><text x="370" y="107">−0.44</text><text x="460" y="107" fill="#fff">−0.51</text>
+        <text x="190" y="197">0.34</text><text x="280" y="197" fill="#fff">1</text><text x="370" y="197">−0.23</text><text x="460" y="197">−0.30</text>
+        <text x="190" y="287">−0.44</text><text x="280" y="287">−0.23</text><text x="370" y="287" fill="#fff">1</text><text x="460" y="287" fill="#fff">0.59</text>
+        <text x="190" y="377" fill="#fff">−0.51</text><text x="280" y="377">−0.30</text><text x="370" y="377" fill="#fff">0.59</text><text x="460" y="377" fill="#fff">1</text>
       </g>
+      <text x="325" y="442" text-anchor="middle" font-size="13" fill="#8f959e">burnout_risk · work_hours_per_week · sleep_hours_per_night · wellbeing_index</text>
     </svg>
     <div class="vcenter">
       <div class="card mb"><p style="color:var(--ink);margin:0"><b class="c-teal">+1</b> 함께 커짐 · <b>0</b> 관계 없음 · <b class="c-coral">−1</b> 반대로 움직임</p></div>
       <div class="card mb"><p style="color:var(--ink);margin:0">대각선 <b>1</b> = 자기 자신 → <b>무시</b></p></div>
       <div class="qlist">
-        <div class="flip"><span class="q">Pclass와 가장 강한 <b>음</b>의 상관은?</span><span class="a"><b class="c-coral">Fare −0.55</b></span></div>
-        <div class="flip"><span class="q">Survived와 가장 큰 <b>양</b>의 상관은?</span><span class="a"><b class="c-teal">Fare 0.26</b></span></div>
+        <div class="flip"><span class="q">burnout과 가장 강한 <b>음</b>의 상관은?</span><span class="a"><b class="c-coral">wellbeing −0.51</b></span></div>
+        <div class="flip"><span class="q">가장 큰 <b>양</b>의 상관인 짝은?</span><span class="a"><b class="c-teal">sleep · wellbeing 0.59</b></span></div>
       </div>
       <p class="tiny mt">히트맵은 <b>수치형 변수만</b> 계산됩니다.</p>
     </div>
@@ -883,9 +885,9 @@
 <!-- ===================== 7차시 ===================== -->
 <section class="slide chapter" data-chapter="7차시 · EDA ② + 정리" data-title="7차시 시작">
   <div class="pnum">PERIOD 7</div>
-  <h2>EDA ② 생존 패턴 찾기</h2>
+  <h2>EDA ② 번아웃 패턴 찾기</h2>
   <ul class="goals">
-    <li>분포차트로 그룹별 생존을 비교한다</li>
+    <li>분포차트로 그룹별 번아웃 위험을 비교한다</li>
     <li>데이터에서 인사이트를 말로 정리한다</li>
     <li>오늘 배운 것을 퀴즈로 점검한다</li>
   </ul>
@@ -893,22 +895,22 @@
   <aside class="note">미션 3개를 모둠별로 나눠서 찾게 하고 발표. 남는 시간에 마무리 퀴즈. 내일 로그인 정보 꼭 챙기라고 안내.</aside>
 </section>
 
-<section class="slide" data-title="실습: 생존 패턴 미션">
+<section class="slide" data-title="실습: 번아웃 패턴 미션">
   <div class="kicker">Hands-on</div>
-  <h2>실습 ③ — <em>분포차트</em>로 생존 패턴 찾기</h2>
+  <h2>실습 ③ — <em>분포차트</em>로 번아웃 패턴 찾기</h2>
   <div class="grid-3-2">
     <div class="practice">
       <ol class="clicks">
         <li><span class="m">데이터 분석</span> → <span class="m">시각화분석</span></li>
         <li>데이터 범위 <b>전체</b> → 차트 종류 <b>분포차트</b></li>
-        <li>비교할 변수 선택 → 생존(<code>Survived</code>)으로 구분해 그리기</li>
+        <li>비교할 변수 선택 → 번아웃(<code>burnout_risk</code>)으로 구분해 그리기</li>
         <li>막대 위에 마우스를 올려 <b>개수</b> 읽기</li>
       </ol>
     </div>
     <div class="qlist">
-      <div class="flip"><span class="qn">M1</span><span class="q">남성 vs 여성, 누가 더 살아남았나?</span><span class="a"><b class="c-teal">여성</b></span></div>
-      <div class="flip"><span class="qn">M2</span><span class="q">1·2·3등석 중 생존율 최고는?</span><span class="a"><b class="c-teal">1등석</b></span></div>
-      <div class="flip"><span class="qn">M3</span><span class="q">나이대별로 보면?</span><span class="a"><b class="c-teal">어린이 ↑</b></span></div>
+      <div class="flip"><span class="qn">M1</span><span class="q">근무시간이 길수록 번아웃 위험은?</span><span class="a"><b class="c-teal">높아짐 ↑</b></span></div>
+      <div class="flip"><span class="qn">M2</span><span class="q">urban·suburban·rural 중 위험 비율 최고는?</span><span class="a"><b class="c-teal">urban</b></span></div>
+      <div class="flip"><span class="qn">M3</span><span class="q">식습관 중 위험 비율 최고는?</span><span class="a"><b class="c-teal">fast_food</b></span></div>
     </div>
   </div>
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"A별 B를 비교했을 때 가장 많은 구간/그룹은?" → 분포차트·박스차트에서 <b>마우스 툴팁 값</b>을 읽는 문제.</div></div>
@@ -916,7 +918,7 @@
 
 <section class="slide" data-title="데이터가 보여준 사실">
   <div class="kicker">Insight</div>
-  <h2>데이터가 말해준 사실 — <em>"여성과 어린이 먼저"</em></h2>
+  <h2>데이터가 말해준 사실 — <em>"오래 일할수록, 도시일수록"</em></h2>
   <div class="grid-3-2">
     <svg class="dg" viewBox="0 0 640 400" style="width:100%">
       <line x1="60" y1="340" x2="620" y2="340" stroke="#8f959e" stroke-width="2"/>
@@ -925,28 +927,29 @@
       </g>
       <line x1="60" y1="210" x2="620" y2="210" stroke="#e7e9ec" stroke-dasharray="4 4"/>
       <line x1="60" y1="80" x2="620" y2="80" stroke="#e7e9ec" stroke-dasharray="4 4"/>
-      <!-- 성별: female 74.2, male 18.9 -->
-      <rect x="85" y="147" width="70" height="193" fill="#0a6cff" rx="4"/>
-      <rect x="170" y="291" width="70" height="49" fill="#86b6ff" rx="4"/>
-      <!-- 등급: 63.0 47.3 24.2 -->
-      <rect x="320" y="176" width="70" height="164" fill="#f5a524" rx="4"/>
-      <rect x="405" y="217" width="70" height="123" fill="#f7b941" rx="4"/>
-      <rect x="490" y="277" width="70" height="63" fill="#fbdca2" rx="4"/>
+      <!-- 주당 근무시간: <=40 13.3, 40~50 32.9, >50 61.3 (높이 = % x 2.6) -->
+      <rect x="80" y="305" width="66" height="35" fill="#86b6ff" rx="4"/>
+      <rect x="160" y="254" width="66" height="86" fill="#4d8fff" rx="4"/>
+      <rect x="240" y="181" width="66" height="159" fill="#0a6cff" rx="4"/>
+      <!-- 거주 지역: urban 32.0, suburban 21.9, rural 20.6 -->
+      <rect x="360" y="257" width="66" height="83" fill="#f5a524" rx="4"/>
+      <rect x="440" y="283" width="66" height="57" fill="#f7b941" rx="4"/>
+      <rect x="520" y="286" width="66" height="54" fill="#fbdca2" rx="4"/>
       <g class="mono" font-size="18" font-weight="600" text-anchor="middle" fill="#1d2129">
-        <text x="120" y="138">74%</text><text x="205" y="282">19%</text>
-        <text x="355" y="167">63%</text><text x="440" y="208">47%</text><text x="525" y="268">24%</text>
+        <text x="113" y="296">13%</text><text x="193" y="245">33%</text><text x="273" y="172">61%</text>
+        <text x="393" y="248">32%</text><text x="473" y="274">22%</text><text x="553" y="277">21%</text>
       </g>
-      <g font-size="17" font-weight="700" text-anchor="middle" fill="#5f6670">
-        <text x="120" y="366">여성</text><text x="205" y="366">남성</text>
-        <text x="355" y="366">1등석</text><text x="440" y="366">2등석</text><text x="525" y="366">3등석</text>
+      <g font-size="15" font-weight="700" text-anchor="middle" fill="#5f6670">
+        <text x="113" y="364">40h 이하</text><text x="193" y="364">40~50h</text><text x="273" y="364">50h 초과</text>
+        <text x="393" y="364">urban</text><text x="473" y="364">suburban</text><text x="553" y="364">rural</text>
       </g>
-      <text x="162" y="392" text-anchor="middle" font-size="15" fill="#8f959e">성별 생존율</text>
-      <text x="440" y="392" text-anchor="middle" font-size="15" fill="#8f959e">객실 등급별 생존율</text>
+      <text x="193" y="392" text-anchor="middle" font-size="15" fill="#8f959e">주당 근무시간별 위험 비율</text>
+      <text x="473" y="392" text-anchor="middle" font-size="15" fill="#8f959e">거주 지역별 위험 비율</text>
     </svg>
     <div class="vcenter">
-      <div class="card mb"><h3>👩 성별</h3><p>여성 생존율이 남성의 약 4배</p></div>
-      <div class="card mb"><h3>🎫 객실 등급</h3><p>등급이 높을수록 생존율↑ — 사회적 계층의 차이</p></div>
-      <div class="card top-amber"><h3>🤖 내일은</h3><p>이 패턴을 <b>AI가 스스로 찾게</b> 하는 것 = 모델 학습</p></div>
+      <div class="card mb"><h3>⏰ 근무시간</h3><p>주 50시간 넘게 일하면 위험 비율이 40시간 이하의 약 <b>4.6배</b></p></div>
+      <div class="card mb"><h3>🏙️ 거주 지역</h3><p>urban 32% — 교외·시골(21~22%)보다 높음</p></div>
+      <div class="card top-amber"><h3>🤖 다음은</h3><p>이 패턴을 <b>AI가 스스로 찾게</b> 하는 것 = 모델 학습</p></div>
     </div>
   </div>
 </section>
@@ -962,7 +965,7 @@
       <li>종속변수 범주 → <b>분류</b> / 연속 숫자 → <b>회귀</b></li>
     </ul></div>
     <div class="card"><ul class="dots">
-      <li>숫자여도 이름표면 범주형 (Pclass, 0/1)</li>
+      <li>숫자여도 이름표면 범주형 (burnout_risk 0/1) · 0~10 점수는 수치형</li>
       <li>이상치엔 평균보다 <b>중앙값</b></li>
       <li><b>IQR = Q3 − Q1</b>, 경계 = Q1−1.5IQR / Q3+1.5IQR</li>
       <li>상관관계 → <b>히트맵</b>, 이상치·중앙값 → <b>박스차트</b></li>
@@ -976,11 +979,11 @@
   <h2>오늘의 <em>마무리 퀴즈</em> <span class="hint-click">클릭하면 정답</span></h2>
   <div class="qlist">
     <div class="flip"><span class="qn">1</span><span class="q">AICE BASIC의 문항 수 · 시간 · 합격 점수는?</span><span class="a" style="min-width:260px"><b>15문항 · 60분 · 80점</b></span></div>
-    <div class="flip"><span class="qn">2</span><span class="q">타이타닉 생존 여부 예측은 어떤 문제?</span><span class="a"><span class="tag cat">분류</span></span></div>
-    <div class="flip"><span class="qn">3</span><span class="q">Pclass(1·2·3)의 변수 유형은?</span><span class="a"><span class="tag cat">범주형</span></span></div>
+    <div class="flip"><span class="qn">2</span><span class="q">번아웃 위험 여부 예측은 어떤 문제?</span><span class="a"><span class="tag cat">분류</span></span></div>
+    <div class="flip"><span class="qn">3</span><span class="q">burnout_risk(0·1)의 변수 유형은?</span><span class="a"><span class="tag cat">범주형</span></span></div>
     <div class="flip"><span class="qn">4</span><span class="q">Q1 = 10, Q3 = 30일 때 IQR은?</span><span class="a"><b class="mono c-teal">20</b></span></div>
     <div class="flip"><span class="qn">5</span><span class="q">변수 사이 상관관계를 한눈에 보는 차트는?</span><span class="a"><b class="c-teal">히트맵</b></span></div>
-    <div class="flip"><span class="qn">6</span><span class="q">결측치가 177개 있던 타이타닉 컬럼은?</span><span class="a"><b class="mono c-teal">Age</b></span></div>
+    <div class="flip"><span class="qn">6</span><span class="q">결측치가 120개 있던 1회 데이터 컬럼은?</span><span class="a"><b class="mono c-teal">income</b></span></div>
   </div>
 </section>
 
