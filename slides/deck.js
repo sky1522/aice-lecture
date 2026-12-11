@@ -106,7 +106,7 @@
     c.classList.add('active');
     c.removeAttribute('id');
     Array.prototype.forEach.call(c.querySelectorAll('aside.note, script'), function (x) { x.remove(); });
-    Array.prototype.forEach.call(c.querySelectorAll('.frag'), function (x) { x.classList.add('on'); });
+    Array.prototype.forEach.call(c.querySelectorAll('.frag'), function (x) { x.classList.remove('on'); }); // → 키로 나오는 답도 숨김 = 처음 들어왔을 때 모습
     Array.prototype.forEach.call(c.querySelectorAll('.flip.shown'), function (x) { x.classList.remove('shown'); }); // 정답은 숨긴 채로
     Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
     inner.appendChild(c);
