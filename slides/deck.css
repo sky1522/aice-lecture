@@ -100,6 +100,12 @@ ul.dots li, ol.nums li { margin-bottom: 8px; }
 ul.dots li::marker { color: var(--blue); }
 ol.nums li::marker { color: var(--blue); font-family: var(--mono); font-weight: 600; }
 
+/* 제목 아래 본문 영역 (deck.js가 감쌈) — 남는 공간을 위아래로 나눠 세로 중앙 정렬.
+   내용이 넘치면 safe 덕분에 위쪽은 잘리지 않는다 */
+.sbody { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: safe center; }
+.sbody > :first-child { margin-top: 0; }
+.sbody > :last-child { margin-bottom: 0; }
+
 /* ---------- 레이아웃 헬퍼 ---------- */
 .fill { flex: 1; min-height: 0; }
 .row { display: flex; gap: 22px; align-items: stretch; }
@@ -208,19 +214,19 @@ ol.clicks li::before {
 .practice.exam ol.clicks li::before { background: var(--amber); }
 
 /* ---------- AIDU 화면 장 (실전 모의고사 화면 + 빨간 번호 = 클릭 순서) ---------- */
-.slide.shot { padding: 40px 48px 34px; }
+.slide.shot { padding: 58px 48px 34px; }
 .slide.shot .kicker { margin-bottom: 4px; }
 .slide.shot h2 { font-size: 32px; margin-bottom: 14px; }
 .shot-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; }
-.shot-img { min-height: 0; height: 100%; display: flex; align-items: flex-start; justify-content: center; }
+.shot-img { min-height: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
 .shot-img img, .shot-side img {
   display: block; max-width: 100%; max-height: 100%; object-fit: contain;
   border: 1px solid var(--line); border-radius: 8px; background: #fff; box-shadow: var(--shadow);
 }
-.shot-side { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.shot-side { min-height: 0; display: flex; flex-direction: column; justify-content: safe center; gap: 12px; }
 .shot-side .callout { font-size: 16px; line-height: 1.45; padding: 10px 14px; gap: 10px; }
 .shot-side .callout .ci { font-size: 20px; }
-.shot-cap { font-size: 13px; color: var(--ink-faint); margin-top: auto; }
+.shot-cap { font-size: 13px; color: var(--ink-faint); margin: 0; }
 ol.steps { list-style: none; counter-reset: s; font-size: 18px; line-height: 1.42; }
 ol.steps li { counter-increment: s; position: relative; padding-left: 38px; margin-bottom: 9px; }
 ol.steps li::before {

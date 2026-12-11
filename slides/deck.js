@@ -17,6 +17,24 @@
   var deckTitle = document.body.getAttribute('data-deck') || '';
   var cur = 0;
 
+  /* ---- 본문 세로 중앙 정렬: 제목(h2) 아래 내용을 .sbody로 감싼다 ----
+     제목 위치는 장마다 같게 두고, 남는 세로 공간은 본문 위아래로 똑같이 나눈다 */
+  slides.forEach(function (s) {
+    if (s.classList.contains('cover') || s.classList.contains('chapter')) return;
+    var h = null;
+    for (var c = s.firstElementChild; c; c = c.nextElementSibling) if (c.tagName === 'H2') { h = c; break; }
+    if (!h) return;
+    var body = document.createElement('div');
+    body.className = 'sbody';
+    var n = h.nextElementSibling;
+    while (n) {
+      var next = n.nextElementSibling;
+      if (!(n.tagName === 'ASIDE' && n.classList.contains('note'))) body.appendChild(n);
+      n = next;
+    }
+    h.after(body);
+  });
+
   /* ---- 차시 라벨·쪽번호 부여 ---- */
   var chap = '';
   slides.forEach(function (s, i) {
