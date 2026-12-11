@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AICE BASIC 3일 완성 · 경북기계금속고 | 강의 슬라이드</title>
-<link rel="stylesheet" href="deck.css?v=20261212c">
+<link rel="stylesheet" href="deck.css?v=20261212d">
 </head>
 <body class="hub-body">
 <div class="hub">
@@ -127,7 +127,6 @@
   async function getText(u) { var r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u); return r.text(); }
   async function bundle(deck) {
     var html = await getText(deck), css = await getText('deck.css'), js = await getText('deck.js');
-    js = js.split('href="index.html"').join('href="' + new URL('index.html', location.href).href + '"'); /* ⌂ 일정 → 온라인 허브 */
     html = html.replace(/<link rel="stylesheet" href="deck\.css(\?[^"]*)?">/, function () { return '<style>\n' + css + '\n</style>'; });
     html = html.replace(/<script src="deck\.js(\?[^"]*)?"><\/script>/, function () { return '<script>\n' + js.replace(/<\/script/gi, '<\\/script') + '\n</' + 'script>'; });
     var imgs = Array.from(new Set(html.match(/img\/[\w.-]+\.(?:webp|png|jpe?g|svg)/g) || []));

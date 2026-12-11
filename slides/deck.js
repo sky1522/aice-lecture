@@ -70,7 +70,6 @@
       }).join('') +
     '</div><div class="tip"></div></div>' +
     '<div class="row">' +
-    '<a href="index.html" title="3일 일정으로">⌂ 일정</a>' +
     '<span class="ch"><i class="dot"></i><span></span></span>' +
     '<span class="grow"></span>' +
     '<span class="frag-dot"></span>' +
@@ -78,7 +77,6 @@
     '<span class="cnt"></span>' +
     '<button type="button" data-act="next" title="다음 (→)">▶</button>' +
     '<button type="button" data-act="toc" title="목차 (T)">☰ 목차</button>' +
-    '<button type="button" data-act="note" title="강사 메모 (N)">메모</button>' +
     '<button type="button" data-act="fs" title="전체화면 (F)">⛶</button>' +
     '</div>';
   document.body.appendChild(bar);
@@ -171,7 +169,7 @@
   /* ---- 목차 패널 ---- */
   var toc = document.createElement('nav');
   toc.className = 'toc-panel';
-  var html = '<div class="help"><b>단축키</b> → 다음 · ← 이전 · T 목차 · N 메모 · F 전체화면 · Home/End</div>';
+  var html = '';
   var lastCh = null;
   slides.forEach(function (s, i) {
     var c = s.dataset.chapter || null;
