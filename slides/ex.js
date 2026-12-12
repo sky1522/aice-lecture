@@ -1,10 +1,180 @@
 /* 예시 칩 <span class="ex" data-ex="키">에 마우스를 올리면 미니 데모 툴팁이 뜨고 자동 재생된다.
    마우스를 떼거나 장을 넘기면 닫히고 멈춤. 터치 화면은 탭으로 열고 닫기.
    새 데모: buildXxx(box, chip, T) 를 만들고 DEMOS에 [태그, 제목, 함수] 등록.
-   T.after / T.loop / T.anim 으로 건 타이머는 툴팁이 닫힐 때 자동 정지. */
+   T.after / T.loop / T.anim 으로 건 타이머는 툴팁이 닫힐 때 자동 정지.
+   용어 풀이(.term)도 같은 툴팁을 쓴다 — 아래 TERMS 사전 참고. */
 (function () {
   'use strict';
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.ex[data-ex]'));
+  /* ========== 용어 풀이: 장마다 처음 나온 어려운 용어에 점선 밑줄 → 마우스를 올리면 쉬운 설명 ==========
+     TERMS[이름] = [영문·별칭, 설명, 예시(선택)]. ALIAS는 다른 표기 → TERMS 이름.
+     자동 표시에서 빠지는 곳: 표지·차시 구분 장, 장 제목(h2·h3)에 이미 나온 용어, 퀴즈(.flip·.opts), 예시 데모 칩.
+     한 장에 최대 12개. 자동으로 잘못 잡히는 곳은 HTML에 <span class="term" data-term="이름">글자</span>로 직접 적으면 그걸 씀. */
+  var VIS_ENC = '<table class="tm-t"><tr><th>글자</th><th></th><th>urban</th><th>suburban</th><th>rural</th></tr>' +
+    '<tr><td>urban</td><td>→</td><td><b>1</b></td><td>0</td><td>0</td></tr>' +
+    '<tr><td>suburban</td><td>→</td><td>0</td><td><b>1</b></td><td>0</td></tr>' +
+    '<tr><td>rural</td><td>→</td><td>0</td><td>0</td><td><b>1</b></td></tr></table>';
+  var VIS_SCALE = '<table class="tm-t"><tr><th></th><th>원래 값</th><th></th><th>0~1로 맞춤</th></tr>' +
+    '<tr><td>나이</td><td>22 · 41 · 60</td><td>→</td><td><b>0 · 0.5 · 1</b></td></tr>' +
+    '<tr><td>소득</td><td>22,499 · 65,072 · 107,645</td><td>→</td><td><b>0 · 0.5 · 1</b></td></tr></table>';
+  var TERMS = {
+    '인코딩': ['Encoding', '글자로 된 값을 컴퓨터가 계산할 수 있는 <b>숫자로 바꾸는</b> 것. 모델은 숫자만 계산할 수 있어서, 범주형 값은 학습 전에 숫자로 바꿔야 합니다.', VIS_ENC + '<p class="tm-ex">AIDU 딥러닝에서는 인코더 <b>sparse</b>를 고르면 이렇게 바뀝니다.</p>'],
+    '원-핫 인코딩': ['One-hot Encoding', '범주마다 칸을 하나씩 만들고 <b>해당하는 칸에만 1</b>, 나머지는 0을 넣는 방식. 번호 크기에 엉뚱한 의미가 생기지 않습니다.', VIS_ENC + '<p class="tm-ex">AIDU 딥러닝의 인코더 <b>sparse</b>가 이 방식입니다.</p>'],
+    '레이블 인코딩': ['Label Encoding', '범주마다 0, 1, 2… <b>번호표</b>를 붙이는 방식. 간단하지만 "2가 1보다 크다"는 엉뚱한 의미가 생길 수 있습니다.', '예) urban = 0, suburban = 1, rural = 2'],
+    '스케일링': ['Scaling', '단위·범위가 제각각인 숫자들을 <b>비슷한 범위로 맞추는</b> 것. 소득(수만)처럼 큰 숫자가 나이(수십)보다 중요해 보이는 착시를 막습니다.', VIS_SCALE + '<p class="tm-ex">시험 지문은 대부분 "스케일링 불필요" — 지시가 있을 때만 합니다.</p>'],
+    'sparse': ['AIDU 인코더 설정', 'AIDU 딥러닝에서 범주형 Input에 고르는 <b>데이터 인코더</b> 값. 범주형 값을 <b>원-핫 인코딩</b>(해당 칸만 1)으로 바꿔 줍니다.', '지문 "범주형 변수는 sparse로" → 그대로 선택'],
+    '디코더': ['Decoder', 'AIDU 딥러닝의 <b>출력(Output) 설정</b>. 모델이 낸 숫자를 결과 형태로 바꾸는 부분으로, 분류면 <b>classifier</b>를 고릅니다.'],
+    'classifier': ['분류기', '결과를 <b>그룹(클래스) 중 하나로</b> 내는 모델. AIDU 딥러닝 출력 설정에서는 디코더 값으로 classifier를 고릅니다.'],
+    'category': ['AIDU 데이터 유형', 'Output 데이터 유형을 <b>범주형</b>으로 정하는 값. 이걸 골라야 <b>분류</b>로 학습됩니다. (회귀면 numeric)'],
+    'numeric': ['AIDU 데이터 유형', 'Output 데이터 유형을 <b>수치형</b>으로 정하는 값. <b>회귀</b> 문제에서 고릅니다. (분류면 category)'],
+    '결측치': ['Missing Value', '<b>비어 있는 값(빈칸)</b>. 설문에 답을 안 했거나 기록이 빠진 경우입니다. 대부분의 모델은 빈칸을 계산하지 못해 학습 전에 채우거나 지웁니다.', '예) 소득 칸이 빈 직원 → AIDU에서는 <b>Missing</b> 개수로 표시'],
+    '이상치': ['Outlier', '다른 값들과 <b>동떨어지게 튀는 값</b>. 입력 실수일 수도, 진짜 특별한 사건일 수도 있습니다.', '예) 용돈 3·4·5·5만 원 사이의 <b>100만 원</b>'],
+    '종속변수': ['Target · Output · Y', 'AI가 <b>맞히려는 값</b>(정답 열). AIDU에서는 <b>Output</b>으로 지정합니다.', '예) 1회의 burnout_risk (번아웃 위험 1 / 정상 0)'],
+    '독립변수': ['Input · X', '예측에 쓰는 <b>재료</b>가 되는 열들. AIDU에서는 <b>Input</b>.', '예) 나이·수면시간·근무시간으로 번아웃 위험을 예측'],
+    '관측치': ['Observation', '표의 <b>한 줄(행)</b>에 담긴 대상 하나.', '예) 직원 1명, 하루치 기록 1일'],
+    '레이블': ['Label', '데이터마다 붙어 있는 <b>정답 이름표</b>. 지도학습은 레이블이 있는 데이터로 배웁니다.', '예) 사진 → "사과", 메일 → "스팸"'],
+    '범주형': ['Categorical', '정해진 <b>그룹 중 하나</b>를 나타내는 값. 숫자로 적혀 있어도 이름표 역할이면 범주형입니다.', '예) 지역(urban·rural), 등급 1·2·3, 위험 0/1'],
+    '수치형': ['Numeric', '크기를 비교하고 <b>평균을 낼 수 있는</b> 숫자 값.', '예) 나이, 소득, 온도, 스트레스 점수 0~10'],
+    '불리언': ['Boolean', '<b>참 / 거짓</b> 두 가지 값만 있는 것. 보통 1 / 0으로 바꿔 씁니다.', '예) VIP 여부, 구매 여부'],
+    '표준편차': ['Standard Deviation · std', '값들이 평균에서 <b>얼마나 퍼져 있는지</b> 나타낸 숫자. 작으면 평균 근처에 모여 있고, 크면 넓게 흩어져 있습니다.', '예) 점수가 70·70·70이면 0, 40·70·100이면 훨씬 큼'],
+    '중앙값': ['Median · 50%', '값을 크기순으로 줄 세웠을 때 <b>한가운데</b> 값. 튀는 값(이상치)에 잘 흔들리지 않습니다.', '예) 3·4·5·5·100 → 중앙값 5 (평균은 23.4)'],
+    '최빈값': ['Mode · top', '가장 <b>많이 나온</b> 값. 범주형 결측치를 채울 때 씁니다(AIDU: most_frequent).', '예) urban · urban · rural → urban'],
+    '사분위수': ['Quartile · Q1 · Q3', '값을 크기순으로 줄 세워 <b>네 덩어리로 나누는 경계</b>. Q1은 아래에서 25%, Q2는 중앙값(50%), Q3는 75% 지점.', '예) 100명을 키 순서로 세우면 25번째쯤 = Q1, 75번째쯤 = Q3'],
+    'IQR': ['사분위 범위', '<b>Q3 − Q1</b>. 가운데 50% 데이터가 퍼진 폭으로, 이상치 기준(Q1 − 1.5×IQR, Q3 + 1.5×IQR)을 정할 때 씁니다.', '예) Q1 = 10, Q3 = 30 → IQR = 20'],
+    '기술통계': ['Descriptive Statistics', '데이터를 <b>몇 개의 숫자로 요약</b>한 것 — 개수, 평균, 최솟값, 최댓값, 중앙값 등. AIDU의 기초정보분석 표가 이것입니다.'],
+    '상관관계': ['Correlation', '두 변수가 <b>함께 움직이는 정도</b>. 상관계수로 −1 ~ +1 사이 숫자로 나타냅니다.', '+1에 가까우면 같이 커짐 · 0이면 관계 없음 · −1에 가까우면 반대로 움직임'],
+    '음의 상관': ['Negative Correlation', '한쪽이 커질수록 <b>다른 쪽은 작아지는</b> 관계. 상관계수가 0보다 작고, "가장 강한 음의 상관" = 가장 작은 음수입니다.', '예) 기온 ↑ → 난방 전력 ↓'],
+    '양의 상관': ['Positive Correlation', '한쪽이 커질수록 <b>다른 쪽도 커지는</b> 관계. 상관계수가 0보다 큽니다.', '예) 공부 시간 ↑ → 점수 ↑'],
+    '분포': ['Distribution', '값들이 <b>어느 구간에 얼마나 몰려 있는지</b>의 모양.', '예) 하루 스마트폰 사용이 2~3시간에 가장 많이 몰림'],
+    '히스토그램': ['Histogram', '값을 구간으로 나눠 <b>구간마다 개수</b>를 막대 높이로 그린 그래프. AIDU에서는 <b>분포차트</b>.'],
+    '분포차트': ['AIDU 차트 · 히스토그램', '값을 구간으로 나눠 <b>구간마다 개수(빈도)</b>를 막대로 보여 주는 차트.', '지문 "가장 많은 구간", "빈도가 가장 높은" → 분포차트'],
+    '히트맵': ['Heatmap', '여러 변수 사이의 <b>상관계수를 색</b>으로 칠한 표. 색이 진할수록 관계가 강합니다.', '지문 "상관관계", "양의/음의 상관" → 히트맵'],
+    '박스차트': ['Box Plot', '중앙값·Q1·Q3·이상치를 <b>상자 모양</b>으로 보여 주는 그래프. 그룹끼리 비교하기 좋습니다.', '지문 "중앙값", "Q3", "이상치", "~별 비교" → 박스차트'],
+    '산점도': ['Scatter Plot', '두 수치형 변수를 가로·세로축에 놓고 <b>점</b>으로 찍은 그래프. 점이 기울어진 방향으로 관계를 봅니다.'],
+    'EDA': ['탐색적 데이터 분석', '모델을 만들기 전에 <b>표·그래프로 데이터를 먼저 살펴보는</b> 단계.', '예) 빈칸은 몇 개? 튀는 값은? 어떤 변수끼리 관계가 있나?'],
+    '전처리': ['Preprocessing', '학습 전에 <b>데이터를 다듬는</b> 일 — 빈칸 채우기, 튀는 값 처리, 숫자 범위 맞추기, 글자를 숫자로 바꾸기.'],
+    '머신러닝': ['Machine Learning', '사람이 규칙을 일일이 쓰는 대신, <b>데이터를 보고 컴퓨터가 스스로 규칙을 찾는</b> 방법.'],
+    '딥러닝': ['Deep Learning', '머신러닝 중에서 <b>인공신경망을 여러 층 깊게</b> 쌓아 학습하는 방식. 사진·음성처럼 복잡한 데이터에 강합니다.'],
+    '인공신경망': ['Neural Network', '뇌의 신경세포 연결을 흉내 낸 계산 구조. <b>노드(동그라미)</b>들이 층층이 연결되어 숫자를 주고받습니다.'],
+    '지도학습': ['Supervised Learning', '<b>정답(레이블)이 있는</b> 데이터로 배우는 방법. 분류와 회귀가 여기에 속합니다.'],
+    '비지도학습': ['Unsupervised Learning', '<b>정답 없이</b> 데이터끼리 비슷한 것을 묶거나 구조를 찾는 방법.', '예) 취향 비슷한 고객끼리 그룹 만들기'],
+    '강화학습': ['Reinforcement Learning', '<b>시행착오</b>를 하며 보상을 많이 받는 행동을 스스로 익히는 방법.', '예) 알파고, 게임 AI'],
+    '군집': ['Clustering', '정답 없이 <b>비슷한 것끼리 묶는</b> 것(비지도학습). AICE BASIC 실습에는 나오지 않습니다.'],
+    '시계열': ['Time Series', '<b>시간 순서</b>대로 쌓인 데이터로 다음 값을 예측하는 문제. AICE BASIC 실습에는 나오지 않습니다.', '예) 날짜별 매출로 다음 주 매출 예측'],
+    '분류': ['Classification', '정해진 <b>그룹 중 하나</b>를 맞히는 문제.', '예) 합격/불합격, 번아웃 위험/정상'],
+    '회귀': ['Regression', '<b>연속된 숫자 값</b>(얼마일까?)을 맞히는 문제.', '예) 집값, 기온, 전력 사용량'],
+    '알고리즘': ['Algorithm', '문제를 푸는 <b>방법·절차</b>. 여기서는 모델을 만드는 방식(의사결정나무, KNN 등)을 말합니다.'],
+    '가중치': ['Weight', '입력마다 <b>얼마나 중요하게 볼지</b> 곱해 주는 숫자. 학습은 이 숫자를 조금씩 고쳐 가는 과정입니다.'],
+    '편향': ['Bias', '계산 결과에 더해 주는 <b>기본값</b>. 가중치와 함께 학습 중에 고쳐집니다.'],
+    '은닉층': ['Hidden Layer', '입력층과 출력층 <b>사이</b>의 층. 패턴을 찾는 계산이 여기서 일어납니다. AIDU의 FC 레이어 수 = 은닉층 개수.'],
+    '노드': ['Node · 뉴런', '신경망 그림의 <b>동그라미 하나</b>. 숫자를 받아 계산한 뒤 다음 층으로 넘깁니다.'],
+    '하이퍼파라미터': ['Hyperparameter', '학습 <b>전에 사람이 정해 주는</b> 설정값.', '예) 반복 횟수(Epochs), 묶음 크기(Batch Size), 드롭아웃'],
+    'Epochs': ['에폭', '<b>전체 데이터를 몇 바퀴</b> 반복해서 학습할지. 지문에서는 "전체 데이터의 학습 횟수".', '예) Epochs 20 = 데이터 전체를 20번 봄'],
+    'Batch Size': ['배치 크기', '가중치를 한 번 고칠 때 <b>데이터를 몇 개씩 묶어서</b> 볼지. 지문에서는 "가중치 업데이트에 사용되는 데이터 묶음".', '예) 데이터 1,000개 · Batch 100 → 한 바퀴에 10번 고침'],
+    'Learning Rate': ['학습률', '가중치를 한 번에 <b>얼마나 크게 고칠지</b>(보폭). 너무 크면 정답을 지나치고, 너무 작으면 느립니다.'],
+    '드롭아웃': ['Dropout', '과적합을 막으려고 학습 중 노드 일부를 <b>무작위로 끄는</b> 비율.', '예) 0.2 = 20%를 끔'],
+    'Early Stop': ['조기 종료', '검증 성능이 더 좋아지지 않으면 <b>학습을 일찍 멈추는</b> 장치. 과적합을 막습니다.'],
+    'FC 레이어': ['Fully Connected Layer', '앞 층의 모든 노드와 <b>빠짐없이 연결된</b> 층. AIDU에서 FC 레이어 <b>수</b> = 은닉층 개수, <b>크기</b> = 층마다 노드 수.'],
+    'Optimizer': ['옵티마이저', '오차를 줄이도록 <b>가중치를 고치는 방법</b>. 보통 Adam을 씁니다.'],
+    '활성함수': ['Activation Function', '노드가 계산한 값을 <b>다음으로 넘기기 전에 모양을 바꾸는</b> 함수. 출력층에서는 결과 형태(확률, 숫자)를 정합니다.', '지문이 정해 줌 — 분류 softmax, 회귀 relu'],
+    'Softmax': ['소프트맥스', '여러 클래스의 점수를 <b>합이 1인 확률</b>로 바꿔 줍니다. 분류 출력에 씁니다.', '예) 정상 0.8 · 위험 0.2 → "정상"'],
+    'Sigmoid': ['시그모이드', '어떤 값이든 <b>0~1 사이</b>로 바꿔 확률처럼 만들어 줍니다. 0.5를 기준으로 둘 중 하나를 고르는 분류에 씁니다.'],
+    'ReLU': ['렐루', '음수는 <b>0</b>으로, 양수는 <b>그대로</b> 내보내는 함수. 회귀 문제에서 지문이 자주 지정합니다.'],
+    '과대적합': ['Overfitting · 과적합', '훈련 데이터를 <b>통째로 외워서</b>, 처음 보는 데이터에서는 오히려 못 맞히는 상태.', '예) 문제집 답만 외운 학생'],
+    '과소적합': ['Underfitting', '모델이 너무 단순해서 <b>패턴조차 못 배운</b> 상태. 훈련 데이터에서도 성적이 낮습니다.'],
+    '일반화': ['Generalization', '<b>처음 보는 데이터</b>에서도 잘 맞히는 능력 = 진짜 실력.'],
+    '교차검증': ['Cross Validation', '데이터를 여러 조각(fold)으로 나눠 <b>돌아가며 검증</b>하고 성능을 평균 내는 방법. 운 좋은 한 번의 점수에 속지 않게 합니다.'],
+    'fold': ['폴드', '교차검증에서 데이터를 나눈 <b>조각</b>.', '예) fold 수 5 = 5조각으로 나눠 5번 검증'],
+    'stratifiedkfold': ['Stratified K-Fold', '조각마다 <b>정답 비율</b>(예: 위험 26%)이 똑같도록 나누는 교차검증. 분류 문제에 씁니다.'],
+    '혼동행렬': ['Confusion Matrix', '실제 정답과 모델의 예측을 <b>표로 맞대어</b>, 맞힌 것과 틀린 것의 개수를 칸마다 센 표. 대각선이 맞힌 개수입니다.'],
+    '정확도': ['Accuracy', '전체 중 <b>맞힌 비율</b>. 클수록 좋습니다.', '예) 600명 중 522명 맞힘 → 0.87'],
+    '정밀도': ['Precision', '"위험"이라고 <b>예측한 것 중</b> 진짜 위험인 비율. 헛짚지 않는 능력.'],
+    '재현율': ['Recall', '<b>실제 위험군 중</b> 모델이 찾아낸 비율. 놓치지 않는 능력.'],
+    'F1 Score': ['F1 점수', '정밀도와 재현율을 <b>함께 본</b> 점수(조화평균). 둘 중 하나라도 낮으면 F1도 낮아집니다.'],
+    'MAE': ['평균 절대 오차', '오차 크기(부호 없이)의 <b>평균</b>. 작을수록 좋습니다.', '예) 오차 +2, −1, +3 → (2+1+3) ÷ 3 = 2'],
+    'MSE': ['평균 제곱 오차', '오차를 <b>제곱해서 평균</b>. 큰 오차를 더 크게 벌줍니다. 작을수록 좋습니다.', '예) 오차 +2, −1, +3 → (4+1+9) ÷ 3 ≈ 4.67'],
+    'RMSE': ['평균 제곱근 오차', 'MSE에 <b>제곱근</b>을 씌운 값. 원래 단위로 돌아와 읽기 쉽습니다. 작을수록 좋습니다.'],
+    'R²': ['결정계수 · R-squared', '모델이 값의 변화를 <b>얼마나 설명하는지</b>. 1에 가까울수록 좋습니다.'],
+    '오차': ['Error', '<b>실제값 − 예측값</b>. 0에 가까울수록 잘 맞힌 것.'],
+    '손실': ['Loss', '모델이 <b>얼마나 틀렸는지</b>를 나타낸 숫자. 학습은 이 값을 줄여 가는 과정입니다.'],
+    '변수 영향도': ['Feature Importance', '예측할 때 <b>어떤 변수가 크게 작용했는지</b> 순위로 보여 주는 결과.'],
+    '시뮬레이션': ['Simulation', '가상의 값을 직접 넣어 보고 모델이 <b>뭐라고 예측하는지</b> 확인하는 기능.'],
+    'AutoML': ['자동 머신러닝', '모델 고르기·설정 조정처럼 어려운 과정을 <b>자동으로</b> 해 주는 머신러닝.'],
+    '노코드': ['No-code', '코딩 없이 <b>마우스 클릭</b>만으로 기능을 쓰는 방식.'],
+    'GPU': ['그래픽 처리 장치', '그래픽카드의 계산 칩. 단순한 계산을 <b>동시에 아주 많이</b> 해서 딥러닝을 빠르게 돌립니다.'],
+    '클라우드': ['Cloud', '내 컴퓨터 대신 인터넷 너머 <b>회사의 컴퓨터를 빌려</b> 쓰는 것.'],
+    '빅데이터': ['Big Data', '스마트폰·센서·SNS 등에서 쏟아지는 <b>아주 많은 양</b>의 데이터.'],
+    '튜링 테스트': ['Turing Test', '대화 상대가 <b>기계인지 사람인지 구분하지 못하면</b> 기계가 "생각한다"고 보자는 시험. 1950년 앨런 튜링이 제안했습니다.'],
+    '전문가 시스템': ['Expert System', '전문가의 지식을 <b>"만약 ~이면 ~" 규칙</b>으로 사람이 직접 입력해 둔 AI.'],
+    '생성형 AI': ['Generative AI', '글·그림·영상 등을 <b>새로 만들어 내는</b> AI.', '예) ChatGPT, 이미지 생성 AI'],
+    '블랙박스': ['Black Box', '속이 안 보이는 상자처럼 <b>왜 그런 답을 냈는지 설명하기 어려운</b> 것.'],
+    '에이전트': ['Agent', '강화학습에서 <b>행동하는 주체</b>. 환경 속에서 행동하고 보상을 받으며 배웁니다.', '예) 게임 캐릭터, 로봇'],
+    'CSV': ['Comma-Separated Values', '<b>쉼표(,)로 칸을 나눈</b> 표 파일. 엑셀로도 열립니다.'],
+    'UTF-8': ['문자 인코딩', '글자를 파일에 저장하는 <b>약속(규칙)</b> 중 하나. 파일과 규칙이 안 맞으면 한글이 깨지는데, 그때는 한글용 규칙인 CP949를 고릅니다.'],
+    '구분자': ['Delimiter', '표 파일에서 <b>칸과 칸을 나누는 기호</b>. CSV는 쉼표(,).'],
+    'Z-Score': ['표준점수', '평균에서 <b>표준편차 몇 개만큼</b> 떨어져 있는지 나타낸 점수. 보통 ±3을 넘으면 이상치로 봅니다.'],
+    '조화평균': ['Harmonic Mean', '비율을 평균 낼 때 쓰는 방식. <b>작은 값 쪽으로 끌려가서</b>, 하나라도 낮으면 결과가 낮아집니다.'],
+    'kWh': ['킬로와트시', '전력량 단위. <b>1kW짜리 전기를 1시간</b> 쓴 양.']
+  };
+  var ALIAS = {
+    '데이터 인코더': 'sparse', '인코더': 'sparse', '신경망': '인공신경망', '뉴런': '노드',
+    '상관계수': '상관관계', 'most_frequent': '최빈값', '과적합': '과대적합', '일반화 성능': '일반화',
+    '교차 검증': '교차검증', 'Epoch': 'Epochs', 'Batch': 'Batch Size', '학습률': 'Learning Rate',
+    'Dropout': '드롭아웃', '조기 종료': 'Early Stop', 'Adam': 'Optimizer', '활성 함수': '활성함수',
+    'Accuracy': '정확도', 'Precision': '정밀도', 'Recall': '재현율', 'F1': 'F1 Score',
+    '노코딩': '노코드', 'CP949': 'UTF-8', '제1사분위수': '사분위수', '제3사분위수': '사분위수'
+  };
+  function markTerms() {
+    var lower = {}, keys = [];
+    function add(k, canon) { lower[k.toLowerCase()] = canon; keys.push(k); }
+    Object.keys(TERMS).forEach(function (k) { add(k, k); });
+    Object.keys(ALIAS).forEach(function (k) { add(k, ALIAS[k]); });
+    keys.sort(function (a, b) { return b.length - a.length; });
+    var re = new RegExp(keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'gi');
+    var isW = function (ch) { return !!ch && /[A-Za-z0-9_.\/-]/.test(ch); };   // 파일 이름 속 .csv 등은 제외
+    var MAX = 12;   // 한 장에 밑줄 최대 개수 (정리 장이 밑줄로 뒤덮이지 않게)
+    var SKIP = 'svg, script, style, h1, h2, .kicker, .tag, .ex, .term, .flip, .opts, aside.note, .ex-tip, button';
+    var out = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.stage > .slide:not(.cover):not(.chapter)'), function (slide) {
+      var used = {}, cnt = 0;
+      // 제목(h2·h3)에 나온 용어 = 이 장이 바로 그 용어를 설명하는 장 → 밑줄 생략
+      Array.prototype.forEach.call(slide.querySelectorAll('h2, h3'), function (h) {
+        (h.textContent.match(re) || []).forEach(function (m) { used[lower[m.toLowerCase()]] = 1; });
+      });
+      Array.prototype.forEach.call(slide.querySelectorAll('.term[data-term]'), function (t) { used[t.dataset.term] = 1; out.push(t); });
+      var walker = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+      while ((n = walker.nextNode())) if (n.nodeValue.trim() && !n.parentNode.closest(SKIP)) nodes.push(n);
+      nodes.forEach(function (node) {
+        var text = node.nodeValue, frag = null, last = 0, m;
+        re.lastIndex = 0;
+        while ((m = re.exec(text))) {
+          var w = m[0], canon = lower[w.toLowerCase()], s = m.index, e = s + w.length;
+          if (used[canon] || cnt >= MAX) continue;
+          if (/^[A-Za-z0-9]/.test(w) && isW(text[s - 1])) continue;   // 영문 용어는 단어 경계에서만
+          if (/[A-Za-z0-9]$/.test(w) && isW(text[e])) continue;
+          used[canon] = 1; cnt++;
+          if (!frag) frag = document.createDocumentFragment();
+          frag.appendChild(document.createTextNode(text.slice(last, s)));
+          var sp = document.createElement('span');
+          sp.className = 'term'; sp.dataset.term = canon; sp.textContent = w;
+          frag.appendChild(sp); out.push(sp);
+          last = e;
+        }
+        if (frag) { frag.appendChild(document.createTextNode(text.slice(last))); node.parentNode.replaceChild(frag, node); }
+      });
+    });
+    return out;
+  }
+  function fillTerm(chip) {
+    var name = chip.dataset.term, t = TERMS[name];
+    if (!t) return false;
+    tip.className = 'ex-tip term-tip';
+    tip.innerHTML = '<div class="ex-h"><span class="tag2">용어</span><b>' + name + '</b><span class="tm-en">' + t[0] + '</span></div>' +
+      '<div class="ex-body"><p class="tm-d">' + t[1] + '</p>' +
+      (t[2] ? (t[2].charAt(0) === '<' ? t[2] : '<p class="tm-ex">' + t[2] + '</p>') : '') + '</div>';
+    return true;
+  }
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.ex[data-ex]')).concat(markTerms());
   if (!chips.length) return;
   var NS = 'http://www.w3.org/2000/svg';
   function S(tag, attrs, parent) {
@@ -916,7 +1086,7 @@
   };
 
   /* ---------- 툴팁 열기·닫기·위치 ---------- */
-  var tip = null, curChip = null, stopFn = null, closeT = null;
+  var tip = null, curChip = null, stopFn = null, closeT = null, openT = null;
   function close() {
     clearTimeout(closeT);
     if (stopFn) { stopFn(); stopFn = null; }
@@ -928,16 +1098,20 @@
     clearTimeout(closeT);
     if (curChip === chip) return;
     close();
-    var slide = chip.closest('.slide'), d = DEMOS[chip.dataset.ex];
+    var slide = chip.closest('.slide'), d = chip.dataset.term ? null : DEMOS[chip.dataset.ex];
+    if (!d && !TERMS[chip.dataset.term]) return;
     if (!tip || tip.parentNode !== slide) {
       tip = document.createElement('div'); tip.className = 'ex-tip';
       tip.addEventListener('mouseenter', function () { clearTimeout(closeT); });
       tip.addEventListener('mouseleave', later);
       slide.appendChild(tip);
     }
-    tip.innerHTML = '<div class="ex-h"><span class="tag2">' + d[0] + '</span><b>' + d[1] + '</b></div><div class="ex-body"></div>';
-    var T = mkTimers(), ret = d[2](tip.querySelector('.ex-body'), chip, T);
-    stopFn = function () { T.stop(); if (typeof ret === 'function') ret(); };
+    if (d) {
+      tip.className = 'ex-tip';
+      tip.innerHTML = '<div class="ex-h"><span class="tag2">' + d[0] + '</span><b>' + d[1] + '</b></div><div class="ex-body"></div>';
+      var T = mkTimers(), ret = d[2](tip.querySelector('.ex-body'), chip, T);
+      stopFn = function () { T.stop(); if (typeof ret === 'function') ret(); };
+    } else fillTerm(chip);
     curChip = chip; chip.classList.add('open');
     // 위치: 슬라이드(1280×720) 좌표로 계산 — 칩 위쪽, 공간이 없으면 아래쪽
     var sr = slide.getBoundingClientRect(), cr = chip.getBoundingClientRect(), k = sr.width / 1280;
@@ -950,8 +1124,12 @@
   }
   function later() { clearTimeout(closeT); closeT = setTimeout(close, 220); }
   chips.forEach(function (c) {
-    c.addEventListener('mouseenter', function () { open(c); });
-    c.addEventListener('mouseleave', later);
+    c.addEventListener('mouseenter', function () {
+      clearTimeout(openT);
+      if (c.dataset.term) openT = setTimeout(function () { open(c); }, 120);   // 글을 읽다 스치기만 해도 뜨지 않게
+      else open(c);
+    });
+    c.addEventListener('mouseleave', function () { clearTimeout(openT); later(); });
     c.addEventListener('click', function (e) { e.stopPropagation(); if (curChip === c) close(); else open(c); });
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
@@ -959,5 +1137,5 @@
   // 다른 장으로 넘어가면(덱 엔진이 .active를 뺌) 닫고 애니메이션 정지
   var mo = new MutationObserver(function () { if (curChip && !curChip.closest('.slide').classList.contains('active')) close(); });
   chips.forEach(function (c) { mo.observe(c.closest('.slide'), { attributes: true, attributeFilter: ['class'] }); });
-  document.addEventListener('pointerdown', function (e) { if (curChip && !e.target.closest('.ex-tip, .ex')) close(); });
+  document.addEventListener('pointerdown', function (e) { if (curChip && !e.target.closest('.ex-tip, .ex, .term')) close(); });
 })();

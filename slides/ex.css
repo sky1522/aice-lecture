@@ -35,3 +35,17 @@
 .ex-tip .ex-st b { color: var(--ink); }
 .ex-tip td .ex, .ex-tip h3 .ex { font-size: inherit; }
 @keyframes pop { from { transform: scale(.85); } to { transform: none; } }
+
+/* 용어 풀이(.term) — 점선 밑줄, 올리면 설명 툴팁 */
+.term { border-bottom: 2px dotted var(--blue-b); cursor: help; border-radius: 3px; transition: background .15s, border-color .15s; }
+.term:hover, .term.open { background: var(--blue-l); border-bottom-color: var(--blue); }
+.ex-tip.term-tip { width: 420px; padding: 14px 18px 14px; }
+.term-tip .ex-h { margin-bottom: 8px; flex-wrap: wrap; }
+.term-tip .ex-h .tag2 { background: var(--green); }
+.term-tip .ex-h .tm-en { font-size: 14px; color: var(--ink-faint); font-weight: 600; }
+.term-tip .tm-d { margin: 0; font-size: 16.5px; line-height: 1.55; }
+.term-tip .tm-ex { margin: 8px 0 0; font-size: 14.5px; color: var(--ink-soft); background: var(--bg); border-radius: 8px; padding: 6px 10px; }
+.term-tip .tm-t { margin-top: 10px; font-size: 14px; }
+.term-tip .tm-t th { color: var(--ink-soft); background: var(--bg); font-size: 12.5px; padding: 4px; }
+.term-tip .tm-t td { padding: 3px 4px; }
+.term-tip .tm-t td b { color: var(--blue-d); }
