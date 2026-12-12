@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DAY 2 · 데이터 가공과 모델 학습 | AICE BASIC 3일 완성</title>
 <link rel="stylesheet" href="deck.css?v=20261212e">
+<link rel="stylesheet" href="ex.css?v=20261212f">
 <style>
   .cm { border-collapse: separate; border-spacing: 6px; font-size: 22px; }
   .cm th { font-size: 16px; color: var(--ink-soft); font-weight: 700; padding: 4px 8px; }
@@ -375,13 +376,13 @@
 
 <section class="slide" data-title="하이퍼파라미터">
   <div class="kicker">Hyperparameters</div>
-  <h2>하이퍼파라미터 = <em>사람이 미리 정하는</em> 학습 설정</h2>
+  <h2>하이퍼파라미터 = <em>사람이 미리 정하는</em> 학습 설정<span class="ex-hint">🔍 마우스를 올려 보세요</span></h2>
   <table class="t compact">
     <tr><th style="width:210px">이름</th><th>뜻 (시험 지문에서 이렇게 설명됨)</th></tr>
-    <tr><td>Epochs</td><td><b>전체 데이터</b>를 몇 번 반복해서 학습할지</td></tr>
-    <tr><td>Batch Size</td><td>가중치를 <b>한 번 업데이트</b>할 때 쓰는 데이터 묶음 크기</td></tr>
-    <tr><td>Learning Rate</td><td>가중치를 고칠 때의 <b>보폭</b>(학습률)</td></tr>
-    <tr><td>Dropout</td><td>과적합 방지를 위해 <b>노드를 무작위로 끄는</b> 비율</td></tr>
+    <tr><td><span class="ex" data-ex="epochs">Epochs</span></td><td><b>전체 데이터</b>를 몇 번 반복해서 학습할지</td></tr>
+    <tr><td><span class="ex" data-ex="batch">Batch Size</span></td><td>가중치를 <b>한 번 업데이트</b>할 때 쓰는 데이터 묶음 크기</td></tr>
+    <tr><td><span class="ex" data-ex="lr">Learning Rate</span></td><td>가중치를 고칠 때의 <b>보폭</b>(학습률)</td></tr>
+    <tr><td><span class="ex" data-ex="dropout">Dropout</span></td><td>과적합 방지를 위해 <b>노드를 무작위로 끄는</b> 비율</td></tr>
     <tr><td>Early Stop</td><td>성능이 더 안 좋아지면 <b>학습을 일찍 멈춤</b></td></tr>
     <tr><td>FC 레이어 수 / 크기</td><td>은닉층의 <b>개수</b> / 층마다 <b>노드 수</b></td></tr>
     <tr><td>Optimizer</td><td>오차를 줄이는 방법 (보통 Adam)</td></tr>
@@ -391,14 +392,14 @@
 
 <section class="slide" data-title="대표 머신러닝 알고리즘">
   <div class="kicker">Algorithms</div>
-  <h2>AIDU에서 만나는 <em>대표 알고리즘</em></h2>
+  <h2>AIDU에서 만나는 <em>대표 알고리즘</em><span class="ex-hint">🔍 마우스를 올려 보세요</span></h2>
   <div class="grid3">
     <div class="card top-amber"><h3>Logistic Regression</h3><p>확률로 "예/아니오"를 가르는 <b>분류</b> 모델</p></div>
     <div class="card top-teal"><h3>Linear Regression</h3><p>직선으로 숫자를 예측하는 <b>회귀</b> 모델</p></div>
-    <div class="card"><h3>Decision Tree</h3><p>스무고개처럼 질문을 이어가며 판단</p></div>
-    <div class="card"><h3>Random Forest</h3><p>나무 여러 그루의 <b>다수결</b> — 안정적</p></div>
+    <div class="card"><h3><span class="ex" data-ex="tree">Decision Tree</span></h3><p>스무고개처럼 질문을 이어가며 판단</p></div>
+    <div class="card"><h3><span class="ex" data-ex="forest">Random Forest</span></h3><p>나무 여러 그루의 <b>다수결</b> — 안정적</p></div>
     <div class="card"><h3>XGBoost / LightGBM</h3><p>앞 나무의 실수를 다음 나무가 보완</p></div>
-    <div class="card"><h3>KNN</h3><p>가장 <b>가까운 이웃</b> K개를 보고 판단</p></div>
+    <div class="card"><h3><span class="ex" data-ex="knn">KNN</span></h3><p>가장 <b>가까운 이웃</b> K개를 보고 판단</p></div>
   </div>
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>"3개 모델을 학습하고 <b>성능이 가장 좋은 것</b>을 고르시오" — 이름만 알면 되고, 원리는 깊게 안 묻습니다.</div></div>
 </section>
@@ -875,5 +876,6 @@
 
 </div>
 <script src="deck.js?v=20261212e"></script>
+<script src="ex.js?v=20261212f"></script>
 </body>
 </html>

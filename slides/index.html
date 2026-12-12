@@ -119,7 +119,7 @@
   </div>
 </div>
 <script>
-/* 슬라이드 다운로드: deck.css · deck.js · 이미지를 HTML 한 파일에 넣어 저장 (오프라인에서도 열림, 글꼴만 인터넷 필요) */
+/* 슬라이드 다운로드: deck.css · deck.js · ex.css · ex.js · 이미지를 HTML 한 파일에 넣어 저장 (오프라인에서도 열림, 글꼴만 인터넷 필요) */
 (function () {
   function toDataURL(blob) {
     return new Promise(function (ok, no) {
@@ -131,6 +131,11 @@
     var html = await getText(deck), css = await getText('deck.css'), js = await getText('deck.js');
     html = html.replace(/<link rel="stylesheet" href="deck\.css(\?[^"]*)?">/, function () { return '<style>\n' + css + '\n</style>'; });
     html = html.replace(/<script src="deck\.js(\?[^"]*)?"><\/script>/, function () { return '<script>\n' + js.replace(/<\/script/gi, '<\\/script') + '\n</' + 'script>'; });
+    if (/<script src="ex\.js/.test(html)) {   // 마우스오버 예시 데모가 있는 덱
+      var exCss = await getText('ex.css'), exJs = await getText('ex.js');
+      html = html.replace(/<link rel="stylesheet" href="ex\.css(\?[^"]*)?">/, function () { return '<style>\n' + exCss + '\n</style>'; });
+      html = html.replace(/<script src="ex\.js(\?[^"]*)?"><\/script>/, function () { return '<script>\n' + exJs.replace(/<\/script/gi, '<\\/script') + '\n</' + 'script>'; });
+    }
     var imgs = Array.from(new Set(html.match(/img\/[\w.-]+\.(?:webp|png|jpe?g|svg)/g) || []));
     for (var k = 0; k < imgs.length; k++) {
       var r = await fetch(imgs[k]); if (!r.ok) throw new Error(imgs[k]);

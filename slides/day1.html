@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DAY 1 · AI와 데이터 첫걸음 | AICE BASIC 3일 완성</title>
 <link rel="stylesheet" href="deck.css?v=20261212e">
+<link rel="stylesheet" href="ex.css?v=20261212f">
 <style>
   .timeline { display: flex; position: relative; margin-top: 40px; }
   .timeline::before { content: ''; position: absolute; left: 4%; right: 4%; top: 22px; height: 4px; background: var(--blue-l); border-radius: 4px; }
@@ -27,39 +28,6 @@
   .levels > div.me span { color: #f3f8ff; }
   table.t td.yy { background: var(--amber-l) !important; font-weight: 700; color: #a8650a; }
   table.t th.yy { background: var(--amber); }
-  /* ---- 15번 장: 예시에 마우스를 올리면 뜨는 미니 데모 툴팁 ---- */
-  .ex-line { font-size: 17px; color: var(--ink-faint); margin-top: 4px; }
-  .ex { display: inline-block; color: var(--blue-d); background: var(--blue-l); border: 1px dashed var(--blue-b); border-radius: 6px; padding: 0 8px; margin: 2px 0; cursor: help; font-weight: 600; transition: background .15s; }
-  .ex::after { content: ' 🔍'; font-size: 13px; }
-  .ex:hover, .ex.open { background: var(--blue); color: #fff; border-style: solid; border-color: var(--blue); }
-  .ex-hint { font-size: 15px; color: var(--ink-faint); margin-left: 10px; font-weight: 500; }
-  .ex-tip { position: absolute; z-index: 30; width: 520px; background: #fff; border-radius: 14px; padding: 16px 18px 14px;
-    box-shadow: 0 18px 50px rgba(16,24,40,.28), 0 0 0 1px var(--line); font-size: 16px; line-height: 1.45; color: var(--ink);
-    opacity: 0; transform: translateY(6px); transition: opacity .15s, transform .15s; pointer-events: none; }
-  .ex-tip.on { opacity: 1; transform: none; pointer-events: auto; }
-  .ex-tip .ex-h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .ex-tip .ex-h .tag2 { font-size: 13px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 5px; padding: 2px 8px; }
-  .ex-tip .ex-h b { font-size: 19px; }
-  .ex-tip .ex-cap { font-size: 14.5px; color: var(--ink-soft); margin-top: 10px; }
-  .ex-tip .ex-cap b { color: var(--ink); }
-  .ex-tip .ex-link { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--blue); font-weight: 700; text-decoration: none; }
-  .ex-tip table { width: 100%; border-collapse: collapse; font-size: 15px; text-align: center; }
-  .ex-tip th { font-size: 13.5px; padding: 6px 4px; color: #fff; }
-  .ex-tip th.in { background: var(--blue); }
-  .ex-tip th.y { background: var(--amber); }
-  .ex-tip td { padding: 5px 4px; border-bottom: 1px solid var(--line); }
-  .ex-tip td.y { background: var(--amber-l); font-weight: 700; color: #a8650a; }
-  .ex-tip tr.new td { background: #f5f9ff; }
-  .ex-tip tr.new td.y { background: #fff; color: var(--ink-faint); }
-  .ex-tip tr.new td.y.done { background: var(--red-l); color: var(--red); animation: pop .3s ease; }
-  .ex-tip .grp-lbl { display: flex; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
-  .ex-tip .grp-lbl span { text-align: center; border-radius: 4px; padding: 1px 0; }
-  .ex-tip svg, .ex-tip canvas { display: block; }
-  .ex-tip .rl { display: flex; gap: 12px; align-items: stretch; }
-  .ex-tip .rl canvas { border-radius: 8px; background: #11151c; }
-  .ex-tip .rl-side { flex: 1; display: flex; flex-direction: column; font-size: 14px; }
-  .ex-tip .rl-side .ep { font-weight: 800; font-size: 17px; color: var(--blue-d); }
-  .ex-tip .rl-side .msg { min-height: 22px; font-weight: 700; }
 </style>
 </head>
 <body class="deck-body" data-deck="DAY 1">
@@ -229,11 +197,11 @@
 
 <section class="slide" data-title="기계·금속 현장의 AI">
   <div class="kicker">Our field</div>
-  <h2>기계·금속 현장에서 AI는 <em>이미 일하고 있다</em></h2>
+  <h2>기계·금속 현장에서 AI는 <em>이미 일하고 있다</em><span class="ex-hint">🔍 마우스를 올려 보세요</span></h2>
   <div class="grid3">
-    <div class="card top-amber"><span class="ic">🔍</span><h3>불량품 검사</h3><p>카메라 사진 → "정상 / 불량" 판별</p><span class="tag cat">분류</span></div>
-    <div class="card top-amber"><span class="ic">🛠️</span><h3>설비 고장 예측</h3><p>진동·온도 센서 → "고장 날까?"</p><span class="tag cat">분류</span></div>
-    <div class="card top-amber"><span class="ic">🔌</span><h3>전력 사용량 예측</h3><p>기온·가동시간 → "몇 kWh 쓸까?"</p><span class="tag num">회귀</span></div>
+    <div class="card top-amber"><span class="ic">🔍</span><h3>불량품 검사</h3><p><span class="ex" data-ex="defect">카메라 사진 → "정상 / 불량" 판별</span></p><span class="tag cat">분류</span></div>
+    <div class="card top-amber"><span class="ic">🛠️</span><h3>설비 고장 예측</h3><p><span class="ex" data-ex="failure">진동·온도 센서 → "고장 날까?"</span></p><span class="tag cat">분류</span></div>
+    <div class="card top-amber"><span class="ic">🔌</span><h3>전력 사용량 예측</h3><p><span class="ex" data-ex="power">기온·가동시간 → "몇 kWh 쓸까?"</span></p><span class="tag num">회귀</span></div>
   </div>
   <div class="grid2 mt-l">
     <div class="callout"><span class="ci">🤖</span><div><span class="lbl">피지컬 AI</span>AI 두뇌 + 로봇 몸 → 공장에서 직접 조립·운반</div></div>
@@ -316,7 +284,7 @@
 
 <section class="slide" data-title="딥러닝과 인공신경망">
   <div class="kicker">Deep learning</div>
-  <h2>딥러닝 = <em>층층이 쌓은</em> 인공신경망</h2>
+  <h2>딥러닝 = <em>층층이 쌓은</em> 인공신경망<span class="ex-hint">🔍 마우스를 올려 보세요</span></h2>
   <div class="grid-3-2 fill">
     <svg class="dg" viewBox="0 0 640 380" style="width:100%;height:100%">
       <g stroke="#86b6ff" stroke-width="1.6">
@@ -351,7 +319,7 @@
       <div class="card mb"><h3>입력층</h3><p>데이터를 받음 (나이, 수면, 스트레스…)</p></div>
       <div class="card mb"><h3>은닉층</h3><p>특징과 패턴을 학습. 층이 많을수록 '깊다'</p></div>
       <div class="card top-amber"><h3>출력층</h3><p>최종 예측을 냄</p></div>
-      <p class="small mt">학습하며 <b>가중치(Weight)·편향(Bias)</b>을 조금씩 고쳐 정답에 가까워집니다.</p>
+      <p class="small mt">학습하며 <span class="ex" data-ex="nn">가중치(Weight)·편향(Bias)</span>을 조금씩 고쳐 정답에 가까워집니다.</p>
     </div>
   </div>
 </section>
@@ -812,13 +780,13 @@
 
 <section class="slide" data-title="시각화 4종 고르기">
   <div class="kicker">Which chart?</div>
-  <h2>지문 키워드 → <em>차트</em> 바로 고르기</h2>
+  <h2>지문 키워드 → <em>차트</em> 바로 고르기<span class="ex-hint">🔍 마우스를 올려 보세요</span></h2>
   <table class="t">
     <tr><th style="width:190px">차트</th><th>무엇을 보나</th><th>지문 키워드</th></tr>
-    <tr><td>산점도</td><td>두 <b>수치형</b> 변수의 관계 (점)</td><td>"두 변수의 관계", "~할수록"</td></tr>
-    <tr><td>히트맵</td><td>여러 변수 사이 <b>상관계수</b> (색)</td><td>"상관관계", "양의/음의 상관"</td></tr>
-    <tr><td>박스차트</td><td>분포·<b>이상치</b>·그룹별 비교</td><td>"중앙값", "Q1/Q3", "IQR", "이상치", "~별 비교"</td></tr>
-    <tr><td>분포차트</td><td>값의 <b>빈도</b> (막대 높이)</td><td>"가장 많은 구간", "빈도가 가장 높은"</td></tr>
+    <tr><td><span class="ex" data-ex="scatter">산점도</span></td><td>두 <b>수치형</b> 변수의 관계 (점)</td><td>"두 변수의 관계", "~할수록"</td></tr>
+    <tr><td><span class="ex" data-ex="heatmap">히트맵</span></td><td>여러 변수 사이 <b>상관계수</b> (색)</td><td>"상관관계", "양의/음의 상관"</td></tr>
+    <tr><td><span class="ex" data-ex="boxplot">박스차트</span></td><td>분포·<b>이상치</b>·그룹별 비교</td><td>"중앙값", "Q1/Q3", "IQR", "이상치", "~별 비교"</td></tr>
+    <tr><td><span class="ex" data-ex="hist">분포차트</span></td><td>값의 <b>빈도</b> (막대 높이)</td><td>"가장 많은 구간", "빈도가 가장 높은"</td></tr>
   </table>
   <div class="callout exam mt"><span class="ci">📝</span><div><span class="lbl">시험 연결</span>15문항 중 <b>4~5문항이 시각화</b>. 지문을 읽는 순간 차트 이름이 떠올라야 시간이 남습니다.</div></div>
 </section>
@@ -881,7 +849,7 @@
 
 <section class="slide" data-title="히트맵 읽기">
   <div class="kicker">Heatmap</div>
-  <h2>히트맵 = <em>상관관계</em> 지도</h2>
+  <h2>히트맵 = <em>상관관계</em> 지도<span class="ex-hint">🔍 마우스를 올려 보세요</span></h2>
   <div class="grid-2-3">
     <svg class="dg" viewBox="0 0 520 450" style="width:100%">
       <g font-size="16" font-weight="700" fill="#5f6670">
@@ -905,7 +873,7 @@
       <text x="325" y="442" text-anchor="middle" font-size="13" fill="#8f959e">burnout_risk · work_hours_per_week · sleep_hours_per_night · wellbeing_index</text>
     </svg>
     <div class="vcenter">
-      <div class="card mb"><p style="color:var(--ink);margin:0"><b class="c-teal">+1</b> 함께 커짐 · <b>0</b> 관계 없음 · <b class="c-coral">−1</b> 반대로 움직임</p></div>
+      <div class="card mb"><p style="color:var(--ink);margin:0"><span class="ex" data-ex="corr" data-r="0.9"><b class="c-teal">+1</b> 함께 커짐</span> <span class="ex" data-ex="corr" data-r="0"><b>0</b> 관계 없음</span> <span class="ex" data-ex="corr" data-r="-0.9"><b class="c-coral">−1</b> 반대로</span></p></div>
       <div class="card mb"><p style="color:var(--ink);margin:0">대각선 <b>1</b> = 자기 자신 → <b>무시</b></p></div>
       <div class="qlist">
         <div class="flip"><span class="q">burnout과 가장 강한 <b>음</b>의 상관은?</span><span class="a"><b class="c-coral">wellbeing −0.51</b></span></div>
@@ -1034,267 +1002,6 @@
 
 </div>
 <script src="deck.js?v=20261212e"></script>
-<script>
-/* 1일차 '머신러닝 학습 방법 3가지' 장: 예시(.ex)에 마우스를 올리면 미니 데모 툴팁이 뜨고 자동 재생된다.
-   마우스를 떼면 닫히고 멈춤. 터치 화면은 탭으로 열고 닫기. */
-(function () {
-  'use strict';
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.ex[data-ex]'));
-  if (!chips.length) return;
-  var NS = 'http://www.w3.org/2000/svg';
-  function S(tag, attrs, parent) {
-    var e = document.createElementNS(NS, tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(e);
-    return e;
-  }
-  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
-
-  /* ---------- 지도학습 · 분류: 스팸 메일 ---------- */
-  function buildSpam(box) {
-    var rows = [[5, 'O', '모르는 사람', '스팸'], [0, 'X', '친구', '정상'], [8, 'O', '모르는 사람', '스팸'], [1, 'X', '학교', '정상']];
-    box.innerHTML =
-      '<table><tr><th class="in">링크 수</th><th class="in">"무료" 포함</th><th class="in">보낸 사람</th><th class="y">정답</th></tr>' +
-      rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="y">' + r[3] + '</td></tr>'; }).join('') +
-      '<tr class="new"><td>6</td><td>O</td><td>모르는 사람</td><td class="y">?</td></tr></table>' +
-      '<div class="ex-cap"><b style="color:var(--blue)">파란 칸 = 입력</b>, <b style="color:#a8650a">주황 칸 = 정답</b>. 정답이 붙은 메일로 배운 뒤, 맨 아래 <b>새 메일</b>의 정답을 맞힙니다. ' +
-      '나중에 입력은 <b>독립변수</b>, 정답은 <b>종속변수</b>라고 부릅니다.</div>';
-    var cell = box.querySelector('tr.new td.y'), t;
-    (function loop() {
-      cell.textContent = '?'; cell.classList.remove('done');
-      t = setTimeout(function () { cell.textContent = '스팸! (예측)'; cell.classList.add('done'); t = setTimeout(loop, 2600); }, 1300);
-    })();
-    return function () { clearTimeout(t); };
-  }
-
-  /* ---------- 지도학습 · 회귀: 집값 ---------- */
-  function buildHouse(box) {
-    var W = 484, H = 230, r = rng(7);
-    var X = function (v) { return 52 + (v - 10) / 40 * 410; }, Y = function (p) { return 196 - (p - 1) / 9 * 178; };
-    var price = function (x) { return 0.17 * x + 0.9; };
-    var svg = S('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H });
-    S('line', { x1: 52, y1: 196, x2: 466, y2: 196, stroke: '#c7ccd4' }, svg);
-    S('line', { x1: 52, y1: 14, x2: 52, y2: 196, stroke: '#c7ccd4' }, svg);
-    [10, 20, 30, 40, 50].forEach(function (v) { var t = S('text', { x: X(v), y: 214, 'text-anchor': 'middle', 'font-size': 12, fill: '#8f959e' }, svg); t.textContent = v + '평'; });
-    [2, 4, 6, 8, 10].forEach(function (p) { var t = S('text', { x: 44, y: Y(p) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#8f959e' }, svg); t.textContent = p + '억'; });
-    for (var i = 0; i < 14; i++) {
-      var x = 12 + i * 2.7 + r() * 2, p = price(x) + (r() - 0.5) * 1.3;
-      S('circle', { cx: X(x), cy: Y(p), r: 5, fill: '#0a6cff', opacity: .75 }, svg);
-    }
-    S('line', { x1: X(10), y1: Y(price(10)), x2: X(50), y2: Y(price(50)), stroke: '#f5a524', 'stroke-width': 3 }, svg);
-    var vx = S('line', { stroke: '#f04646', 'stroke-dasharray': '4 4', 'stroke-width': 1.5 }, svg);
-    var hy = S('line', { stroke: '#f04646', 'stroke-dasharray': '4 4', 'stroke-width': 1.5 }, svg);
-    var dot = S('circle', { r: 8, fill: '#f04646', stroke: '#fff', 'stroke-width': 2 }, svg);
-    var lab = S('text', { 'font-size': 15, 'font-weight': 800, fill: '#f04646' }, svg);
-    box.appendChild(svg);
-    box.insertAdjacentHTML('beforeend', '<div class="ex-cap">정답이 <b>숫자(가격)</b>라서 회귀. 점들의 흐름(주황 선)을 배워 두면, 새 집의 <b>평수만 넣어도 가격을 예측</b>합니다.</div>');
-    var raf, t0 = performance.now();
-    (function frame(now) {
-      var x = 30 + 14 * Math.sin((now - t0) / 1300), p = price(x);
-      var px = X(x), py = Y(p);
-      vx.setAttribute('x1', px); vx.setAttribute('x2', px); vx.setAttribute('y1', 196); vx.setAttribute('y2', py);
-      hy.setAttribute('x1', 52); hy.setAttribute('x2', px); hy.setAttribute('y1', py); hy.setAttribute('y2', py);
-      dot.setAttribute('cx', px); dot.setAttribute('cy', py);
-      lab.setAttribute('x', Math.min(px + 12, 330)); lab.setAttribute('y', py - 12);
-      lab.textContent = Math.round(x) + '평 → 약 ' + p.toFixed(1) + '억';
-      raf = requestAnimationFrame(frame);
-    })(t0);
-    return function () { cancelAnimationFrame(raf); };
-  }
-
-  /* ---------- 비지도학습 · 군집 ---------- */
-  function buildCluster(box) {
-    var W = 484, H = 236, r = rng(11), COLORS = ['#0a6cff', '#18b26b', '#f5a524'];
-    var X = function (v) { return 40 + v / 100 * 430; }, Y = function (v) { return 206 - v / 100 * 190; };
-    var centers = [[22, 72], [74, 78], [58, 22]], pts = [];
-    centers.forEach(function (c) {
-      for (var i = 0; i < 13; i++) pts.push({ x: c[0] + (r() + r() - 1) * 16, y: c[1] + (r() + r() - 1) * 16 });
-    });
-    var svg = S('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H });
-    S('line', { x1: 40, y1: 206, x2: 472, y2: 206, stroke: '#c7ccd4' }, svg);
-    S('line', { x1: 40, y1: 10, x2: 40, y2: 206, stroke: '#c7ccd4' }, svg);
-    var tx = S('text', { x: 470, y: 224, 'text-anchor': 'end', 'font-size': 12, fill: '#8f959e' }, svg); tx.textContent = '월 구매 횟수 →';
-    var ty = S('text', { x: 46, y: 20, 'font-size': 12, fill: '#8f959e' }, svg); ty.textContent = '↑ 1회 구매 금액';
-    pts.forEach(function (p) { p.el = S('circle', { cx: X(p.x), cy: Y(p.y), r: 6, fill: '#b9bec6', style: 'transition: fill .35s' }, svg); });
-    var cs = [], cg = [];
-    for (var k = 0; k < 3; k++) {
-      var g = S('g', { style: 'transition: transform .7s ease' }, svg);
-      S('path', { d: 'M-9,-9 L9,9 M9,-9 L-9,9', stroke: '#1d2129', 'stroke-width': 7, 'stroke-linecap': 'round' }, g);
-      S('path', { d: 'M-9,-9 L9,9 M9,-9 L-9,9', stroke: COLORS[k], 'stroke-width': 4, 'stroke-linecap': 'round' }, g);
-      cg.push(g);
-    }
-    var step = S('text', { x: 470, y: 22, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 800, fill: '#5f6670' }, svg);
-    box.appendChild(svg);
-    box.insertAdjacentHTML('beforeend', '<div class="ex-cap">정답(그룹 이름) 없이 <b>가까운 것끼리</b> 묶습니다. ✕ = 각 그룹의 중심 — 자리를 옮기며 묶음이 정리됩니다. 그룹 이름(예: 알뜰파 · 큰손파)은 사람이 나중에 붙입니다.</div>');
-    function place() { cg.forEach(function (g, k) { g.style.transform = 'translate(' + X(cs[k][0]) + 'px,' + Y(cs[k][1]) + 'px)'; }); }
-    var t, it;
-    function reset() {
-      cs = [[12, 30], [45, 50], [88, 45]]; it = 0;
-      pts.forEach(function (p) { p.k = -1; p.el.setAttribute('fill', '#b9bec6'); });
-      place(); step.textContent = '시작: 중심 3개를 아무 데나';
-      t = setTimeout(assign, 1300);
-    }
-    function assign() {
-      var changed = false; it++;
-      pts.forEach(function (p) {
-        var best = 0, bd = 1e9;
-        cs.forEach(function (c, k) { var d = (p.x - c[0]) * (p.x - c[0]) + (p.y - c[1]) * (p.y - c[1]); if (d < bd) { bd = d; best = k; } });
-        if (best !== p.k) { changed = true; p.k = best; p.el.setAttribute('fill', COLORS[best]); }
-      });
-      if (!changed) { step.textContent = '완성! 3개 그룹'; t = setTimeout(reset, 2800); return; }
-      step.textContent = it + '단계: 가까운 중심 색으로 칠하기';
-      t = setTimeout(move, 1000);
-    }
-    function move() {
-      cs = cs.map(function (c, k) {
-        var m = pts.filter(function (p) { return p.k === k; });
-        if (!m.length) return c;
-        return [m.reduce(function (s, p) { return s + p.x; }, 0) / m.length, m.reduce(function (s, p) { return s + p.y; }, 0) / m.length];
-      });
-      place(); step.textContent = it + '단계: 중심을 무리 한가운데로';
-      t = setTimeout(assign, 1000);
-    }
-    reset();
-    return function () { clearTimeout(t); };
-  }
-
-  /* ---------- 강화학습: 벽돌 깨기 ---------- */
-  function buildRL(box) {
-    var W = 300, H = 200, DPR = 2;
-    box.innerHTML =
-      '<div class="rl"><canvas width="' + W * DPR + '" height="' + H * DPR + '" style="width:' + W + 'px;height:' + H + 'px"></canvas>' +
-      '<div class="rl-side"><span class="ep"></span><span class="msg"></span>' +
-      '<div style="margin-top:auto;font-size:12.5px;color:var(--ink-faint);font-weight:700">보상(깬 벽돌 수)</div>' +
-      '<svg class="bars" width="170" height="96" viewBox="0 0 170 96"></svg></div></div>' +
-      '<div class="ex-cap">정답을 가르쳐 주지 않고 <b>벽돌을 깨면 점수(보상)</b>만 줍니다. 수없이 해 보며 공을 받아내는 요령을 <b>스스로</b> 터득 — 알파고도 같은 원리입니다.</div>' +
-      '<a class="ex-link" href="https://www.youtube.com/watch?v=TmPfTpjtdgg" target="_blank" rel="noopener">▶ 원본 영상: 딥마인드 DQN 벽돌 깨기 (YouTube)</a>';
-    var cv = box.querySelector('canvas'), ctx = cv.getContext('2d');
-    ctx.scale(DPR, DPR);
-    var elEp = box.querySelector('.ep'), elMsg = box.querySelector('.msg'), bars = box.querySelector('svg.bars');
-    // 단계마다 난수 씨앗을 고정 → 매번 같은 장면(1회째: 바로 놓침, 100회째: 몇 개 깨고 놓침, 1000회째: 끝까지 받아냄)
-    var STAGES = [{ name: '학습 1회째', skill: 0, limit: 420, seed: 6 }, { name: '학습 100회째', skill: 1, limit: 600, seed: 8 }, { name: '학습 1000회째', skill: 2, limit: 900, seed: 5 }];
-    var scores = [0, 0, 0], st, ball, pad, bricks, frame, wanderT, wanderX, endT, raf, msgT = 0, r;
-    function drawBars() {
-      bars.innerHTML = '';
-      STAGES.forEach(function (s, i) {
-        var h = Math.min(70, scores[i] / 21 * 70), x = 8 + i * 56;
-        S('rect', { x: x, y: 76 - h, width: 40, height: Math.max(h, 1), rx: 3, fill: i === st ? '#0a6cff' : '#86b6ff' }, bars);
-        var v = S('text', { x: x + 20, y: 72 - h, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#1d2129' }, bars); v.textContent = scores[i];
-        var l = S('text', { x: x + 20, y: 92, 'text-anchor': 'middle', 'font-size': 11, fill: '#5f6670' }, bars); l.textContent = ['1회', '100회', '1000회'][i];
-      });
-    }
-    function startStage(i) {
-      st = i; frame = 0; endT = 0; r = rng(STAGES[i].seed);
-      pad = { x: W / 2 - 27, w: 54 };
-      ball = { x: W / 2, y: 150, vx: (r() < .5 ? -1 : 1) * (1.4 + r() * 1.2), vy: -2.7 };
-      bricks = [];
-      for (var row = 0; row < 3; row++) for (var c = 0; c < 7; c++) bricks.push({ x: 8 + c * 41, y: 22 + row * 14, w: 38, h: 10, row: row });
-      wanderX = W / 2; wanderT = 0;
-      elEp.textContent = STAGES[i].name; elMsg.textContent = ''; drawBars();
-    }
-    function landingX() {
-      var t = (184 - ball.y) / ball.vy, x = ball.x + ball.vx * t, lo = 4, hi = W - 4, span = hi - lo;
-      x = (x - lo) % (2 * span); if (x < 0) x += 2 * span;
-      return lo + (x > span ? 2 * span - x : x);
-    }
-    function control() {
-      var s = STAGES[st].skill, c = pad.x + pad.w / 2, target, speed;
-      if (s === 0) { if (--wanderT <= 0) { wanderX = 30 + r() * (W - 60); wanderT = 40 + r() * 40; } target = wanderX; speed = 1.4; }
-      else if (s === 1) { target = ball.vy > 0 && ball.y > 80 ? ball.x : c; speed = 2.6; }
-      else { target = ball.vy > 0 ? landingX() + (ball.vx > 0 ? -18 : 18) : ball.x; speed = 5; }
-      var d = target - c; pad.x += Math.max(-speed, Math.min(speed, d));
-      pad.x = Math.max(0, Math.min(W - pad.w, pad.x));
-    }
-    function step() {
-      frame++;
-      if (endT) { if (--endT === 0) { if (st < 2) startStage(st + 1); else { scores = [0, 0, 0]; startStage(0); } } return; }
-      control();
-      ball.x += ball.vx; ball.y += ball.vy;
-      if (ball.x < 4) { ball.x = 4; ball.vx *= -1; }
-      if (ball.x > W - 4) { ball.x = W - 4; ball.vx *= -1; }
-      if (ball.y < 4) { ball.y = 4; ball.vy *= -1; }
-      if (ball.vy > 0 && ball.y >= 180 && ball.y <= 190 && ball.x >= pad.x - 3 && ball.x <= pad.x + pad.w + 3) {
-        ball.vy = -Math.abs(ball.vy);
-        ball.vx = ((ball.x - (pad.x + pad.w / 2)) / (pad.w / 2)) * 2.8;
-        if (Math.abs(ball.vx) < 0.9) ball.vx = ball.vx < 0 ? -0.9 : 0.9;
-      }
-      for (var i = 0; i < bricks.length; i++) {
-        var b = bricks[i];
-        if (ball.x > b.x - 3 && ball.x < b.x + b.w + 3 && ball.y > b.y - 3 && ball.y < b.y + b.h + 3) {
-          bricks.splice(i, 1); ball.vy *= -1; scores[st]++; drawBars();
-          elMsg.textContent = '+1 보상!'; elMsg.style.color = '#18b26b'; msgT = 30; break;
-        }
-      }
-      if (msgT && --msgT === 0) elMsg.textContent = '';
-      if (ball.y > H + 6) { elMsg.textContent = '놓쳤다! 😵'; elMsg.style.color = '#f04646'; msgT = 0; endT = 90; }
-      else if (!bricks.length) { elMsg.textContent = '전부 깼다! 🎉'; elMsg.style.color = '#18b26b'; msgT = 0; endT = 90; }
-      else if (frame > STAGES[st].limit) { elMsg.textContent = '시간 끝'; elMsg.style.color = '#5f6670'; msgT = 0; endT = 120; }
-    }
-    function draw() {
-      ctx.clearRect(0, 0, W, H);
-      var rc = ['#f04646', '#f5a524', '#18b26b'];
-      bricks.forEach(function (b) { ctx.fillStyle = rc[b.row]; ctx.fillRect(b.x, b.y, b.w, b.h); });
-      ctx.fillStyle = '#e3e6eb'; ctx.fillRect(pad.x, 184, pad.w, 7);
-      ctx.beginPath(); ctx.arc(ball.x, ball.y, 4, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill();
-    }
-    startStage(0);
-    var acc = 0;
-    (function loop() { acc += 1.5; while (acc >= 1) { step(); acc--; } draw(); raf = requestAnimationFrame(loop); })(); // 1.5배속
-    return function () { cancelAnimationFrame(raf); };
-  }
-
-  var DEMOS = {
-    spam: ['지도학습 · 분류', '스팸 메일 판별', buildSpam],
-    house: ['지도학습 · 회귀', '집값 예측', buildHouse],
-    cluster: ['비지도학습 · 군집', '취향 비슷한 고객 묶기', buildCluster],
-    rl: ['강화학습', '벽돌 깨기 게임 AI', buildRL]
-  };
-
-  /* ---------- 툴팁 열기·닫기·위치 ---------- */
-  var tip = null, curChip = null, stopFn = null, closeT = null;
-  function close() {
-    clearTimeout(closeT);
-    if (stopFn) { stopFn(); stopFn = null; }
-    if (tip) tip.classList.remove('on');
-    if (curChip) curChip.classList.remove('open');
-    curChip = null;
-  }
-  function open(chip) {
-    clearTimeout(closeT);
-    if (curChip === chip) return;
-    close();
-    var slide = chip.closest('.slide'), d = DEMOS[chip.dataset.ex];
-    if (!tip || tip.parentNode !== slide) {
-      tip = document.createElement('div'); tip.className = 'ex-tip';
-      tip.addEventListener('mouseenter', function () { clearTimeout(closeT); });
-      tip.addEventListener('mouseleave', later);
-      slide.appendChild(tip);
-    }
-    tip.innerHTML = '<div class="ex-h"><span class="tag2">' + d[0] + '</span><b>' + d[1] + '</b></div><div class="ex-body"></div>';
-    stopFn = d[2](tip.querySelector('.ex-body'));
-    curChip = chip; chip.classList.add('open');
-    // 위치: 슬라이드(1280×720) 좌표로 계산 — 칩 위쪽, 공간이 없으면 아래쪽
-    var sr = slide.getBoundingClientRect(), cr = chip.getBoundingClientRect(), k = sr.width / 1280;
-    var cx = (cr.left + cr.right) / 2 / k - sr.left / k, top = (cr.top - sr.top) / k, bottom = (cr.bottom - sr.top) / k;
-    var tw = tip.offsetWidth, th = tip.offsetHeight;
-    var y = top - th - 12 >= 8 ? top - th - 12 : Math.min(720 - th - 8, bottom + 12);
-    tip.style.left = Math.max(16, Math.min(1280 - tw - 16, cx - tw / 2)) + 'px';
-    tip.style.top = y + 'px';
-    tip.classList.add('on');
-  }
-  function later() { clearTimeout(closeT); closeT = setTimeout(close, 220); }
-  chips.forEach(function (c) {
-    c.addEventListener('mouseenter', function () { open(c); });
-    c.addEventListener('mouseleave', later);
-    c.addEventListener('click', function (e) { e.stopPropagation(); if (curChip === c) close(); else open(c); });
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  window.addEventListener('hashchange', close);
-  // 다른 장으로 넘어가면(덱 엔진이 .active를 뺌) 닫고 애니메이션 정지
-  var mo = new MutationObserver(function () { if (curChip && !curChip.closest('.slide').classList.contains('active')) close(); });
-  chips.forEach(function (c) { mo.observe(c.closest('.slide'), { attributes: true, attributeFilter: ['class'] }); });
-  document.addEventListener('pointerdown', function (e) { if (curChip && !e.target.closest('.ex-tip, .ex')) close(); });
-})();
-</script>
+<script src="ex.js?v=20261212f"></script>
 </body>
 </html>
