@@ -344,7 +344,6 @@
     [-10, 0, 10, 20, 30].forEach(function (v) { tx(svg, X(v), 212, v + '°C', { 'text-anchor': 'middle' }); });
     [20, 40, 60].forEach(function (k) { tx(svg, 44, Y(k) + 4, k, { 'text-anchor': 'end' }); });
     tx(svg, 58, 22, '↑ 하루 전력 사용량(kWh)', {});
-    tx(svg, 466, 22, '(예시 데이터)', { 'text-anchor': 'end' });
     for (var i = 0; i < 22; i++) { var t = -9 + i * 2 + r() * 1.5, k = kwh(t) + (r() - .5) * 9; S('circle', { cx: X(t), cy: Y(k), r: 5, fill: C.blue, opacity: .75 }, svg); }
     var d = ''; for (var t2 = -10; t2 <= 35; t2++) d += (d ? 'L' : 'M') + X(t2).toFixed(1) + ',' + Y(kwh(t2)).toFixed(1);
     S('path', { d: d, fill: 'none', stroke: C.amber, 'stroke-width': 3 }, svg);
@@ -449,7 +448,7 @@
       });
     }
     run();
-    cap(box, '두 <b>수치형</b> 변수의 관계를 점으로. 지문에 <b>"~할수록", "두 변수의 관계"</b>가 보이면 산점도. (가상 데이터)');
+    cap(box, '두 <b>수치형</b> 변수의 관계를 점으로. 지문에 <b>"~할수록", "두 변수의 관계"</b>가 보이면 산점도.');
   }
 
   function buildHeatC(box, chip, T) {
@@ -493,7 +492,7 @@
       T.after(200 + 16 * 55 + 400, function () { show(0); });
     }
     run();
-    cap(box, '여러 변수 사이의 <b>상관계수</b>를 색으로 한눈에. 지문에 <b>"상관관계", "양의/음의 상관"</b>이 보이면 히트맵. (가상 데이터)');
+    cap(box, '여러 변수 사이의 <b>상관계수</b>를 색으로 한눈에. 지문에 <b>"상관관계", "양의/음의 상관"</b>이 보이면 히트맵.');
   }
 
   function buildBoxC(box, chip, T) {
@@ -526,7 +525,7 @@
       k = (k + 1) % STEPS.length;
       T.after(k === 0 ? 2400 : 1500, nxt);
     })();
-    cap(box, '그룹별 분포를 상자로 비교. 지문에 <b>"중앙값", "Q1·Q3", "IQR", "이상치", "~별 비교"</b>가 보이면 박스차트. (가상 데이터)');
+    cap(box, '그룹별 분포를 상자로 비교. 지문에 <b>"중앙값", "Q1·Q3", "IQR", "이상치", "~별 비교"</b>가 보이면 박스차트.');
   }
 
   function buildHistC(box, chip, T) {
@@ -558,7 +557,7 @@
       });
     }
     run();
-    cap(box, '값이 <b>어느 구간에 몇 개</b> 있는지 막대 높이로. 지문에 <b>"가장 많은 구간", "빈도가 가장 높은"</b>이 보이면 분포차트. (가상 데이터)');
+    cap(box, '값이 <b>어느 구간에 몇 개</b> 있는지 막대 높이로. 지문에 <b>"가장 많은 구간", "빈도가 가장 높은"</b>이 보이면 분포차트.');
   }
 
   /* ========== 1일차 49번: 상관계수 ↔ 점의 모양 ========== */
