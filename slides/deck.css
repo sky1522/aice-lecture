@@ -173,6 +173,8 @@ table.t tr:nth-child(even) td { background: #fafbfc; }
 table.t td:first-child { font-weight: 700; }
 table.t.compact { font-size: 17px; }
 table.t.compact th, table.t.compact td { padding: 6px 12px; }
+table.t.dense th, table.t.dense td { padding: 3px 12px; }   /* 줄이 많은 표(컬럼 사전 등) */
+table.t.dense .tag { font-size: 13px; padding: 1px 10px; }
 table.t.center td, table.t.center th { text-align: center; }
 
 /* ---------- 흐름(단계) ---------- */
