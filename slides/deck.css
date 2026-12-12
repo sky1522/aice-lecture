@@ -461,3 +461,7 @@ body.hub-body { background: var(--bg); color: var(--ink); font-family: var(--san
   .flip .a { visibility: visible !important; }
   .slide, .slide * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* 슬라이드 안 외부 링크 (새 탭) */
+.slide a.ext { color: var(--blue-d); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.slide a.ext:hover { color: var(--blue); background: var(--blue-l); border-radius: 4px; }
